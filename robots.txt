@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /fabricio/
+Disallow: /panel/
 
 Sitemap: https://escribanofabriciorivas.com/sitemap.xml

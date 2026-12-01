@@ -144,6 +144,12 @@
   .ic1-callout h2{max-width:18ch;margin:0 0 12px;font-size:1.5rem;line-height:1.12}
   .ic1-callout p{margin:0 0 20px;line-height:1.55;text-align:left}
   .ic1-callout a{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:999px;background:#111;color:#fff;text-decoration:none;font-weight:800;font-size:.9rem}
+  .fr-auth-strip{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 14px;border-radius:14px;background:#111;color:#f5f4f0;border:1px solid rgba(196,173,122,.45)}
+  .fr-auth-strip img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:top center;border:1.5px solid #c4ad7a;flex-shrink:0}
+  .fr-auth-meta{display:flex;flex-direction:column;gap:2px;font-size:.84rem;line-height:1.35}
+  .fr-auth-meta strong{color:#fff}
+  .fr-auth-meta span{color:rgba(245,244,240,.82);font-size:.79rem}
+  .fr-auth-meta a{color:#dec998;text-decoration:underline;text-underline-offset:2px}
   @media(max-width:900px){.ic1-layout{grid-template-columns:1fr}.ic1-aside{position:static;grid-template-columns:1fr 1fr}.ic1-hero .container,.ic1-body .container{width:min(calc(100% - 44px),1220px)}}
   @media(max-width:620px){.ic1-hero{padding:36px 0 28px}.ic1-hero .container,.ic1-body .container{width:min(calc(100% - 32px),1220px)}.ic1-hero h1{font-size:clamp(1.85rem,8vw,2.6rem)}.ic1-body{padding:28px 0 48px}.ic1-section{padding:22px 18px;border-radius:21px}.ic1-aside{grid-template-columns:1fr}.ic1-summary,.ic1-callout{padding:22px;border-radius:21px}}
   </style>
@@ -154,15 +160,22 @@
   <!-- End Google Tag Manager (noscript) -->
 
   <div class="topbar">
-    <div class="container">
-      <span>Punta del Este &amp; Maldonado · Uruguay</span>
-      <span>WhatsApp +598 99 431 185 · Service in English and Portuguese</span>
+    <div class="container topbar-grid">
+      <a href="https://maps.app.goo.gl/KrqAEZTXhgrZ58yR9" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Punta del Este &amp; Maldonado · Uruguay</a>
+      <div class="topbar-center">Written service in English &amp; Portuguese · WhatsApp +598 99 431 185</div>
+      <div class="topbar-lang">
+        <div class="topbar-lang-buttons">
+          <a href="/real-estate" class="topbar-pill">ES</a>
+          <button type="button" class="topbar-pill topbar-pill-current" aria-current="page">EN</button>
+          <a href="/comprar-imovel-punta-del-este-tabeliao/" class="topbar-pill">PT</a>
+        </div>
+      </div>
     </div>
   </div>
 
   <header>
     <div class="container nav">
-      <a href="/foreign-clients" class="brand"><strong>Fabricio Rivas</strong> | Escribano Público</a>
+      <a href="/foreign-clients" class="brand"><img src="/images/TU-LOGO-ALARGADO.png" alt="Fabricio Rivas Escribano Público"></a>
       <nav class="nav-links">
         <a href="/foreign-clients">Foreign Clients</a>
         <a href="/buying-property-punta-del-este-foreigners-1/" aria-current="page">Buying Property</a>
@@ -179,9 +192,17 @@
       <div class="container">
         <p class="ic1-kicker">Notarial Insight · Real Estate · Punta del Este &amp; Maldonado</p>
         <h1>Buying Property in Punta del Este: Legal Guide for Foreign Buyers</h1>
-        <p class="ic1-lead">Independent buyer-side Escribano Público review for Punta del Este purchases: reservation terms, full title and registry due diligence, and closing structure. Service in English and Portuguese.</p>
+        <p class="ic1-lead">Independent buyer-side Escribano Público review for Punta del Este purchases: reservation terms, full title and registry due diligence, and closing structure. Written coordination in English and Portuguese via WhatsApp.</p>
 
-        <div class="fr-triage-wrap" style="margin-top: 18px; margin-bottom: 20px;">
+        <div class="fr-auth-strip">
+          <img src="/images/fabricio-real-estate.webp" alt="Fabricio Rivas, Escribano Público" width="44" height="44">
+          <div class="fr-auth-meta">
+            <strong>Escribano Público Fabricio Rivas</strong> · SCJ License 17058/5 · U. CLAEH · AEU
+            <span><a href="https://maps.app.goo.gl/KrqAEZTXhgrZ58yR9" target="_blank" rel="noopener noreferrer">&#9733; 4.9/5 Google · ARTOWER, Punta del Este</a> · Written service in English &amp; Portuguese via WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="fr-triage-wrap" style="margin-top: 14px; margin-bottom: 20px;">
           <div class="fr-triage-kicker">&#9889; Select your purchase stage in 1 tap</div>
           <h2 class="fr-triage-heading">Where are you in your Punta del Este property transaction?</h2>
           <p class="fr-triage-sub">Tap below to open WhatsApp (+598 99 431 185) with a pre-filled message for prior review:</p>

@@ -207,7 +207,7 @@ CLUSTERS = {
             },
             {
                 "url": "/comprar-en-punta-del-este-seguridad-juridica/",
-                "tag": "Due Diligence · 30 años",
+                "tag": "Due Diligence",
                 "title": "Estudio de títulos y seguridad jurídica al comprar",
                 "desc": "Auditoría de antecedentes dominiales, catastro, construcciones e impuestos antes de pagar.",
                 "cta": "Leer auditoría de títulos",
@@ -279,8 +279,8 @@ CLUSTERS = {
         ],
     },
     "patrimonio": {
-        "kicker": "Recorrido Notarial Relacionado · Vehículos, Sucesiones y Criterio",
-        "title": "Gestión patrimonial, automotores y planificación sucesoria",
+        "kicker": "Recorrido Notarial Relacionado · Vehículos, Poderes y Criterio",
+        "title": "Gestión patrimonial, automotores y actuación a distancia",
         "hub_label": "Explorar Criterio Notarial →",
         "hub_url": "/criterio-notarial",
         "cards": [
@@ -292,11 +292,11 @@ CLUSTERS = {
                 "cta": "Ver trámites de vehículos",
             },
             {
-                "url": "/sucesiones-en-uruguay-primeros-pasos",
-                "tag": "Patrimonio familiar",
-                "title": "Sucesiones en Uruguay: primeros pasos y plazos",
-                "desc": "Documentación inicial, relación de bienes en Maldonado y regularización del tracto sucesorio.",
-                "cta": "Consultar guía sucesoria",
+                "url": "/certificado-de-ingresos-maldonado/",
+                "tag": "Migraciones y bancos",
+                "title": "Certificado notarial de ingresos en Maldonado",
+                "desc": "Acreditación de medios de vida para residencia ante Migraciones, independientes, empresas y alquileres.",
+                "cta": "Ver requisitos de ingresos",
             },
             {
                 "url": "/sobre-fabricio",
@@ -327,7 +327,7 @@ CLUSTERS = {
 CAPSULE_BY_CLUSTER = {
     "inmobiliario": {
         "kicker": "Continuidad jurídica en Real Estate",
-        "text": "Toda reserva o promesa de compraventa debe encadenarse con el <strong>estudio de títulos por 30 años</strong> y la revisión previa de planos y tributos para evitar observaciones al escriturar.",
+        "text": "Toda reserva o promesa de compraventa debe encadenarse con el <strong>estudio completo de títulos y antecedentes registrales</strong> y la revisión previa de planos y tributos para evitar observaciones al escriturar.",
         "btn_label": "Ver guía de estudio de títulos ↗",
         "btn_url": "/comprar-en-punta-del-este-seguridad-juridica/",
         "alt_btn_label": "Ver etapa de promesa de compraventa ↗",

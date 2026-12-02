@@ -206,13 +206,13 @@ def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.I
     c0.convert("RGB").save(p0, "JPEG", quality=92, optimize=True)
     paths.append(p0)
 
-    # 1.jpg · Matriz 3A Comparativa (fiel al boceto aprobado 02)
+    # 1.jpg · Matriz 3A Enfoque Notarial (sin contadores ni marcas privadas)
     c1 = draw_base_4x5(C_CARBON, "02 / 04", logo, watermark)
     d1 = ImageDraw.Draw(c1, "RGBA")
-    draw_tracked(d1, (96, 286), "SIGNATORY RULES · AVOID DUPLICATE FEES", get_font(21, "demibold"), C_GOLD, tracking=2.3)
+    draw_tracked(d1, (96, 286), "NOTARIAL INCOME CERTIFICATE · USES", get_font(21, "demibold"), C_GOLD, tracking=2.3)
     f_h2 = get_font(62, "demibold")
     y = 324
-    for ln in ["Who signs your", "income certificate?"]:
+    for ln in ["Where your certificate", "applies in Uruguay"]:
         d1.text((96, y), ln, font=f_h2, fill=C_WHITE)
         y += 74
     y += 20
@@ -223,25 +223,25 @@ def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.I
     right_x1, right_x2 = 556, 984
     d1.rounded_rectangle([(left_x1, col_y1), (left_x2, col_y2)], radius=18, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
     draw_tracked(d1, (left_x1 + 28, col_y1 + 24), "RESIDENCY · MIGRACIÓN", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
-    d1.text((left_x1 + 28, col_y1 + 64), "Escribano Público", font=get_font(37, "demibold"), fill=C_WHITE)
+    d1.text((left_x1 + 28, col_y1 + 64), "Legal Residency", font=get_font(37, "demibold"), fill=C_WHITE)
     f_col = get_font(32, "regular")
     cy = col_y1 + 124
-    for ln in wrap_lines(d1, "Law 18.250 filings for remote contractors, foreign founders, and retirees.", f_col, 372):
+    for ln in wrap_lines(d1, "Law 18.250 filings for remote contractors, foreign founders, investors, and retirees.", f_col, 372):
         d1.text((left_x1 + 28, cy), ln, font=f_col, fill=C_PEARL)
         cy += 42
 
     d1.rounded_rectangle([(right_x1, col_y1), (right_x2, col_y2)], radius=18, fill=C_BOX_ALT + (245,), outline=C_GOLD, width=1)
-    draw_tracked(d1, (right_x1 + 28, col_y1 + 24), "RENTALS & BANKS", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
-    d1.text((right_x1 + 28, col_y1 + 64), "Contador / Escribano", font=get_font(35, "demibold"), fill=C_WHITE)
+    draw_tracked(d1, (right_x1 + 28, col_y1 + 24), "BANKS & RENTALS", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+    d1.text((right_x1 + 28, col_y1 + 64), "Banking & Leases", font=get_font(35, "demibold"), fill=C_WHITE)
     cy = col_y1 + 124
-    for ln in wrap_lines(d1, "Porto, SURA, MAPFRE, SBI, and banks define the signatory on each checklist.", f_col, 372):
+    for ln in wrap_lines(d1, "Prior review of your bank or rental guarantee checklist before drafting and signing.", f_col, 372):
         d1.text((right_x1 + 28, cy), ln, font=f_col, fill=C_PEARL)
         cy += 42
 
     bar_y1, bar_y2 = 884, 1020
     d1.rounded_rectangle([(96, bar_y1), (984, bar_y2)], radius=16, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
     f_bar = get_font(31, "medium")
-    bar_lines = wrap_lines(d1, "Confirm your written checklist via WhatsApp before ordering.", f_bar, 824)
+    bar_lines = wrap_lines(d1, "Send your written checklist via WhatsApp before booking.", f_bar, 824)
     by = bar_y1 + max(22, (bar_y2 - bar_y1 - len(bar_lines) * 40) // 2)
     for ln in bar_lines:
         d1.text((128, by), ln, font=f_bar, fill=C_GOLD_LIGHT)
@@ -459,14 +459,14 @@ def render_special_formats(logo: Image.Image, watermark: Image.Image):
     draw_tracked(ds, (104, 464), "NEW GUIDE · FOREIGN CLIENTS", get_font(20, "demibold"), C_GOLD, tracking=2.3)
     f_sh = get_font(56, "demibold")
     sy = 516
-    for ln in ["Who signs your income", "certificate in Uruguay?"]:
+    for ln in ["Notarial income", "certificate in Uruguay"]:
         ds.text((104, sy), ln, font=f_sh, fill=C_WHITE)
         sy += 70
     sy += 18
     ds.line([(104, sy), (214, sy)], fill=C_GOLD, width=3)
     sy += 34
     f_sb = get_font(34, "regular")
-    for ln in wrap_lines(ds, "Escribano Público vs. Contador Público for residency (Migración), local banks, and rental guarantees in Punta del Este & Maldonado.", f_sb, 856):
+    for ln in wrap_lines(ds, "Official proof of means of support for Dirección Nacional de Migración, local banks, and rental requirements in Punta del Este & Maldonado.", f_sb, 856):
         ds.text((104, sy), ln, font=f_sb, fill=C_PEARL)
         sy += 48
     # Zona reservada para Sticker de Enlace de Instagram (y=1084..1236)

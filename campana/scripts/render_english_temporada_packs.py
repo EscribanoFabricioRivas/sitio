@@ -427,7 +427,7 @@ PACKS = [
         "s3_kicker": "RESIDENCY, RENTALS & VEHICLES",
         "s3_title": "Practical acts for foreign residents",
         "s3_items": [
-            ("01 · Income Certificates:", "Escribano Público for Migración vs. Contador Público for rental insurers."),
+            ("01 · Income Certificates:", "Notarial proof of means of support for Migración residency and banking."),
             ("02 · Rentals & Travel:", "Seasonal leases and minor travel authorizations (permiso de menor)."),
             ("03 · Vehicles & Boats:", "Certified carta poder for cross-border driving and title transfers."),
         ],

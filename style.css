@@ -2785,6 +2785,62 @@ a.fr-ctx-link:hover::after,
   color: #504602;
 }
 
+/* Alto contraste sobre paneles/bloques oscuros (#111111 / #000000) */
+.feature-panel a.fr-ctx-link,
+.feature-copy a.fr-ctx-link,
+.form-card a.fr-ctx-link,
+.cta-band a.fr-ctx-link,
+footer a.fr-ctx-link,
+.feature-panel .br1-link,
+.feature-copy .br1-link,
+.form-card .br1-link,
+.cta-band .br1-link,
+footer .br1-link {
+  color: #f6f4ee;
+  border-bottom-color: rgba(222, 201, 152, 0.72);
+}
+
+.feature-panel a.fr-ctx-link::after,
+.feature-copy a.fr-ctx-link::after,
+.form-card a.fr-ctx-link::after,
+.cta-band a.fr-ctx-link::after,
+footer a.fr-ctx-link::after,
+.feature-panel .br1-link::after,
+.feature-copy .br1-link::after,
+.form-card .br1-link::after,
+.cta-band .br1-link::after,
+footer .br1-link::after {
+  color: #dec998;
+}
+
+.feature-panel a.fr-ctx-link:hover,
+.feature-copy a.fr-ctx-link:hover,
+.form-card a.fr-ctx-link:hover,
+.cta-band a.fr-ctx-link:hover,
+footer a.fr-ctx-link:hover,
+.feature-panel .br1-link:hover,
+.feature-copy .br1-link:hover,
+.form-card .br1-link:hover,
+.cta-band .br1-link:hover,
+footer .br1-link:hover {
+  background-color: rgba(196, 173, 122, 0.24);
+  border-bottom-color: #dec998;
+  color: #ffffff;
+}
+
+.feature-panel a.fr-ctx-link:hover::after,
+.feature-copy a.fr-ctx-link:hover::after,
+.form-card a.fr-ctx-link:hover::after,
+.cta-band a.fr-ctx-link:hover::after,
+footer a.fr-ctx-link:hover::after,
+.feature-panel .br1-link:hover::after,
+.feature-copy .br1-link:hover::after,
+.form-card .br1-link:hover::after,
+.cta-band .br1-link:hover::after,
+footer .br1-link:hover::after {
+  color: #f6f4ee;
+}
+
 /* CAPA 2: Cápsula de Conexión Contextual (.fr-ctx-capsule) */
 .fr-ctx-capsule {
   margin: 22px 0;

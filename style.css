@@ -3533,3 +3533,267 @@ header .nav-links a.nav-cta {
   .sticky-mobile a { font-size: 0.95rem !important; padding: 12px 16px !important; }
   .lead, .hero .lead, .page-hero .lead, .ci-lead { font-size: 1.0625rem !important; line-height: 1.5 !important; }
 }
+
+/* ==========================================================================
+   SISTEMA DOLOR -> ANTIDOTO & PLANTILLA .fr-caso (BANCA PRIVADA EDITORIAL)
+   ========================================================================== */
+.fr-da-strip {
+  padding: 26px 0 46px;
+}
+
+.fr-da-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.fr-da-head h2 {
+  font-family: 'Avenir Next', 'Open Sauce One', Inter, -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 6px 0 0;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  color: #111111;
+  text-align: left;
+}
+
+.fr-da-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.fr-da-row {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  border: 1px solid #d6d2ca;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+}
+
+.fr-da-pain {
+  background: #f5f4f0;
+  color: #111111;
+  padding: 24px 26px;
+  border-right: 1px solid #c4ad7a;
+}
+
+.fr-da-antidote {
+  background: #111111;
+  color: #f8f7f4;
+  padding: 24px 26px;
+}
+
+.fr-da-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #504602;
+  margin-bottom: 8px;
+}
+
+.fr-da-antidote .fr-da-num {
+  color: #c4ad7a;
+}
+
+.fr-da-pain p,
+.fr-da-antidote p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.fr-da-antidote p {
+  color: #f8f7f4;
+}
+
+.fr-da-antidote a {
+  color: #dec998;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.fr-da-antidote a:hover {
+  color: #ffffff;
+}
+
+/* Plantilla Caso Real (.fr-caso) */
+.fr-caso-hero {
+  padding: 36px 0 28px;
+  background: #f5f4f0;
+  border-bottom: 1px solid #d6d2ca;
+}
+
+.fr-caso-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.fr-caso-hero h1 {
+  font-family: 'Avenir Next', 'Open Sauce One', Inter, -apple-system, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.15;
+  margin: 10px 0 14px;
+  color: #111111;
+  text-align: left;
+}
+
+.fr-caso-story {
+  font-size: 1.05rem;
+  line-height: 1.58;
+  color: #242424;
+  margin: 0 0 18px;
+  text-align: left;
+}
+
+.fr-caso-anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.fr-caso-anchors a {
+  color: #111111;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #c4ad7a;
+}
+
+.fr-caso-triage {
+  background: #111111;
+  color: #f8f7f4;
+  border: 1px solid #c4ad7a;
+  border-radius: 16px;
+  padding: 22px 24px;
+  text-align: left;
+}
+
+.fr-caso-triage .fr-da-num {
+  color: #c4ad7a;
+}
+
+.fr-caso-triage h2 {
+  color: #ffffff;
+  font-size: 1.22rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 4px 0 10px;
+  text-align: left;
+}
+
+.fr-caso-triage p {
+  color: rgba(248, 247, 244, 0.88);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.fr-caso-section {
+  padding: 40px 0;
+}
+
+.fr-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+details.fr-faq {
+  background: #f5f4f0;
+  border: 1px solid #d6d2ca;
+  border-radius: 14px;
+  padding: 16px 20px;
+  text-align: left;
+}
+
+details.fr-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.04rem;
+  color: #111111;
+  list-style: none;
+}
+
+details.fr-faq summary::after {
+  content: "+";
+  float: right;
+  font-weight: 700;
+  color: #504602;
+}
+
+details.fr-faq[open] summary::after {
+  content: "−";
+}
+
+details.fr-faq p {
+  margin: 12px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #222222;
+}
+
+.fr-caso-proof {
+  background: #111111;
+  color: #f8f7f4;
+  border-radius: 18px;
+  border: 1px solid #c4ad7a;
+  padding: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fr-caso-proof h2 {
+  color: #ffffff;
+  margin: 6px 0 8px;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+
+.fr-caso-proof p {
+  color: rgba(248, 247, 244, 0.86);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.fr-caso-proof a:not(.btn) {
+  color: #dec998;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  .fr-da-row,
+  .fr-caso-grid {
+    grid-template-columns: 1fr;
+  }
+  .fr-da-pain {
+    border-right: none;
+    border-bottom: 1px solid #c4ad7a;
+    padding: 18px 20px;
+  }
+  .fr-da-antidote {
+    padding: 18px 20px;
+  }
+  .fr-caso-hero {
+    padding: 20px 0 22px;
+  }
+  .fr-caso-triage {
+    padding: 18px 20px;
+  }
+}

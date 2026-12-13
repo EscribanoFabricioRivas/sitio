@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://escribanofabriciorivas.com/criterio-notarial</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://escribanofabriciorivas.com/declaracion-jurada-firma-certificada-1/</loc>
@@ -75,6 +75,11 @@
   <url>
     <loc>https://escribanofabriciorivas.com/documentacion-vender-propiedad-punta-del-este-1/</loc>
     <lastmod>2026-11-24</lastmod>
+  </url>
+  <url>
+    <loc>https://escribanofabriciorivas.com/documentos-comprar-propiedad-punta-del-este-1/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://escribanofabriciorivas.com/escribano-inac-maldonado-1/</loc>

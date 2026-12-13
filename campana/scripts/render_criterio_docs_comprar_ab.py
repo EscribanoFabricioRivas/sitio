@@ -257,7 +257,10 @@ def render_portrait_4x5(out_path, bg_color, kicker, headline, body, footer_sub, 
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
-def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, box_kicker, box_text, logo, wm):
+def draw_9x16_reel_frame(
+    bg_color, kicker, headline, full_body, words_to_show,
+    box_kicker, box_text, logo, wm, portrait=None
+):
     """
     Lienzo 1080x1920 para Reel MP4 con margen derecho estricto >= 144px (contenido en x=104..936, max_w=832)
     y margen superior/inferior en y=304..1436 (top >= 304, bottom >= 484).
@@ -266,41 +269,64 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
     canvas = Image.new("RGBA", (W, H), bg_color + (255,))
     canvas.paste(wm, ((W - wm.size[0]) // 2, 660), wm)
     draw = ImageDraw.Draw(canvas, "RGBA")
-    # Borde dentro de zonas seguras (x=72..968, y=304..1436)
     draw.rectangle([(72, 304), (968, 1436)], outline=C_GOLD_BORDER, width=1)
     canvas.paste(logo, (104, 340), logo)
 
     draw_tracked(draw, (104, 456), kicker, get_font(19, "demibold"), C_GOLD, tracking=2.2)
 
-    f_h = get_font(52, "demibold")
-    y = 502
-    for ln in headline:
-        draw.text((104, y), ln, font=f_h, fill=C_WHITE)
-        y += 64
-    y += 16
-    draw.line([(104, y), (204, y)], fill=C_GOLD, width=3)
+    if portrait is not None:
+        pw, ph = portrait.size
+        canvas.paste(portrait, (936 - pw, 1294 - ph), portrait)
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        f_h = get_font(44, "demibold")
+        y = 502
+        for ln in headline:
+            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
+            y += 54
+        y += 14
+        draw.line([(104, y), (194, y)], fill=C_GOLD, width=3)
+        f_b = get_font(29, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 430)
+        ty = y + 28
+        remaining = max(0, words_to_show)
+        for ln in wrapped_full:
+            if remaining <= 0:
+                break
+            ln_words = ln.split(" ")
+            take = ln_words[:remaining]
+            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            remaining -= len(take)
+            ty += 40
+    else:
+        f_h = get_font(52, "demibold")
+        y = 502
+        for ln in headline:
+            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
+            y += 64
+        y += 16
+        draw.line([(104, y), (204, y)], fill=C_GOLD, width=3)
 
-    f_b = get_font(33, "regular")
-    wrapped_full = wrap_lines(draw, full_body, f_b, 824)
-    ty = y + 32
-    remaining = max(0, words_to_show)
-    for ln in wrapped_full:
-        if remaining <= 0:
-            break
-        ln_words = ln.split(" ")
-        take = ln_words[:remaining]
-        draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
-        remaining -= len(take)
-        ty += 46
+        f_b = get_font(33, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 824)
+        ty = y + 32
+        remaining = max(0, words_to_show)
+        for ln in wrapped_full:
+            if remaining <= 0:
+                break
+            ln_words = ln.split(" ")
+            take = ln_words[:remaining]
+            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            remaining -= len(take)
+            ty += 46
 
-    box_y1, box_y2 = 1066, 1236
-    draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(draw, (136, box_y1 + 26), box_kicker, get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.2)
-    f_bt = get_font(27, "medium")
-    by = box_y1 + 66
-    for ln in wrap_lines(draw, box_text, f_bt, 764):
-        draw.text((136, by), ln, font=f_bt, fill=C_WHITE)
-        by += 36
+        box_y1, box_y2 = 1066, 1236
+        draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
+        draw_tracked(draw, (136, box_y1 + 26), box_kicker, get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.2)
+        f_bt = get_font(27, "medium")
+        by = box_y1 + 66
+        for ln in wrap_lines(draw, box_text, f_bt, 764):
+            draw.text((136, by), ln, font=f_bt, fill=C_WHITE)
+            by += 36
 
     draw.line([(104, 1296), (936, 1296)], fill=C_GOLD_BORDER, width=1)
     draw.text((104, 1316), "Fabricio Rivas · Escribano Público", font=get_font(26, "medium"), fill=C_WHITE)
@@ -308,22 +334,39 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
     return canvas.convert("RGB")
 
 
-def build_reel_mp4(out_dir, bg_color, kicker, headline, full_body, box_kicker, box_text, audio_mp3, logo, wm):
+def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm, portrait):
+    """
+    Renderiza Reel 1080x1920 de 11.0s con 3 escenas reales (cambio de matriz Carbón <-> Bronce <-> Retrato)
+    y typewriter palabra por palabra dentro de cada escena.
+    """
     fps = 24
     total_dur = 11.0
-    typing_dur = 8.2
-    n_frames = int(round(total_dur * fps))
-    typing_frames = int(round(typing_dur * fps))
-    total_words = len(full_body.split(" "))
+    n_frames = int(round(total_dur * fps))  # 264 cuadros
     out_mp4 = os.path.join(out_dir, "reel.mp4")
 
     with tempfile.TemporaryDirectory() as tmpdir:
         cache = {}
         for i in range(n_frames):
-            wc = total_words if i >= typing_frames else max(1, int(((i + 1) / typing_frames) * total_words))
-            if wc not in cache:
-                cache[wc] = draw_9x16_reel_frame(bg_color, kicker, headline, full_body, wc, box_kicker, box_text, logo, wm)
-            cache[wc].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
+            t = i / fps
+            if t < 3.6:
+                sc_idx, local_t, sc_dur = 0, t, 3.6
+            elif t < 7.4:
+                sc_idx, local_t, sc_dur = 1, t - 3.6, 3.8
+            else:
+                sc_idx, local_t, sc_dur = 2, t - 7.4, 3.6
+
+            sc = scenes[sc_idx]
+            total_words = len(sc["body"].split(" "))
+            typing_span = sc_dur * 0.72
+            wc = total_words if local_t >= typing_span else max(1, int(((local_t + 0.04) / typing_span) * total_words))
+            key = (sc_idx, wc)
+            if key not in cache:
+                cache[key] = draw_9x16_reel_frame(
+                    sc["bg"], sc["kicker"], sc["headline"], sc["body"], wc,
+                    sc.get("box_kicker", ""), sc.get("box_text", ""),
+                    logo, wm, sc.get("portrait")
+                )
+            cache[key].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
 
         fade_out_start = round(total_dur - 1.8, 2)
         cmd = [
@@ -498,14 +541,36 @@ def build_all():
     )
     all_images.extend([os.path.join(d4, f"{i}.jpg") for i in range(4)])
 
+    portrait_reel = extract_clean_portrait(520)
+
     mp4_4, p2_4, p9_4 = build_reel_mp4(
-        d4, C_CARBON,
-        "CRITERIO NOTARIAL · PUNTA DEL ESTE",
-        ["Qué revisa tu Escribano", "antes de comprar"],
-        "Antes de señar un apartamento, lote en barrio privado, chacra o compra con crédito hipotecario, tu Escribano independiente audita títulos por treinta años, planos, BPS y deudas reales.",
-        "REVISIÓN PREVIA POR WHATSAPP",
-        "Envía ubicación o padrón y borrador de reserva al +598 99 431 185 antes de firmar.",
-        AUDIO_LOC, logo, wm,
+        d4,
+        [
+            {
+                "bg": C_CARBON,
+                "kicker": "CRITERIO NOTARIAL · PUNTA DEL ESTE",
+                "headline": ["Qué revisa tu Escribano", "antes de comprar"],
+                "body": "En Uruguay tú eliges tu propio Escribano Público independiente, separado del vendedor, la inmobiliaria y el banco.",
+                "box_kicker": "REVISIÓN PREVIA POR WHATSAPP",
+                "box_text": "Antes de transferir la seña ordenamos la documentación de la operación.",
+            },
+            {
+                "bg": C_BRONZE,
+                "kicker": "SEGÚN EL INMUEBLE Y EL PAGO",
+                "headline": ["Apartamento, barrio", "privado o crédito"],
+                "body": "Controlamos cadena histórica de títulos, Catastro, BPS, reglamento en country o chacra y cláusulas en crédito hipotecario.",
+                "box_kicker": "RESGUARDO DOCUMENTAL",
+                "box_text": "Poder local en Uruguay o control previo del instrumento otorgado en el exterior.",
+            },
+            {
+                "bg": C_CARBON,
+                "kicker": "ATENCIÓN DIRECTA · URUGUAY",
+                "headline": ["Inicia la revisión", "antes de señar"],
+                "body": "Envía ubicación o padrón y borrador de reserva al +598 99 431 185 antes de firmar.",
+                "portrait": portrait_reel,
+            },
+        ],
+        AUDIO_LOC, logo, wm, portrait_reel,
     )
     all_mp4s.append(mp4_4)
     all_images.extend([p2_4, p9_4])
@@ -580,13 +645,33 @@ def build_all():
     all_images.extend([os.path.join(d3, f"{i}.jpg") for i in range(4)])
 
     mp4_3, p2_3, p9_3 = build_reel_mp4(
-        d3, C_BRONZE,
-        "REAL ESTATE · PUNTA DEL ESTE",
-        ["De la reserva", "a la escritura"],
-        "Cada operación define su carpeta: boleto de reserva condicionado si hay crédito hipotecario, reglamento y obra en barrio privado, títulos por treinta años y poder en Uruguay.",
-        "INICIA CON LO QUE TIENES",
-        "Comparte ubicación o padrón y forma de pago al +598 99 431 185 para ordenar el control.",
-        AUDIO_INS, logo, wm,
+        d3,
+        [
+            {
+                "bg": C_BRONZE,
+                "kicker": "REAL ESTATE · PUNTA DEL ESTE",
+                "headline": ["De la reserva", "a la escritura"],
+                "body": "Qué documentos respaldan tu compra en Punta del Este desde la primera oferta hasta la transferencia de dominio.",
+                "box_kicker": "ETAPA CLAVE",
+                "box_text": "El estudio ordena títulos y certificados antes de entregar la seña.",
+            },
+            {
+                "bg": C_CARBON,
+                "kicker": "CADA OPERACIÓN DEFINE SU CARPETA",
+                "headline": ["Crédito, barrio cerrado", "chacra y sociedad"],
+                "body": "Boleto condicionado ante crédito hipotecario, reglamento y obra en club de campo, mensura en chacra y trazabilidad bancaria.",
+                "box_kicker": "FIRMA EN URUGUAY",
+                "box_text": "Coordinación previa por escrito en español, inglés y portugués.",
+            },
+            {
+                "bg": C_BRONZE,
+                "kicker": "CRITERIO NOTARIAL INDEPENDIENTE",
+                "headline": ["Empieza con lo", "que ya tienes"],
+                "body": "Comparte ubicación o padrón y forma de pago al +598 99 431 185 para ordenar el control.",
+                "portrait": portrait_reel,
+            },
+        ],
+        AUDIO_INS, logo, wm, portrait_reel,
     )
     all_mp4s.append(mp4_3)
     all_images.extend([p2_3, p9_3])
@@ -604,7 +689,7 @@ def build_all():
         d3, C_BRONZE,
         "ESCRIBANÍA INMOBILIARIA · MALDONADO",
         ["De la reserva", "a la escritura"],
-        "Resguardo notarial de la seña, estudio de títulos por 30 años y coordinación para compradores en Punta del Este.",
+        "Resguardo notarial de la seña, estudio completo de títulos y coordinación para compradores en Punta del Este.",
         "WHATSAPP DIRECTO (+598 99 431 185)",
         "Revisión documental previa antes de firmar",
         wm,

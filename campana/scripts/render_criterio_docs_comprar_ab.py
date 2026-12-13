@@ -512,7 +512,7 @@ def build_all():
         "DEL FOLLETO AL PADRÓN",
         "Tres controles antes de firmar la reserva",
         [
-            ("01 · Títulos y registros:", "Cadena de treinta años, hipotecas, embargos e interdicciones personales."),
+            ("01 · Títulos y registros:", "Cadena completa de títulos, hipotecas, embargos e interdicciones personales."),
             ("02 · Catastro y tributos:", "Padrón definitivo, planos aprobados, Contribución Inmobiliaria y Primaria."),
             ("03 · Crédito hipotecario:", "Cláusula sujeta a aprobación y cierre de obra ante BPS antes de señar."),
         ],

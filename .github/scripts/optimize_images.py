@@ -13,7 +13,7 @@ MAX_PX = 1600
 changed = []
 
 for path in pathlib.Path(".").rglob("*"):
-    if ".git" in path.parts or path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
+    if ".git" in path.parts or "campana" in path.parts or path.suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp"}:
         continue
     size_kb = path.stat().st_size / 1024
     with Image.open(path) as im:

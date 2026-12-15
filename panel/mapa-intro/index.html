@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mapa Interactivo iPad · Intro 20 min · Escribano Público Fabricio Rivas</title>
+  <style>
+    :root {
+      --bg: #10100f;
+      --card: #181714;
+      --sub: #221e16;
+      --border: rgba(196, 173, 122, 0.34);
+      --border-soft: rgba(248, 247, 244, 0.14);
+      --text: #f8f7f4;
+      --muted: #c8c3b8;
+      --gold: #c4ad7a;
+      --gold-soft: rgba(196, 173, 122, 0.14);
+    }
+    body.light-theme {
+      --bg: #e9e7e1;
+      --card: #ffffff;
+      --sub: #f6f5f0;
+      --border: rgba(140, 114, 58, 0.36);
+      --border-soft: rgba(17, 17, 17, 0.12);
+      --text: #111111;
+      --muted: #4b4942;
+      --gold: #8a6d2f;
+      --gold-soft: rgba(196, 173, 122, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .stack > * + * { margin-top: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .sub {
+      background: var(--sub);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .gold-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .row-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .monogram {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #10100f;
+      color: #c4ad7a;
+      border: 1px solid rgba(196, 173, 122, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    h1 { font-size: 18px; margin: 0; font-weight: 600; line-height: 1.25; }
+    h2 { font-size: 16px; margin: 0; font-weight: 600; line-height: 1.3; }
+    h3 { font-size: 15px; margin: 0; font-weight: 600; }
+    p { margin: 0; font-size: 14px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .gold { color: var(--gold); }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border);
+      color: var(--gold);
+    }
+    .pill-neutral {
+      display: inline-block;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sub);
+      border: 1px solid var(--border-soft);
+      color: var(--text);
+    }
+    button.btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--sub);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.btn.active {
+      background: var(--gold-soft);
+      border-color: var(--border);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-qr {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 760px) {
+      .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3, .grid-qr { grid-template-columns: 1fr; }
+    }
+    .stage-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--sub);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .stage-btn:hover { border-color: var(--border); }
+    .node-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .node-trigger {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      background: transparent;
+      border: 0;
+      color: var(--text);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .node-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+    .node-chevron {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      transition: transform 0.18s ease;
+    }
+    .node-open .node-chevron { transform: rotate(90deg); }
+    .connector {
+      width: 2px;
+      height: 14px;
+      margin: 0 auto;
+      background: rgba(196, 173, 122, 0.55);
+    }
+    ul.bullets {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    ul.bullets li + li { margin-top: 6px; }
+    .hidden { display: none !important; }
+    body.client-mode .guide-only { display: none !important; }
+    .zoom-stage {
+      transform-origin: top left;
+      transition: transform 0.2s ease, width 0.2s ease;
+    }
+    .divider-top {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap stack">
+
+    <!-- BARRA DE CREDENCIALES Y CONTROLES PARA IPAD -->
+    <div class="card stack">
+      <div class="row-between">
+        <div class="row-wrap" style="gap:12px;">
+          <div class="monogram">FR</div>
+          <div>
+            <div class="row-wrap" style="gap:8px;">
+              <h1>Fabricio Rivas · Escribano Público independiente</h1>
+              <span class="pill">Boceto iPad (ES)</span>
+            </div>
+            <p class="muted" style="margin-top:4px;">
+              Matrícula SCJ 17058/5 · Universidad CLAEH · Miembro AEU · ARTOWER, Punta del Este · [Ejerciendo desde ____ · completar]
+            </p>
+          </div>
+        </div>
+
+        <div class="row-wrap">
+          <button type="button" id="btnMode" class="btn active" onclick="toggleMode()">Vista actual: Modo Guía (para narrar)</button>
+          <button type="button" id="btnTheme" class="btn" onclick="toggleTheme()">Cambiar a iPad Claro</button>
+        </div>
+      </div>
+
+      <div class="guide-only gold-box" style="font-size:12px;">
+        <strong>Nota de reunión presencial:</strong> en el iPad no ponemos foto porque Fabricio está sentado frente al cliente (la foto se suma solo en la versión web si la publicamos). Toca cualquier etapa para ampliar en la mesa o usa el zoom táctil.
+      </div>
+
+      <div class="row-between divider-top" style="margin-top:0;">
+        <div class="tabs">
+          <button type="button" id="tab-mapa" class="btn active" onclick="setTab('mapa')">1. Mapa y Cronología de Compra</button>
+          <button type="button" id="tab-diferencial" class="btn" onclick="setTab('diferencial')">2. Diferencial y Track Record</button>
+          <button type="button" id="tab-qr" class="btn" onclick="setTab('qr')">3. QR para llevarse la ruta</button>
+        </div>
+
+        <div class="row-wrap">
+          <span class="muted">Zoom:</span>
+          <button type="button" id="z-0.9" class="btn" onclick="setZoom(0.9)">90%</button>
+          <button type="button" id="z-1" class="btn active" onclick="setZoom(1)">100%</button>
+          <button type="button" id="z-1.12" class="btn" onclick="setZoom(1.12)">112%</button>
+          <button type="button" id="btnToggleAll" class="btn" onclick="toggleAllNodes()">Ampliar todo</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="zoomStage" class="zoom-stage stack">
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 1: QUÉ ES UN ESCRIBANO EN UY + CRONOLOGÍA + ÁRBOL -->
+      <!-- ========================================================= -->
+      <section id="panel-mapa" class="stack">
+
+        <!-- BLOQUE CLAVE AGREGADO: QUÉ ES UN ESCRIBANO PÚBLICO EN URUGUAY -->
+        <div class="card">
+          <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px;">
+            Punto de partida para extranjeros (EEUU y Europa)
+          </div>
+          <h2 style="margin-bottom:8px;">¿Qué es un Escribano Público en Uruguay?</h2>
+          <p style="font-size:14px;">
+            En Uruguay, el <strong>Escribano Público</strong> es un profesional universitario egresado de Facultad de Derecho e investido de fe pública por la Suprema Corte de Justicia (muy distinto a un <em>notary</em> de EEUU que solo sella firmas). Es quien redacta y revisa los contratos, estudia la historia completa del inmueble, protege tu seña en custodia notarial y autoriza la escritura definitiva.
+          </p>
+        </div>
+
+        <!-- RESUMEN DE LAS 5 ETAPAS -->
+        <div class="card">
+          <div class="muted" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">
+            Ruta completa del comprador en Punta del Este y Maldonado (toca una etapa para ampliar)
+          </div>
+          <div class="grid-5">
+            <button type="button" class="stage-btn" onclick="focusNode('n1')">
+              <div class="gold" style="font-size:12px;font-weight:700;">01 · Te gustó algo</div>
+              <div style="font-size:12px;margin-top:3px;">Consulta mínima antes de ofertar</div>
+            </button>
+            <button type="button" class="stage-btn" onclick="focusNode('n2')">
+              <div class="gold" style="font-size:12px;font-weight:700;">02 · Oferta y Reserva</div>
+              <div style="font-size:12px;margin-top:3px;">Custodia de seña + Poder local</div>
+            </button>
+            <button type="button" class="stage-btn" onclick="focusNode('n3')">
+              <div class="gold" style="font-size:12px;font-weight:700;">03 · Estudio Títulos</div>
+              <div style="font-size:12px;margin-top:3px;">Árbol: Usado vs. Nuevo</div>
+            </button>
+            <button type="button" class="stage-btn" onclick="focusNode('n4')">
+              <div class="gold" style="font-size:12px;font-weight:700;">04 · Si algo falla</div>
+              <div style="font-size:12px;margin-top:3px;">Árbol de castigo y seña</div>
+            </button>
+            <button type="button" class="stage-btn" onclick="focusNode('n5')">
+              <div class="gold" style="font-size:12px;font-weight:700;">05 · Escritura y Vida</div>
+              <div style="font-size:12px;margin-top:3px;">Firma y trámites en Uruguay</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ETAPA 01 -->
+        <div id="n1" class="node-card node-open">
+          <button type="button" class="node-trigger" onclick="toggleNode('n1')">
+            <div>
+              <div class="row-wrap" style="margin-bottom:4px;">
+                <span class="pill">Etapa 01</span>
+                <span class="muted">Momento de arranque</span>
+              </div>
+              <h2>Te gustó una propiedad: ¿en qué momento llamas a Fabricio?</h2>
+            </div>
+            <span class="node-chevron">›</span>
+          </button>
+          <div class="node-body stack">
+            <div class="grid-2">
+              <div class="sub">
+                <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">Lo que hacemos al elegir inmueble</div>
+                <p>Apenas ves una propiedad que quieres ofertar, llamas o escribes a Fabricio. Solicitamos un certificado registral mínimo preliminar y revisamos lo disponible para detectar alertas tempranas antes de que firmes nada.</p>
+              </div>
+              <div class="sub">
+                <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">¿Se pueden tener los papeles antes de la oferta?</div>
+                <p>En el mercado uruguayo, el vendedor entrega la carpeta completa recién después de aceptada la oferta o firmada la reserva. Por eso el chequeo previo es mínimo y en esa instancia todavía nada asegura el título definitivo.</p>
+              </div>
+            </div>
+            <div class="guide-only gold-box" style="font-size:12px;">
+              <strong>Guion en la mesa:</strong> "Nos escribes antes de ofertar con la ubicación y el monto. Revisamos lo mínimo al momento y te preparamos la reserva para que tu dinero no quede expuesto hasta ver los papeles completos."
+            </div>
+          </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- ETAPA 02 -->
+        <div id="n2" class="node-card">
+          <button type="button" class="node-trigger" onclick="toggleNode('n2')">
+            <div>
+              <div class="row-wrap" style="margin-bottom:4px;">
+                <span class="pill">Etapa 02</span>
+                <span class="muted">Oferta aceptada · Resguardo del dinero</span>
+              </div>
+              <h2>Boleto de Reserva, custodia notarial de la seña y Power of Attorney</h2>
+            </div>
+            <span class="node-chevron">›</span>
+          </button>
+          <div class="node-body hidden stack">
+            <div class="grid-2">
+              <div class="sub">
+                <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">Protección al entregar la seña</div>
+                <ul class="bullets">
+                  <li>Revisión y redacción del borrador de reserva antes de transferir un dólar.</li>
+                  <li>Custodia notarial de la seña bajo condiciones de títulos perfectos y libres de deudas.</li>
+                  <li>Cláusula expresa de aprobación crediticia y tasación si compras con financiamiento bancario.</li>
+                </ul>
+              </div>
+              <div class="sub stack">
+                <div class="row-between">
+                  <span class="gold" style="font-size:12px;font-weight:700;">Rama lateral · ¿Vas y vienes del país?</span>
+                  <button type="button" class="btn active" style="padding:3px 9px;font-size:12px;" onclick="toggleSub('sub-poa')">Ampliar rama POA</button>
+                </div>
+                <p>Si dejas Uruguay mientras corre el estudio de títulos, firmamos un <strong>Power of Attorney específico</strong> en Punta del Este antes de tu regreso.</p>
+                <div id="sub-poa" class="hidden divider-top muted" style="font-size:12px;">
+                  <strong>Qué te ahorra el Power of Attorney local:</strong> queda en español y listo para uso registral en Uruguay. Evitas otorgar poder en el exterior, legalizar con Apostilla y traducir con Traductor Público, además de evitar un segundo viaje solo para escriturar.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- ETAPA 03 -->
+        <div id="n3" class="node-card">
+          <button type="button" class="node-trigger" onclick="toggleNode('n3')">
+            <div>
+              <div class="row-wrap" style="margin-bottom:4px;">
+                <span class="pill">Etapa 03 · Árbol comparativo</span>
+                <span class="muted">Post oferta y reserva · El corazón del trabajo notarial</span>
+              </div>
+              <h2>Estudio Completo de Títulos: Usado vs. Obra Nueva y por qué el honorario es el mismo</h2>
+            </div>
+            <span class="node-chevron">›</span>
+          </button>
+          <div class="node-body hidden stack">
+            <div class="row-wrap">
+              <button type="button" id="btn-branch-usado" class="btn active" onclick="setTreeBranch('usado')">Rama A · Propiedad Usada (trabajo histórico)</button>
+              <button type="button" id="btn-branch-nuevo" class="btn" onclick="setTreeBranch('nuevo')">Rama B · Obra Nueva / Desarrollo</button>
+              <button type="button" id="btn-branch-ambos" class="btn" onclick="setTreeBranch('ambos')">Comparar ambas ramas</button>
+            </div>
+
+            <div id="branchGrid" class="grid-2">
+              <div id="branch-usado" class="sub stack">
+                <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;">Rama A · Propiedad Usada</div>
+                <div class="muted">Casas, apartamentos, barrios privados o chacras con historia previa</div>
+                <ul class="bullets">
+                  <li>Revisión completa hacia atrás de toda la cadena de escrituras y titulares previos hasta su raíz legal.</li>
+                  <li>Control de hipotecas, embargos, interdicciones personales y regímenes conyugales de cada dueño anterior.</li>
+                  <li>Verificación de planos, metros declarados y cierre de obra ante BPS e Intendencia de Maldonado.</li>
+                </ul>
+              </div>
+
+              <div id="branch-nuevo" class="sub stack">
+                <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;">Rama B · Obra Nueva / Desarrollo</div>
+                <div class="muted">Unidades a estrenar o compras de pozo y desarrollo en Punta del Este</div>
+                <ul class="bullets">
+                  <li>Auditoría de la sociedad desarrolladora, permisos, habilitaciones municipales y terreno de origen.</li>
+                  <li>Control del reglamento de copropiedad, fraccionamiento horizontal y entrega definitiva de la unidad.</li>
+                  <li>Garantías contractuales, cronograma de cuotas, posesión y cierre de obra sin deudas ocultas para el comprador.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="gold-box">
+              <strong class="gold">Por qué el honorario notarial es equivalente en usado y en nuevo:</strong> en ambos casos el Escribano Público asume la responsabilidad profesional y patrimonial íntegra sobre la validez jurídica de tu inversión y su futura reventa. Lo que cambia es dónde está la complejidad técnica: décadas de historial de dueños en lo usado, frente a la estructura societaria, constructiva y contractual en un desarrollo nuevo.
+            </div>
+
+            <div class="guide-only sub muted" style="font-size:12px;">
+              <strong>Nota para narrar en la mesa:</strong> en voz alta puedes comentar la profundidad histórica que marca la ley uruguaya para sanear títulos en propiedades usadas, aclarando que por volumen de archivo casi duplica en papeleo a una unidad a estrenar.
+            </div>
+          </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- ETAPA 04 -->
+        <div id="n4" class="node-card">
+          <button type="button" class="node-trigger" onclick="toggleNode('n4')">
+            <div>
+              <div class="row-wrap" style="margin-bottom:4px;">
+                <span class="pill">Etapa 04 · Árbol de riesgo</span>
+                <span class="muted">Pregunta clave: "¿Hay castigo si se cae la operación?"</span>
+              </div>
+              <h2>¿Qué ocurre si los papeles observan un problema o alguien desiste?</h2>
+            </div>
+            <span class="node-chevron">›</span>
+          </button>
+          <div class="node-body hidden stack">
+            <div class="row-wrap">
+              <button type="button" id="rbtn-vendedor" class="btn active" onclick="selectRisk('vendedor')">Si el problema está del lado Vendedor</button>
+              <button type="button" id="rbtn-comprador" class="btn" onclick="selectRisk('comprador')">Si desiste el Comprador</button>
+            </div>
+
+            <div id="risk-vendedor" class="sub stack">
+              <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;">Escenario A · Títulos con observaciones o incumplimiento del Vendedor</div>
+              <p><strong>Castigo al comprador: cero.</strong> Si del estudio de títulos surge un gravamen, embargo, obra sin regularizar que impide escriturar o el vendedor se retira teniendo todo para avanzar, tu seña en custodia notarial vuelve íntegra a ti. Según lo pactado en el boleto, aplica además la penalidad acordada a cargo de quien incumplió.</p>
+            </div>
+
+            <div id="risk-comprador" class="sub stack hidden">
+              <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;">Escenario B · Desistimiento o crédito del lado Comprador</div>
+              <ul class="bullets">
+                <li><strong>Con cláusula de crédito hipotecario (protegido por Fabricio en el boleto):</strong> si el banco rechaza la operación o la tasación dentro del plazo pactado, se activa la salida prevista sin penalidad y recuperas tu seña.</li>
+                <li><strong>Desistimiento sin causa pactada (con títulos en orden):</strong> el comprador pierde el monto fijado en la reserva o se aplica la multa acordada como indemnización al vendedor.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="connector"></div>
+
+        <!-- ETAPA 05 -->
+        <div id="n5" class="node-card">
+          <button type="button" class="node-trigger" onclick="toggleNode('n5')">
+            <div>
+              <div class="row-wrap" style="margin-bottom:4px;">
+                <span class="pill">Etapa 05</span>
+                <span class="muted">Cierre y continuidad</span>
+              </div>
+              <h2>Escritura definitiva, inscripción y todo lo que cubres luego en el mismo estudio</h2>
+            </div>
+            <span class="node-chevron">›</span>
+          </button>
+          <div class="node-body hidden stack">
+            <div class="grid-2">
+              <div class="sub">
+                <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">En la compraventa</div>
+                <p>Coordinación de firma presencial o por Power of Attorney, mesa con el banco si existe hipoteca, pago de tributos e inscripción definitiva de tu propiedad en los Registros Públicos.</p>
+              </div>
+              <div class="sub">
+                <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">Continuidad para tu vida en Uruguay</div>
+                <ul class="bullets">
+                  <li>Certificados notariales de ingresos para Migración, bancos y alquileres.</li>
+                  <li>Certificación de firmas en el día y poderes bancarios o generales.</li>
+                  <li>Compra y cartas poder de vehículos, además de gestión societaria.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 2: DIFERENCIAL Y TRACK RECORD                     -->
+      <!-- ========================================================= -->
+      <section id="panel-diferencial" class="hidden stack">
+        <div class="card stack">
+          <div>
+            <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Por qué Fabricio (romper el commodity en 3 minutos)</div>
+            <h2 style="margin-top:4px;">Lo que otros estudios prometen igual en papel, pero ejecutan distinto</h2>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub">
+              <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">01 · Independencia real del comprador</div>
+              <p>En Uruguay tú eliges a tu propio Escribano Público universitario. Fabricio responde a tus intereses patrimoniales, separado del vendedor, del corredor y del banco que financia la compra.</p>
+            </div>
+            <div class="sub">
+              <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">02 · El titular atiende y firma tu carpeta</div>
+              <p>A diferencia de estructuras grandes donde el socio recibe en la primera charla y delega todo el estudio en juniors, Fabricio sigue tu operación de punta a punta hasta inscribir la escritura.</p>
+            </div>
+            <div class="sub">
+              <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">03 · Velocidad de respuesta y seguimiento</div>
+              <p>Atención directa por WhatsApp desde el primer borrador, sin burocracia de mesa de entradas para pedir un certificado mínimo o revisar una cláusula de reserva a tiempo.</p>
+            </div>
+            <div class="sub">
+              <div class="gold" style="font-size:12px;font-weight:700;margin-bottom:5px;">04 · Puente idiomático claro en inglés y portugués</div>
+              <p>Coordinación escrita ágil en inglés y portugués entre reuniones, junto con interpretación presencial en inglés cuando hace falta acompañar definiciones clave sin perder matices legales.</p>
+            </div>
+          </div>
+
+          <div class="grid-2 divider-top">
+            <div>
+              <div class="muted" style="font-weight:600;margin-bottom:6px;">Perfiles internacionales atendidos</div>
+              <div class="row-wrap">
+                <span class="pill">Argentina</span>
+                <span class="pill">Brasil</span>
+                <span class="pill">Estados Unidos</span>
+                <span class="pill">Europa</span>
+              </div>
+            </div>
+            <div>
+              <div class="muted" style="font-weight:600;margin-bottom:6px;">Tipologías resueltas en Maldonado</div>
+              <div class="row-wrap">
+                <span class="pill-neutral">Edificios</span>
+                <span class="pill-neutral">Barrios privados</span>
+                <span class="pill-neutral">Chacras</span>
+                <span class="pill-neutral">Desarrollos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card stack">
+          <div class="row-between">
+            <div>
+              <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Track Record (casos complejos anónimos)</div>
+              <h3>3 historias reales para narrar en la mesa</h3>
+            </div>
+            <span class="guide-only pill">Completar con Fabricio antes de traducir a EN</span>
+          </div>
+
+          <div class="grid-3">
+            <div class="sub stack">
+              <div class="gold" style="font-size:12px;font-weight:700;">Caso 01 · [A validar con Fabricio]</div>
+              <div style="font-size:13px;font-weight:600;">Crédito hipotecario + obra pendiente en BPS</div>
+              <p class="muted" style="font-size:13px;">Situación: comprador preaprobado con reforma sin regularizar en la propiedad. Cómo intervino Fabricio para resguardar la seña y regularizar plazos con el banco.</p>
+            </div>
+            <div class="sub stack">
+              <div class="gold" style="font-size:12px;font-weight:700;">Caso 02 · [A validar con Fabricio]</div>
+              <div style="font-size:13px;font-weight:600;">Cierre desde el exterior con Power of Attorney</div>
+              <p class="muted" style="font-size:13px;">Situación: comprador extranjero en estadía breve que otorgó poder en Punta del Este durante la reserva y escrituró sin regresar a Uruguay.</p>
+            </div>
+            <div class="sub stack">
+              <div class="gold" style="font-size:12px;font-weight:700;">Caso 03 · [A validar con Fabricio]</div>
+              <div style="font-size:13px;font-weight:600;">Barrio privado / chacra / desarrollo</div>
+              <p class="muted" style="font-size:13px;">Situación: operación en desarrollo o urbanización con plazos constructivos, servidumbres o documentación societaria compleja resuelta antes de escriturar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 3: QR PARA LLEVARSE ESTE MAPA AL TELÉFONO         -->
+      <!-- ========================================================= -->
+      <section id="panel-qr" class="hidden">
+        <div class="card grid-qr">
+          <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;border-radius:16px;background:#f8f7f4;border:1px solid rgba(196,173,122,0.5);">
+            <svg viewBox="0 0 120 120" width="160" height="160" aria-label="Código QR de maqueta">
+              <rect width="120" height="120" fill="#f8f7f4"/>
+              <rect x="8" y="8" width="32" height="32" fill="none" stroke="#10100f" stroke-width="5"/>
+              <rect x="17" y="17" width="14" height="14" fill="#10100f"/>
+              <rect x="80" y="8" width="32" height="32" fill="none" stroke="#10100f" stroke-width="5"/>
+              <rect x="89" y="17" width="14" height="14" fill="#10100f"/>
+              <rect x="8" y="80" width="32" height="32" fill="none" stroke="#10100f" stroke-width="5"/>
+              <rect x="17" y="89" width="14" height="14" fill="#10100f"/>
+              <rect x="48" y="10" width="8" height="8" fill="#10100f"/>
+              <rect x="60" y="10" width="10" height="8" fill="#c4ad7a"/>
+              <rect x="48" y="24" width="12" height="8" fill="#10100f"/>
+              <rect x="10" y="48" width="8" height="12" fill="#10100f"/>
+              <rect x="26" y="52" width="10" height="10" fill="#c4ad7a"/>
+              <rect x="46" y="46" width="28" height="28" rx="4" fill="#10100f"/>
+              <text x="60" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#c4ad7a">FR</text>
+              <rect x="82" y="48" width="10" height="10" fill="#10100f"/>
+              <rect x="98" y="52" width="12" height="8" fill="#10100f"/>
+              <rect x="48" y="84" width="10" height="10" fill="#10100f"/>
+              <rect x="66" y="82" width="14" height="10" fill="#c4ad7a"/>
+              <rect x="88" y="80" width="10" height="14" fill="#10100f"/>
+              <rect x="102" y="96" width="10" height="14" fill="#10100f"/>
+              <rect x="50" y="100" width="22" height="10" fill="#10100f"/>
+            </svg>
+            <span style="font-size:12px;font-weight:600;color:#10100f;margin-top:8px;">Maqueta visual · QR final en EN</span>
+          </div>
+
+          <div class="stack">
+            <div class="gold" style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">Continuidad post reunión</div>
+            <h2>Escanea para llevarte esta hoja de ruta en tu teléfono</h2>
+            <p>Como ya tienen el WhatsApp de Fabricio agendado, este QR les deja la cronología completa en el celular para volver a consultarla antes de pasar una oferta, comparar usado vs. nuevo y recordar cuándo llamar.</p>
+            <div class="grid-2">
+              <div class="sub" style="font-size:12px;">
+                <strong>WhatsApp directo:</strong> +598 99 431 185
+              </div>
+              <div class="sub" style="font-size:12px;">
+                <strong>Estudio:</strong> ARTOWER · Francisco Salazar y Chiverta, Punta del Este
+              </div>
+            </div>
+            <div class="guide-only gold-box" style="font-size:12px;">
+              <strong>Siguiente paso técnico al aprobar el boceto:</strong> al confirmar estos puntos y sumar el año de inicio + 3 casos reales con Fabricio, generamos la versión definitiva en inglés y el QR real apuntando a esa URL.
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    function setTab(tab) {
+      ['mapa', 'diferencial', 'qr'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+    function setZoom(factor) {
+      const stage = document.getElementById('zoomStage');
+      stage.style.transform = 'scale(' + factor + ')';
+      stage.style.width = (100 / factor) + '%';
+      ['0.9', '1', '1.12'].forEach(z => {
+        document.getElementById('z-' + z).classList.toggle('active', String(factor) === z);
+      });
+    }
+    function toggleNode(id) {
+      const card = document.getElementById(id);
+      const body = card.querySelector('.node-body');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      card.classList.toggle('node-open', isHidden);
+    }
+    function focusNode(id) {
+      setTab('mapa');
+      const card = document.getElementById(id);
+      card.querySelector('.node-body').classList.remove('hidden');
+      card.classList.add('node-open');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+    let allExpanded = false;
+    function toggleAllNodes() {
+      allExpanded = !allExpanded;
+      document.querySelectorAll('.node-card').forEach(card => {
+        card.querySelector('.node-body').classList.toggle('hidden', !allExpanded);
+        card.classList.toggle('node-open', allExpanded);
+      });
+      document.getElementById('btnToggleAll').textContent = allExpanded ? 'Contraer todo' : 'Ampliar todo';
+    }
+    function toggleSub(id) {
+      document.getElementById(id).classList.toggle('hidden');
+    }
+    function setTreeBranch(mode) {
+      const u = document.getElementById('branch-usado');
+      const n = document.getElementById('branch-nuevo');
+      const grid = document.getElementById('branchGrid');
+      if (mode === 'usado') {
+        u.classList.remove('hidden'); n.classList.add('hidden');
+        grid.style.gridTemplateColumns = '1fr';
+      } else if (mode === 'nuevo') {
+        n.classList.remove('hidden'); u.classList.add('hidden');
+        grid.style.gridTemplateColumns = '1fr';
+      } else {
+        u.classList.remove('hidden'); n.classList.remove('hidden');
+        grid.className = 'grid-2';
+        grid.style.gridTemplateColumns = '';
+      }
+      ['usado', 'nuevo', 'ambos'].forEach(k => {
+        document.getElementById('btn-branch-' + k).classList.toggle('active', k === mode);
+      });
+    }
+    function selectRisk(side) {
+      document.getElementById('risk-vendedor').classList.toggle('hidden', side !== 'vendedor');
+      document.getElementById('risk-comprador').classList.toggle('hidden', side !== 'comprador');
+      ['vendedor', 'comprador'].forEach(s => {
+        document.getElementById('rbtn-' + s).classList.toggle('active', s === side);
+      });
+    }
+    function toggleMode() {
+      const isClient = document.body.classList.toggle('client-mode');
+      document.getElementById('btnMode').textContent = isClient
+        ? 'Vista actual: Modo Cliente (limpio)'
+        : 'Vista actual: Modo Guía (para narrar)';
+    }
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('light-theme');
+      document.getElementById('btnTheme').textContent = isLight
+        ? 'Cambiar a iPad Oscuro'
+        : 'Cambiar a iPad Claro';
+    }
+  </script>
+</body>
+</html>

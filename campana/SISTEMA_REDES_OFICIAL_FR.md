@@ -1,21 +1,24 @@
-# Sistema Oficial de Redes Sociales y Dirección de Arte — Fabricio Rivas (Escribano Público)
+# Sistema Oficial de Redes Sociales y Dirección de Arte · Fabricio Rivas (Escribano Público)
 
 **Cuenta Aprobalo:** `157b0649-9026-47c3-8a3a-efa62587877b`  
 **Matrícula habilitante:** SCJ `17058/5` · **Ubicación física:** `ARTOWER · Francisco Salazar y Chiverta, Punta del Este, Uruguay`
 
 ---
 
-## 0. Principio de Raíz Única: Prohibición de Silos y Diseño Cosmético
+## 0. Principio de Raíz Única y Publicidad Años 80 (Conflicto Público, Técnica Privada)
 
-Las redes sociales NO son un circuito cerrado de diseño ni un fin en sí mismo. **Todo posteo, reel o artículo nace obligatoriamente del Dossier de Raíz (`claude/`)**:
-1. **Intención Real de Búsqueda:** Extraída de `auditoria-ads-sitio-FR-12-11.md` y `claude/MIGRACION_CURADA_ADS_Y_CRITERIO_FR.md` (términos con urgencia y dinero en juego: compraventas, revisión de títulos de 30 años, poderes consulares, certificados bancarios).
-2. **Fricciones de Trinchera:** Extraídas de `claude/Registro semanal de consultas - FR.md` (las dudas, miedos y objeciones que verbalizan clientes reales por teléfono y WhatsApp).
-3. **Derivación Simultánea:** Un dolor documentado se resuelve en 4 frentes coordinados:
-   - **Google Ads:** Anuncio directo para quien busca hoy.
-   - **Web / Landing:** Triaje en 1 pantalla Above-the-Fold (`/real-estate`, `/certificar-firma-punta-del-este`).
-   - **Blog Criterio Notarial:** Respaldo técnico exhaustivo (SEO/GEO).
-   - **Redes Sociales:** Alerta patrimonial en carrusel/reel que detiene el scroll de brokers y compradores.
-*Filtro de Descarte:* Si una idea no resuelve una fricción documentada en `claude/`, **se descarta automáticamente**. Prohibido inventar contenido desde la cosmética.
+Las redes sociales NO son un circuito cerrado de diseño ni un boletín académico para colegas. **Todo posteo, reel o artículo nace del Dossier de Raíz (`claude/`)**:
+1. **Intención Real de Búsqueda:** Extraída de Search Console, Google Ads y `claude/BANCO_BUSQUEDAS_REALES_SC_FR.md` (términos con dinero o riesgo real en juego: compraventas, estudio completo de títulos, poderes, certificados de ingresos, cartas poder).
+2. **Fricciones de Trinchera:** Extraídas de `claude/Registro semanal de consultas - FR.md` (las dudas y trabas que verbalizan clientes reales por teléfono y WhatsApp).
+3. **Doble Carril (Redes vs. Web/IA):**
+   - **Redes Sociales:** `1` escena humana en `3` golpes secos (problema → consecuencia → qué mandar por WhatsApp), cero listas escolares y cero explicación técnica. **Higiene algorítmica:** desde la cuenta oficial no se interactúa con colegas Escribanos; se interactúa con inmobiliarias, brokers y compradores en Maldonado.
+   - **Google Ads:** Anuncio directo para quien busca hoy con ancla geográfica.
+   - **Web / Landing:** Cajita de triaje a WhatsApp arriba del pliegue + respuesta breve (`3` líneas) de problema y riesgo para Google y ChatGPT, sin manuales internos.
+   - **Blog Criterio Notarial:** Problema, riesgo real y puerta a WhatsApp (sin cátedra nivel facultad ni recetas técnicas para competidores).
+4. **Criterio no binario sobre *"Qué es..."* y *"Paso 1 / Paso 2"*:** están permitidos cuando nombran el riesgo del cliente o le indican cómo coordinar con el estudio; quedan prohibidos cuando explican el oficio interno del Escribano.
+5. **Prueba del Colega (obligatoria antes de pasar cualquier pieza a aprobación):**
+   - *Pregunta 1:* Si la lee otro Escribano de alrededor, ¿aprende cómo trabajamos o cómo resolver un caso? → Se reescribe.
+   - *Pregunta 2:* Si la lee un comprador, viajero o extranjero con un problema activo, ¿reconoce su traba en `2` segundos y entiende qué dato mandar por WhatsApp? → Si falta claridad, se reescribe.
 
 ---
 
@@ -53,12 +56,11 @@ Las redes sociales NO son un circuito cerrado de diseño ni un fin en sí mismo.
 
 * **Cadencia semanal en Instagram:** Martes libre · Lunes, Miércoles, Viernes y Sábados: Reel `9:16` · Jueves: Carrusel `4:5`.
 
-### A) Instagram — Post Carrusel Editorial (`4:5` · `1080x1350`)
-* **Estructura fija de 3 a 4 placas (siempre `mean_luma <= 39`):**
-  1. **Placa 01 (Portada):** Matriz 1 (Arquitectura) o Matriz 3A (Solo Letras Carbón). Plantea el riesgo patrimonial o fricción documental concreta.
-  2. **Placa 02 (Criterio):** Matriz 3A (Carbón). Explica qué se audita o verifica en los registros y por qué resguarda la operación.
-  3. **Placa 03 (Resguardo):** Matriz 3B (Bronce / Oro Apagado). Regla concreta o cláusula que previene el conflicto.
-  4. **Placa 04 (Cierre):** Matriz 2 (Retrato + firma + Matrícula SCJ `17058/5` + WhatsApp `+598 99 431 185` + *"Consulta el enlace en bio"*).
+### A) Instagram · Post Carrusel Editorial (`4:5` · `1080x1350`)
+* **Estructura fija años 80 de `3` golpes secos (`mean_luma <= 39`, tope `<=12–15` palabras por placa, `70%` vacío oscuro, cero viñetas didácticas):**
+  1. **Placa 01 (Escena del problema):** Matriz 3A (Solo Letras Carbón) o Matriz 1 (Arquitectura). Lugar y minuto exacto donde se traba el plan del cliente.
+  2. **Placa 02 (Consecuencia real):** Matriz 3B (Bronce / Oro Apagado). Qué pierde o qué se frena si avanza sin respaldo, sin explicar la técnica notarial.
+  3. **Placa 03 (Salida privada a WhatsApp):** Matriz 2 (Retrato + firma + Matrícula SCJ `17058/5` + qué dato puntual enviar por WhatsApp + *"Enlace en bio"*).
 
 ### B) Instagram — Reel Tipográfico (`9:16` · `1080x1920` · MP4)
 * **Etapa actual (previa a grabación a cámara):** Video con movimiento real (paneo/zoom sobre arquitectura bajo velo carbón, entrada secuencial de bloques en sans geométrica dentro de zona segura `y = 300..1440` y cierre con `FOTO OPTIMIZADA PERFIL.mp4` o retrato integrado).
@@ -74,11 +76,12 @@ Las redes sociales NO son un circuito cerrado de diseño ni un fin en sí mismo.
 
 ## 4. Gatekeeper Pre-Aprobalo (Auditoría Obligatoria Antes de Pasar a Aprobación)
 
-Toda pieza nace como borrador técnico interno y **solo pasa a `listo_para_aprobar`** en Aprobalo Cloud tras aprobar 4 verificaciones automáticas:
-1. **Control de píxeles:** `mean_luma <= 39` en todas las placas (cero saltos a fondos claros).
-2. **Linter SÍ/NO (`lint_copys.py`):** `0` adverbios en `-mente`, `0` negaciones por contraste, `0` URLs en Instagram, tuteo formal estricto y ausencia de términos prohibidos.
-3. **Control audiovisual en Reels:** Pista oficial con *fade* in/out en español; instrumental pura en inglés; texto dentro de zona segura.
-4. **Integridad de enlaces:** Activos accesibles antes de notificar en Telegram.
+Toda pieza nace como borrador técnico interno y **solo pasa a `listo_para_aprobar`** en Aprobalo Cloud tras aprobar `5` verificaciones:
+1. **Control de píxeles:** `mean_luma <= 39` en todas las placas (cero saltos a fondos claros) y `70%` de vacío oscuro en carruseles.
+2. **Linter SÍ/NO (`lint_copys.py`):** `0` adverbios en `-mente`, `0` negaciones por contraste, `0` URLs en Instagram, tuteo formal estricto, ausencia de términos prohibidos y tope `<=15` palabras sin listas escolares por placa.
+3. **Prueba del Colega:** confirmada que la pieza no enseña cómo trabaja el estudio a competidores y sí muestra escena + riesgo + WhatsApp al cliente real.
+4. **Control audiovisual en Reels:** Pista oficial con *fade* in/out en español; instrumental pura en inglés; texto dentro de zona segura.
+5. **Integridad de enlaces:** Activos accesibles antes de notificar en Telegram.
 
 ---
 
@@ -100,11 +103,11 @@ El chasis de marca es inmutable en calidad lumínica y tipografía, pero se adap
 
 1. **Compuerta A — Bóveda Multimedia Real (`boveda_multimedia/retratos_reales/` y `videos_camara/`):**
    - *Regla de Sustitución en Cascada:* Tan pronto se añaden fotos reales de Fabricio en su estudio o firmando escrituras, el generador reemplaza automáticamente la Matriz 2 por la fotografía real aplicando máscara con borde suavizado y contraste sobre carbón. Lo real tiene prioridad 1 sobre la maqueta.
-2. **Compuerta B — Matrices de Temporada (`boveda_multimedia/temporadas/`):**
-   - *Módulo Verano Punta del Este (`verano_pde_2026/`):* Hereda la paleta carbón/oro y sans geométrica, pero activa ganchos de urgencia de temporada alta:
+2. **Compuerta B · Matrices de Temporada (`boveda_multimedia/temporadas/`):**
+   - *Módulo Verano Punta del Este (`verano_pde_2026/`):* Hereda la paleta carbón/oro y sans geométrica, activando escenas de temporada alta en formato años 80:
      - Alquileres de temporada: resguardo de seña, fianza e inventario con firma certificada.
-     - Compraventas express de verano: revisión de títulos contra reloj antes de señar en la playa.
-     - Poderes apostillados urgentes para extranjeros que quieren reservar sin viajar en enero.
+     - Compraventas express de verano: revisión de títulos antes de señar en la playa.
+     - Poderes apostillados y cartas poder de vehículo para cruzar frontera o reservar en enero.
 3. **Compuerta C — Guiones a Cámara con Safe Zone (15 a 30s):**
    - Cuando Fabricio grabe a cámara con celular, el guion se estructura en 3 bloques fijos:
      - **0 a 3s (Gancho de Fricción):** El problema que hace perder una reserva o dinero en Maldonado.

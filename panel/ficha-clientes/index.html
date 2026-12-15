@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Super Ficha de Admisión · Clientes Extranjeros</title>
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <style>
+    :root {
+      --bg: #e9e7e1;
+      --paper: #f8f7f4;
+      --card: #ffffff;
+      --ink: #111111;
+      --muted: #57544d;
+      --gold: #c4ad7a;
+      --gold-dark: #8e7642;
+      --border: #dcd8ce;
+      --reunion-bg: #16281f;
+      --reunion-fg: #ffffff;
+      --despues-bg: #f3ede0;
+      --despues-fg: #6b5628;
+      --privado-bg: #111111;
+      --privado-fg: #e9e7e1;
+      --ok-bg: #eaf4ee;
+      --ok-border: #8ec0a1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.45;
+      overflow-x: clip;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--ink);
+      color: #ffffff;
+      border-bottom: 2px solid var(--gold);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topbar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .progress-pill {
+      font-size: 13px;
+      font-weight: 600;
+      background: rgba(196, 173, 122, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(196, 173, 122, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .client-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .client-bar input,
+    .client-bar select {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #3a3934;
+      background: #1d1d1a;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .client-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-top {
+      appearance: none;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-top.primary {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn-top.danger {
+      border-color: #6b685f;
+      color: #d6d2ca;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid #3c3a35;
+      background: #1b1b18;
+      color: #d6d2ca;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--ink);
+      border-color: var(--gold);
+    }
+
+    .save-hint {
+      font-size: 12px;
+      color: #b7b3a8;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px 120px;
+    }
+
+    .intro-note {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .intro-note strong {
+      color: var(--ink);
+    }
+
+    .section-block {
+      margin-bottom: 26px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .section-count {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .q-card.is-answered {
+      border-color: var(--ok-border);
+      background: #fcfdfb;
+    }
+
+    .q-card.is-hidden {
+      display: none;
+    }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .q-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .q-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-reunion {
+      background: var(--reunion-bg);
+      color: var(--reunion-fg);
+    }
+
+    .badge-despues {
+      background: var(--despues-bg);
+      color: var(--despues-fg);
+      border: 1px solid #dccaa0;
+    }
+
+    .badge-privado {
+      background: var(--privado-bg);
+      color: var(--privado-fg);
+    }
+
+    .q-purpose {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .en-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .en-box-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .en-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold-dark);
+    }
+
+    .en-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .wa-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-mini {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .en-text {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .chip-btn.selected {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+
+    .q-notes {
+      width: 100%;
+      min-height: 54px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    .q-notes:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: rgba(17, 17, 17, 0.96);
+      border-top: 2px solid var(--gold);
+      padding: 10px 14px;
+    }
+
+    .bottom-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-action {
+      flex: 1 1 220px;
+      appearance: none;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-action.secondary {
+      background: #1f1f1c;
+      color: #ffffff;
+      border-color: #5b584e;
+    }
+
+    .btn-action.tertiary {
+      flex: 0 1 auto;
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 60;
+      background: #16281f;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(17, 17, 17, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 260px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 760px) {
+      .client-bar {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding-bottom: 155px;
+      }
+    }
+
+    @media print {
+      .topbar, .bottom-bar, .filter-row, .btn-mini, .wa-toggle, .chips-wrap, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .q-card {
+        break-inside: avoid;
+        border: 1px solid #bbbbbb;
+      }
+      .q-card.is-hidden {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-head">
+        <div class="brand-title">Super Ficha Privada · <span>Clientes Extranjeros</span></div>
+        <div class="progress-pill" id="progressPill">0 / 32 respondidas</div>
+      </div>
+
+      <div class="client-bar">
+        <input type="text" id="clientNameInput" placeholder="Nombre de la ficha (ej. Pareja compradora · 15/12)" aria-label="Nombre de la ficha">
+        <select id="clientSelect" aria-label="Fichas guardadas"></select>
+        <div class="client-actions">
+          <button type="button" class="btn-top primary" id="newClientBtn">+ Nueva ficha</button>
+          <button type="button" class="btn-top danger" id="deleteClientBtn">Borrar ficha</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-tabs" role="tablist">
+          <button type="button" class="filter-btn active" data-filter="all">Ver todo (32)</button>
+          <button type="button" class="filter-btn" data-filter="reunion">Solo En Reunión (13)</button>
+          <button type="button" class="filter-btn" data-filter="missing">Solo Faltantes</button>
+        </div>
+        <div class="save-hint" id="saveHint">Guardado en tu navegador</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="intro-note">
+      <strong>Lista única continua (sin páginas separadas):</strong> anota en el orden en que surja la charla. Marca opciones rápidas o escribe notas libres. Al salir, toca <strong>"Copiar para Antigravity"</strong> para traerme todo lo que ya sabes y la lista exacta de lo que falta, o <strong>"Copiar faltantes en inglés"</strong> para enviarle las preguntas pendientes al cliente por WhatsApp. <em>Tus fichas se guardan en este navegador y nadie más las ve.</em>
+    </div>
+
+    <div id="formContainer"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-inner">
+      <div class="action-group">
+        <button type="button" class="btn-action" id="copyAntigravityBtn">📋 Copiar para Antigravity (Tengo + Falta)</button>
+        <button type="button" class="btn-action secondary" id="copyWhatsappBtn">💬 Copiar faltantes en inglés (WhatsApp)</button>
+        <button type="button" class="btn-action tertiary" id="printBtn">🖨️ Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Texto listo para copiar</h3>
+        <button type="button" class="btn-top primary" id="closeModalBtn">Cerrar</button>
+      </div>
+      <textarea class="modal-textarea" id="modalTextarea" readonly></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn-action" id="modalCopyBtn" style="flex:0 1 auto;">Copiar todo ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'fr_super_ficha_clientes_v1';
+
+      var SECTIONS = [
+        {
+          id: 'bloque1',
+          title: 'Bloque 1 · Identidad, origen y contacto',
+          items: [
+            {
+              id: 1,
+              tag: 'reunion',
+              title: 'Nombres completos y canal preferido',
+              purpose: 'Identificar a los titulares y confirmar si coordinan por WhatsApp escrito.',
+              en: 'Could you confirm your full names as shown on your passports, and whether WhatsApp works best for day-to-day written follow-up?',
+              chips: ['Titular individual', 'Pareja / co-compradores', 'WhatsApp OK', 'Prefiere escrito en inglés']
+            },
+            {
+              id: 2,
+              tag: 'reunion',
+              title: 'Pasaportes y nacionalidades vigentes',
+              purpose: 'Definir si aplican a vía Mercosur/Asociados, familiar de uruguayo o No Mercosur (Medios de Vida).',
+              en: 'Which passports or nationalities do you hold? If you hold dual citizenship, please mention both.',
+              chips: ['Mercosur / Asociado', 'No Mercosur (UE / UK / EE. UU. / Otros)', 'Doble ciudadanía', 'Familiar de uruguayo']
+            },
+            {
+              id: 3,
+              tag: 'reunion',
+              title: 'Países donde vivieron en los últimos 5 años',
+              purpose: 'Definir de qué países deben traer antecedentes penales apostillados (estadía de 6 meses o más).',
+              en: 'Just so we know which background checks and apostilles apply, which countries have you lived in for six months or more over the past five years?',
+              chips: ['1 solo país', '2 o más países', 'Incluye EE. UU. (FBI)', 'Incluye Canadá (RCMP)', 'Incluye UE / UK / Turquía', 'País fuera de La Haya']
+            },
+            {
+              id: 4,
+              tag: 'despues',
+              title: 'Estado civil y grupo familiar',
+              purpose: 'Verificar si hay cónyuge o hijos menores involucrados en la compra o residencia.',
+              en: 'What is your marital status, and is anyone else (spouse, partner, or children) applying for residency or buying the property with you?',
+              chips: ['Casados', 'Soltero/a', 'Divorciado/a o viudo/a', 'Con hijos menores', 'Solo pareja']
+            },
+            {
+              id: 5,
+              tag: 'despues',
+              title: 'Cómo llegaron al estudio',
+              purpose: 'Registrar el canal de captación real (ChatGPT, Google, broker o recomendación).',
+              en: 'By the way, how did you find Fabricio\'s notarial office?',
+              chips: ['ChatGPT / IA', 'Google', 'Broker / Inmobiliaria', 'Recomendación', 'Instagram / LinkedIn']
+            }
+          ]
+        },
+        {
+          id: 'bloque2',
+          title: 'Bloque 2 · Propiedad y etapa de compra',
+          items: [
+            {
+              id: 6,
+              tag: 'reunion',
+              title: 'Etapa exacta de la búsqueda o compra',
+              purpose: 'Saber si están viendo opciones, por ofertar, por firmar reserva o con propiedad elegida.',
+              en: 'Where are you in the property search right now? Are you still viewing options, preparing an offer, or ready to sign a reservation?',
+              chips: ['Viendo opciones', 'Evaluando oferta', 'Por firmar reserva', 'Reserva firmada', 'Listo para promesa o escritura']
+            },
+            {
+              id: 7,
+              tag: 'reunion',
+              title: 'Tipo de inmueble, zona y rango estimado',
+              purpose: 'Entender el perfil de la operación (casa, apartamento, barrio privado, chacra, terreno) y su escala.',
+              en: 'What type of property and area are you focusing on (apartment, house, gated community, or land), and roughly what price range are you considering?',
+              chips: ['Casa', 'Apartamento', 'Barrio privado / Country', 'Terreno / Chacra', 'Punta del Este', 'La Barra / José Ignacio', 'Maldonado']
+            },
+            {
+              id: 8,
+              tag: 'reunion',
+              title: 'Plazo objetivo de compra y duración de estadía actual',
+              purpose: 'Saber hasta cuándo permanecen en Punta del Este ahora y cuándo esperan escriturar.',
+              en: 'How long are you staying in Punta del Este on this trip, and what is your target timeline to close the purchase?',
+              chips: ['Compra en 30–60 días', 'En 3–6 meses', 'Sin apuro / explorando', 'Regresa pronto a su país', 'Se queda en Uruguay']
+            },
+            {
+              id: 9,
+              tag: 'despues',
+              title: 'Inmobiliaria o broker interviniente',
+              purpose: 'Confirmar si trabajan con inmobiliaria y con quién coordinar documentación o reserva.',
+              en: 'Are you working with a specific real estate agent or brokerage on the properties you are viewing?',
+              chips: ['Con inmobiliaria / broker', 'Trato directo con vendedor', 'Varios brokers']
+            },
+            {
+              id: 10,
+              tag: 'despues',
+              title: 'Uso previsto del inmueble',
+              purpose: 'Distinguir vivienda permanente, segunda residencia de temporada o renta/inversión.',
+              en: 'Do you plan to use the property as your main residence, a seasonal home, or a rental investment?',
+              chips: ['Vivienda principal', 'Segunda vivienda / temporada', 'Inversión / alquiler']
+            },
+            {
+              id: 11,
+              tag: 'despues',
+              title: 'Titularidad: persona física o sociedad',
+              purpose: 'Confirmar si compran a nombre personal o mediante sociedad (local o extranjera).',
+              en: 'Do you intend to purchase the property in your personal names or through a company or legal entity?',
+              chips: ['A nombre personal', 'Sociedad uruguaya (SAS / SA)', 'Sociedad extranjera', 'Aún sin definir']
+            }
+          ]
+        },
+        {
+          id: 'bloque3',
+          title: 'Bloque 3 · Financiamiento, banco y origen de fondos',
+          items: [
+            {
+              id: 12,
+              tag: 'reunion',
+              title: 'Modalidad de pago: contado o crédito hipotecario',
+              purpose: 'Confirmar si existe financiamiento bancario en Uruguay, porque la hipoteca suma plazos y controles.',
+              en: 'Are you planning to purchase outright with your own funds or with a local mortgage loan?',
+              chips: ['Contado / fondos propios', 'Hipoteca en Uruguay', 'Combinado', 'Evalúa opciones']
+            },
+            {
+              id: 13,
+              tag: 'reunion',
+              title: 'Estado real con el banco (cuenta y preaprobación)',
+              purpose: 'Verificar si ya abrieron cuenta en Uruguay y en qué instancia está la preaprobación.',
+              en: 'Have you already opened a bank account in Uruguay or started the formal mortgage preapproval process with the bank?',
+              chips: ['Banco privado en Uruguay', 'Ya tuvo reunión inicial', 'Armando carpeta de preaprobación', 'Ya tiene preaprobación', 'Cuenta bancaria ya abierta', 'Sin contacto bancario aún']
+            },
+            {
+              id: 14,
+              tag: 'despues',
+              title: 'País y banco desde donde saldrán los fondos',
+              purpose: 'Anticipar tiempos de transferencia internacional, debida diligencia notarial y requisitos bancarios.',
+              en: 'From which country and bank will the purchase funds be transferred?',
+              chips: ['EE. UU.', 'Unión Europea', 'Reino Unido / Suiza', 'Canadá', 'Turquía', 'Uruguay (ya depositado)', 'Otro país']
+            },
+            {
+              id: 15,
+              tag: 'despues',
+              title: 'Respaldo documental del origen de fondos',
+              purpose: 'Confirmar cómo justifican el dinero de la compra (venta previa, dividendos, ahorros, inversiones).',
+              en: 'What is the main source of the purchase funds (for example, sale of another property, business income, salary savings, or investments), and is supporting documentation available?',
+              chips: ['Venta de propiedad previa', 'Ingresos empresariales / dividendos', 'Ahorros salariales', 'Cartera de inversiones', 'Documentación lista', 'Pendiente de armar']
+            },
+            {
+              id: 16,
+              tag: 'despues',
+              title: 'Custodia notarial de la seña al reservar',
+              purpose: 'Saber si requieren resguardo notarial de la seña mientras el Escribano estudia los títulos.',
+              en: 'If you decide to reserve a property, would you want the Escribano Público to handle notarial custody of the reservation deposit while the title check is completed?',
+              chips: ['Requiere custodia notarial de seña', 'Transferencia directa al cierre', 'A definir según contrato']
+            }
+          ]
+        },
+        {
+          id: 'bloque4',
+          title: 'Bloque 4 · Residencia legal en Uruguay',
+          items: [
+            {
+              id: 17,
+              tag: 'reunion',
+              title: 'Residencia legal para vivir y días estimados al año',
+              purpose: 'Confirmar si buscan residencia permanente, temporaria o permiso de nómada digital según estadía.',
+              en: 'Are you looking for permanent legal residency in Uruguay, temporary residency, or a flexible option depending on how many months a year you plan to stay?',
+              chips: ['Residencia permanente', 'Residencia temporaria', 'Nómada digital', 'Vive todo el año (>183 días)', 'Estadías parciales (<183 días)', 'Solo compra (sin residencia)']
+            },
+            {
+              id: 18,
+              tag: 'despues',
+              title: 'Trámites previos en Uruguay (Cédula o expediente)',
+              purpose: 'Verificar si ya tienen Cédula uruguaya, usuario gub.uy o un expediente iniciado antes.',
+              en: 'Have either of you ever started a residency application in Uruguay or held a Uruguayan ID card (Cédula) before?',
+              chips: ['Nunca inició trámite', 'Ya tuvo Cédula / trámite previo', 'Ya tiene usuario gub.uy']
+            },
+            {
+              id: 19,
+              tag: 'despues',
+              title: 'Fuente de ingresos para Medios de Vida',
+              purpose: 'Definir qué respaldo necesita el Escribano Público para el certificado ante Migraciones.',
+              en: 'For the residency income requirement, what is your primary source of ongoing income (employment, remote work, company ownership, pension, or rental/investment income)?',
+              chips: ['Empleo en relación de dependencia', 'Trabajo remoto para el exterior', 'Socio / director de empresa', 'Jubilación / pensión', 'Rentas inmobiliarias / inversiones']
+            },
+            {
+              id: 20,
+              tag: 'despues',
+              title: 'Partidas y antecedentes penales apostillados',
+              purpose: 'Verificar si ya tienen documentos apostillados en su país o si deben pedirlos allá.',
+              en: 'Do you already have recent apostilled birth certificates (and marriage certificate, if applicable) and criminal background checks ready, or do those still need to be requested in your home country?',
+              chips: ['Trajo documentos apostillados', 'Falta solicitar / apostillar en origen', 'Falta traducción pública en Uruguay', 'A revisar caso por caso']
+            },
+            {
+              id: 21,
+              tag: 'despues',
+              title: 'Fecha de último ingreso a Uruguay y vencimiento turista',
+              purpose: 'Controlar el plazo legal de 90 días (o prórroga) para agendar cita en Migraciones sin recargos.',
+              en: 'When did you last enter Uruguay, and when does your current tourist stay expire?',
+              chips: ['Ingresó hace menos de 30 días', 'Próximo a vencer (pedir prórroga)', 'Entra más adelante']
+            },
+            {
+              id: 22,
+              tag: 'despues',
+              title: 'Vacunas y Carné de Salud en Uruguay',
+              purpose: 'Recordar que Migraciones exige homologación de vacunas y carné de salud emitido en Uruguay.',
+              en: 'Do you have your vaccination records available with you so we can coordinate the local health check and vaccine registration in Uruguay?',
+              chips: ['Tiene registro de vacunas', 'Sin registro a mano', 'Coordinará en Uruguay']
+            }
+          ]
+        },
+        {
+          id: 'bloque5',
+          title: 'Bloque 5 · Residencia fiscal y alertas por país',
+          items: [
+            {
+              id: 23,
+              tag: 'reunion',
+              title: 'Residencia fiscal actual y asesor tributario propio',
+              purpose: 'Saber dónde tributan hoy y detectar alertas (EE. UU., países sin CDI como NL/CA/TR o Alemania con CDI).',
+              en: 'Where are you tax residents today, and do you already have a cross-border tax advisor reviewing exit rules in your home country?',
+              chips: ['Sin asesor fiscal internacional aún', 'Ya tiene asesor fiscal', 'País SIN CDI (NL / CA / TR / US)', 'País CON CDI (DE / ES / UK / Otros)', 'Ciudadano o Green Card EE. UU.']
+            },
+            {
+              id: 24,
+              tag: 'despues',
+              title: 'Interés en residencia fiscal uruguaya y Tax Holiday (2026)',
+              purpose: 'Detectar si buscan estatus fiscal uruguayo (>183d o >3.5M UI + 60d) o Tax Holiday (>183d o >12.5M UI) para derivar a especialista.',
+              en: 'Are you planning to apply for Uruguayan tax residency as well, and would that be by spending more than 183 days a year here or through a qualifying property investment?',
+              chips: ['Solo residencia legal por ahora', 'Busca residencia fiscal (>183 días)', 'Evalúa causal inmobiliaria (>3.5M UI + 60d)', 'Evalúa Tax Holiday 2026 (>12.5M UI o >183d)', 'Derivar a especialista tributario']
+            },
+            {
+              id: 25,
+              tag: 'despues',
+              title: 'Año fiscal objetivo del cambio',
+              purpose: 'Confirmar si la transición fiscal apunta a 2026, 2027 o sigue en evaluación.',
+              en: 'If you do pursue tax residency in Uruguay, which calendar year are you targeting for the transition?',
+              chips: ['2026', '2027', 'En evaluación', 'No aplica']
+            }
+          ]
+        },
+        {
+          id: 'bloque6',
+          title: 'Bloque 6 · Alcance comercial, coordinación extra y próximo paso',
+          items: [
+            {
+              id: 26,
+              tag: 'reunion',
+              title: 'Modalidad de trabajo deseada (notarial vs. coordinación integral)',
+              purpose: 'Definir si necesitan solo al Escribano Público o también acompañamiento y gestión en inglés.',
+              en: 'Would you like our office for the notarial side of the purchase and certificates, or would you also like ongoing coordination support in English for the banking, residency, and relocation steps?',
+              chips: ['Solo servicio notarial (Fabricio)', 'Notarial + coordinación en inglés (Socia)', 'A definir tras ver presupuesto']
+            },
+            {
+              id: 27,
+              tag: 'reunion',
+              title: 'Gestiones extra solicitadas fuera de notaría',
+              purpose: 'Listar qué tareas de acompañamiento esperan coordinar (traductores, banco, Migraciones, salud).',
+              en: 'Beyond the notarial deeds and certificates, which practical steps would you like coordinated for you in Uruguay (for example, sworn translations, residency appointments, bank follow-up, or local registrations)?',
+              chips: ['Traductor Público', 'Citas Migraciones / Cédula', 'Seguimiento bancario / cuenta', 'Carné de salud y vacunas', 'Alta de servicios / garantías', 'Derivación a especialista fiscal']
+            },
+            {
+              id: 28,
+              tag: 'despues',
+              title: 'Expectativa de honorarios y propuesta separada',
+              purpose: 'Confirmar si conviene enviar alcance notarial separado de la propuesta de coordinación en inglés.',
+              en: 'Would it be helpful for us to send a clear outline separating the notarial scope from any optional coordination support once we confirm the exact steps?',
+              chips: ['Enviar alcance notarial', 'Enviar propuesta de coordinación aparte', 'Esperar a que elijan propiedad']
+            },
+            {
+              id: 29,
+              tag: 'reunion',
+              title: 'Próximo paso concreto y fecha acordada',
+              purpose: 'Cerrar la reunión con una acción medible y una fecha límite para volver a hablar.',
+              en: 'What feels like the best next step from here, and when should we check back in with you?',
+              chips: ['Envían países y documentos por WhatsApp', 'Avisan al elegir propiedad', 'Coordinar cita para certificado de ingresos', 'Seguimiento en 1 semana']
+            }
+          ]
+        },
+        {
+          id: 'bloque7',
+          title: 'Bloque 7 · Notas privadas internas (NO se envía al cliente)',
+          privateSection: true,
+          items: [
+            {
+              id: 30,
+              tag: 'privado',
+              title: 'Calificación comercial y capacidad estimada',
+              purpose: 'Evaluar intención real de compra, liquidez y si justifica horas de coordinación en inglés.',
+              en: '',
+              chips: ['Alta intención / calificado', 'Tibio / explorando', 'Bajo presupuesto / descalificado', 'Ticket alto Real Estate', 'Ticket Certificaciones / Medios de Vida']
+            },
+            {
+              id: 31,
+              tag: 'privado',
+              title: 'Alertas, banderas rojas o dudas legales/fiscales',
+              purpose: 'Anotar cualquier punto a revisar con Fabricio, asesor legal, especialista fiscal o bancos antes de prometer nada.',
+              en: '',
+              chips: ['País sin CDI', 'Requiere apostilla compleja', 'Hipoteca aún sin preaprobación', 'Duda sobre sociedad', 'Sin idioma español (requiere intérprete)']
+            },
+            {
+              id: 32,
+              tag: 'privado',
+              title: 'Qué pedirle a Antigravity al salir de la reunión',
+              purpose: 'Marcar qué mensaje, checklist o plan necesitas armar hoy con todo lo anotado arriba.',
+              en: '',
+              chips: ['Armar WhatsApp de seguimiento en EN', 'Checklist de documentos según su país', 'Presupuesto de coordinación', 'Validar puntos fiscales / migratorios']
+            }
+          ]
+        }
+      ];
+
+      var ALL_ITEMS = [];
+      SECTIONS.forEach(function (sec) {
+        sec.items.forEach(function (it) {
+          it.sectionTitle = sec.title;
+          it.privateSection = !!sec.privateSection;
+          ALL_ITEMS.push(it);
+        });
+      });
+
+      var currentFilter = 'all';
+      var store = loadStore();
+
+      function createBlankClient(name) {
+        return {
+          id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: name || 'Cliente nuevo · ' + formatToday(),
+          updatedAt: new Date().toISOString(),
+          answers: {}
+        };
+      }
+
+      function formatToday() {
+        var d = new Date();
+        var dd = String(d.getDate()).padStart(2, '0');
+        var mm = String(d.getMonth() + 1).padStart(2, '0');
+        return dd + '/' + mm;
+      }
+
+      function loadStore() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.clients) && parsed.clients.length > 0) {
+              return parsed;
+            }
+          }
+        } catch (e) {}
+        var first = createBlankClient('Cliente nuevo · ' + formatToday());
+        return { activeId: first.id, clients: [first] };
+      }
+
+      function saveStore() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+          var hint = document.getElementById('saveHint');
+          if (hint) {
+            var now = new Date();
+            hint.textContent = 'Guardado ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+          }
+        } catch (e) {}
+      }
+
+      function getActiveClient() {
+        var found = store.clients.find(function (c) { return c.id === store.activeId; });
+        if (!found) {
+          found = store.clients[0];
+          store.activeId = found.id;
+        }
+        return found;
+      }
+
+      function isItemAnswered(client, itemId) {
+        var a = client.answers[itemId];
+        if (!a) return false;
+        var hasChips = Array.isArray(a.chips) && a.chips.length > 0;
+        var hasText = typeof a.text === 'string' && a.text.trim().length > 0;
+        return hasChips || hasText;
+      }
+
+      function renderClientSelector() {
+        var sel = document.getElementById('clientSelect');
+        var nameInput = document.getElementById('clientNameInput');
+        var active = getActiveClient();
+        sel.innerHTML = '';
+        store.clients.forEach(function (c) {
+          var opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.name;
+          if (c.id === active.id) opt.selected = true;
+          sel.appendChild(opt);
+        });
+        nameInput.value = active.name;
+      }
+
+      function renderForm() {
+        var container = document.getElementById('formContainer');
+        var client = getActiveClient();
+        container.innerHTML = '';
+
+        SECTIONS.forEach(function (sec) {
+          var secEl = document.createElement('section');
+          secEl.className = 'section-block';
+          secEl.setAttribute('data-section', sec.id);
+
+          var answeredInSec = sec.items.filter(function (it) { return isItemAnswered(client, it.id); }).length;
+
+          var header = document.createElement('div');
+          header.className = 'section-header';
+          header.innerHTML = '<h2>' + sec.title + '</h2><span class="section-count" data-sec-count="' + sec.id + '">' + answeredInSec + ' / ' + sec.items.length + '</span>';
+          secEl.appendChild(header);
+
+          sec.items.forEach(function (it) {
+            var ans = client.answers[it.id] || { chips: [], text: '', wa: false };
+            var answered = isItemAnswered(client, it.id);
+
+            var card = document.createElement('article');
+            card.className = 'q-card' + (answered ? ' is-answered' : '');
+            card.setAttribute('data-id', it.id);
+            card.setAttribute('data-tag', it.tag);
+
+            var badgeClass = it.tag === 'reunion' ? 'badge-reunion' : (it.tag === 'privado' ? 'badge-privado' : 'badge-despues');
+            var badgeText = it.tag === 'reunion' ? 'EN REUNIÓN' : (it.tag === 'privado' ? 'SOLO USO INTERNO' : 'DESPUÉS');
+
+            var topHtml = '' +
+              '<div class="q-top">' +
+                '<div class="q-title-wrap">' +
+                  '<span class="q-num">' + it.id + '</span>' +
+                  '<h3 class="q-title">' + it.title + '</h3>' +
+                '</div>' +
+                '<span class="badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '</div>' +
+              '<p class="q-purpose">' + it.purpose + '</p>';
+
+            var enHtml = '';
+            if (it.en) {
+              enHtml = '' +
+                '<div class="en-box">' +
+                  '<div class="en-box-head">' +
+                    '<span class="en-label">Pregunta lista en inglés</span>' +
+                    '<div class="en-controls">' +
+                      '<label class="wa-toggle"><input type="checkbox" data-wa="' + it.id + '"' + (ans.wa ? ' checked' : '') + '> Incluir en WhatsApp</label>' +
+                      '<button type="button" class="btn-mini" data-copy-en="' + it.id + '">Copiar pregunta</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<p class="en-text">"' + it.en + '"</p>' +
+                '</div>';
+            }
+
+            var chipsHtml = '<div class="chips-wrap">';
+            it.chips.forEach(function (ch) {
+              var isSel = Array.isArray(ans.chips) && ans.chips.indexOf(ch) !== -1;
+              chipsHtml += '<button type="button" class="chip-btn' + (isSel ? ' selected' : '') + '" data-chip-id="' + it.id + '" data-chip-val="' + escapeAttr(ch) + '">' + escapeHtml(ch) + '</button>';
+            });
+            chipsHtml += '</div>';
+
+            var notesHtml = '<textarea class="q-notes" data-note="' + it.id + '" placeholder="Anota lo que responda o entiendas en vivo...">' + escapeHtml(ans.text || '') + '</textarea>';
+
+            card.innerHTML = topHtml + enHtml + chipsHtml + notesHtml;
+            secEl.appendChild(card);
+          });
+
+          container.appendChild(secEl);
+        });
+
+        applyFilter();
+        updateProgress();
+      }
+
+      function applyFilter() {
+        var client = getActiveClient();
+        document.querySelectorAll('.q-card').forEach(function (card) {
+          var id = Number(card.getAttribute('data-id'));
+          var tag = card.getAttribute('data-tag');
+          var answered = isItemAnswered(client, id);
+          var show = true;
+          if (currentFilter === 'reunion') {
+            show = tag === 'reunion';
+          } else if (currentFilter === 'missing') {
+            show = !answered && tag !== 'privado';
+          }
+          card.classList.toggle('is-hidden', !show);
+        });
+
+        document.querySelectorAll('.section-block').forEach(function (sec) {
+          var visible = sec.querySelectorAll('.q-card:not(.is-hidden)').length;
+          sec.style.display = visible > 0 ? '' : 'none';
+        });
+      }
+
+      function updateProgress() {
+        var client = getActiveClient();
+        var total = ALL_ITEMS.length;
+        var done = ALL_ITEMS.filter(function (it) { return isItemAnswered(client, it.id); }).length;
+        document.getElementById('progressPill').textContent = done + ' / ' + total + ' respondidas';
+
+        SECTIONS.forEach(function (sec) {
+          var el = document.querySelector('[data-sec-count="' + sec.id + '"]');
+          if (el) {
+            var sDone = sec.items.filter(function (it) { return isItemAnswered(client, it.id); }).length;
+            el.textContent = sDone + ' / ' + sec.items.length;
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.style.display = 'block';
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.style.display = 'none'; }, 2400);
+      }
+
+      function copyWithFallback(text, title) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Copiado: ' + title);
+          }).catch(function () {
+            openModal(title, text);
+          });
+        } else {
+          openModal(title, text);
+        }
+      }
+
+      function openModal(title, text) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalTextarea').value = text;
+        document.getElementById('exportModal').classList.add('open');
+      }
+
+      function buildAntigravityReport() {
+        var client = getActiveClient();
+        var answeredLines = [];
+        var missingReunion = [];
+        var missingDespues = [];
+        var privateLines = [];
+
+        ALL_ITEMS.forEach(function (it) {
+          var a = client.answers[it.id] || {};
+          var parts = [];
+          if (Array.isArray(a.chips) && a.chips.length > 0) {
+            parts.push('[' + a.chips.join(' | ') + ']');
+          }
+          if (a.text && a.text.trim()) {
+            parts.push(a.text.trim());
+          }
+          var summary = parts.join(' · ');
+
+          if (it.privateSection) {
+            if (summary) privateLines.push('- #' + it.id + ' ' + it.title + ': ' + summary);
+            return;
+          }
+
+          if (summary) {
+            answeredLines.push('- #' + it.id + ' ' + it.title + ': ' + summary);
+          } else if (it.tag === 'reunion') {
+            missingReunion.push('- #' + it.id + ' ' + it.title);
+          } else {
+            missingDespues.push('- #' + it.id + ' ' + it.title);
+          }
+        });
+
+        var out = [];
+        out.push('FICHA DE CLIENTE: ' + client.name);
+        out.push('');
+        out.push('=== A) LO QUE YA TENGO (' + answeredLines.length + ' / 29) ===');
+        out.push(answeredLines.length ? answeredLines.join('\n') : '(Nada completado aún)');
+        out.push('');
+        out.push('=== B) LO QUE FALTA PREGUNTAR EN REUNIÓN (' + missingReunion.length + ') ===');
+        out.push(missingReunion.length ? missingReunion.join('\n') : '(Nada pendiente de reunión)');
+        out.push('');
+        out.push('=== C) LO QUE FALTA PARA DESPUÉS (' + missingDespues.length + ') ===');
+        out.push(missingDespues.length ? missingDespues.join('\n') : '(Nada pendiente)');
+        out.push('');
+        out.push('=== D) NOTAS PRIVADAS INTERNAS ===');
+        out.push(privateLines.length ? privateLines.join('\n') : '(Sin notas internas)');
+        out.push('');
+        out.push('Con esto, indícame qué falta definir, qué documentos aplican según su país y qué mensajes preparo.');
+        return out.join('\n');
+      }
+
+      function buildWhatsappEnglish() {
+        var client = getActiveClient();
+        var checkedItems = [];
+        var unansweredPublic = [];
+
+        ALL_ITEMS.forEach(function (it) {
+          if (it.privateSection || !it.en) return;
+          var a = client.answers[it.id] || {};
+          if (a.wa) {
+            checkedItems.push(it);
+          } else if (!isItemAnswered(client, it.id)) {
+            unansweredPublic.push(it);
+          }
+        });
+
+        var chosen = checkedItems.length > 0 ? checkedItems : unansweredPublic;
+        if (chosen.length === 0) {
+          return 'Hi! Thank you again for your time. We already have all the initial details we need and will follow up shortly with the next steps.\n\nKind regards,\nFabricio Rivas · Escribano Público';
+        }
+
+        var lines = [];
+        lines.push('Hi, it was a pleasure speaking with you!');
+        lines.push('');
+        lines.push('To prepare accurately for your next steps in Uruguay, could you help us confirm the following points whenever convenient?');
+        lines.push('');
+        chosen.forEach(function (it, idx) {
+          lines.push((idx + 1) + '. ' + it.en);
+        });
+        lines.push('');
+        lines.push('Thank you in advance, and please feel free to reply right here on WhatsApp.');
+        lines.push('');
+        lines.push('Kind regards,');
+        lines.push('Fabricio Rivas · Escribano Público');
+        return lines.join('\n');
+      }
+
+      document.getElementById('formContainer').addEventListener('click', function (ev) {
+        var chip = ev.target.closest('[data-chip-id]');
+        if (chip) {
+          var id = Number(chip.getAttribute('data-chip-id'));
+          var val = chip.getAttribute('data-chip-val');
+          var client = getActiveClient();
+          var cur = client.answers[id] || { chips: [], text: '', wa: false };
+          var idx = cur.chips.indexOf(val);
+          if (idx === -1) cur.chips.push(val);
+          else cur.chips.splice(idx, 1);
+          client.answers[id] = cur;
+          client.updatedAt = new Date().toISOString();
+          saveStore();
+          chip.classList.toggle('selected', idx === -1);
+          var card = chip.closest('.q-card');
+          card.classList.toggle('is-answered', isItemAnswered(client, id));
+          updateProgress();
+          return;
+        }
+
+        var copyBtn = ev.target.closest('[data-copy-en]');
+        if (copyBtn) {
+          var qId = Number(copyBtn.getAttribute('data-copy-en'));
+          var item = ALL_ITEMS.find(function (x) { return x.id === qId; });
+          if (item && item.en) {
+            copyWithFallback(item.en, 'Pregunta #' + qId + ' en inglés');
+          }
+        }
+      });
+
+      document.getElementById('formContainer').addEventListener('input', function (ev) {
+        var ta = ev.target.closest('[data-note]');
+        if (!ta) return;
+        var id = Number(ta.getAttribute('data-note'));
+        var client = getActiveClient();
+        var cur = client.answers[id] || { chips: [], text: '', wa: false };
+        cur.text = ta.value;
+        client.answers[id] = cur;
+        client.updatedAt = new Date().toISOString();
+        saveStore();
+        ta.closest('.q-card').classList.toggle('is-answered', isItemAnswered(client, id));
+        updateProgress();
+      });
+
+      document.getElementById('formContainer').addEventListener('change', function (ev) {
+        var cb = ev.target.closest('[data-wa]');
+        if (!cb) return;
+        var id = Number(cb.getAttribute('data-wa'));
+        var client = getActiveClient();
+        var cur = client.answers[id] || { chips: [], text: '', wa: false };
+        cur.wa = !!cb.checked;
+        client.answers[id] = cur;
+        saveStore();
+      });
+
+      document.getElementById('clientNameInput').addEventListener('input', function (ev) {
+        var client = getActiveClient();
+        client.name = ev.target.value || 'Cliente sin nombre';
+        client.updatedAt = new Date().toISOString();
+        saveStore();
+        var opt = document.querySelector('#clientSelect option[value="' + client.id + '"]');
+        if (opt) opt.textContent = client.name;
+      });
+
+      document.getElementById('clientSelect').addEventListener('change', function (ev) {
+        store.activeId = ev.target.value;
+        saveStore();
+        renderClientSelector();
+        renderForm();
+      });
+
+      document.getElementById('newClientBtn').addEventListener('click', function () {
+        var suggested = 'Cliente #' + (store.clients.length + 1) + ' · ' + formatToday();
+        var created = createBlankClient(suggested);
+        store.clients.unshift(created);
+        store.activeId = created.id;
+        saveStore();
+        renderClientSelector();
+        renderForm();
+        document.getElementById('clientNameInput').focus();
+        document.getElementById('clientNameInput').select();
+      });
+
+      document.getElementById('deleteClientBtn').addEventListener('click', function () {
+        if (store.clients.length <= 1) {
+          store.clients[0].answers = {};
+          store.clients[0].name = 'Cliente nuevo · ' + formatToday();
+          saveStore();
+          renderClientSelector();
+          renderForm();
+          showToast('Ficha limpiada');
+          return;
+        }
+        var active = getActiveClient();
+        if (!window.confirm('¿Borrar la ficha "' + active.name + '" de este navegador?')) return;
+        store.clients = store.clients.filter(function (c) { return c.id !== active.id; });
+        store.activeId = store.clients[0].id;
+        saveStore();
+        renderClientSelector();
+        renderForm();
+        showToast('Ficha eliminada');
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          currentFilter = btn.getAttribute('data-filter');
+          applyFilter();
+        });
+      });
+
+      document.getElementById('copyAntigravityBtn').addEventListener('click', function () {
+        var txt = buildAntigravityReport();
+        copyWithFallback(txt, 'Resumen para Antigravity (Tengo + Falta)');
+      });
+
+      document.getElementById('copyWhatsappBtn').addEventListener('click', function () {
+        var txt = buildWhatsappEnglish();
+        copyWithFallback(txt, 'Preguntas en inglés para WhatsApp');
+      });
+
+      document.getElementById('printBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', function () {
+        document.getElementById('exportModal').classList.remove('open');
+      });
+
+      document.getElementById('modalCopyBtn').addEventListener('click', function () {
+        var ta = document.getElementById('modalTextarea');
+        ta.select();
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles');
+      });
+
+      renderClientSelector();
+      renderForm();
+    })();
+  </script>
+</body>
+</html>

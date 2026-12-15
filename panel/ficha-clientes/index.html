@@ -654,9 +654,10 @@
         <h3 id="modalTitle">Texto listo para copiar</h3>
         <button type="button" class="btn-top primary" id="closeModalBtn">Cerrar</button>
       </div>
-      <textarea class="modal-textarea" id="modalTextarea" readonly></textarea>
+      <p style="margin:0; font-size:13px; color:var(--muted);">Ya quedó copiado: haz Cmd + V (o Pegar en celular) en este chat o en WhatsApp.</p>
+      <textarea class="modal-textarea" id="modalTextarea"></textarea>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button type="button" class="btn-action" id="modalCopyBtn" style="flex:0 1 auto;">Copiar todo ahora</button>
+        <button type="button" class="btn-action" id="modalCopyBtn" style="flex:0 1 auto;">Copiar de nuevo</button>
       </div>
     </div>
   </div>
@@ -1141,10 +1142,21 @@
         }
       }
 
+      function copyAndPreview(text, title) {
+        openModal(title, text);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Copiado al portapapeles · pega con Cmd + V');
+          }).catch(function () {});
+        }
+      }
+
       function openModal(title, text) {
         document.getElementById('modalTitle').textContent = title;
-        document.getElementById('modalTextarea').value = text;
+        var ta = document.getElementById('modalTextarea');
+        ta.value = text;
         document.getElementById('exportModal').classList.add('open');
+        ta.focus();
       }
 
       function buildAntigravityReport() {
@@ -1359,12 +1371,12 @@
 
       document.getElementById('copyAntigravityBtn').addEventListener('click', function () {
         var txt = buildAntigravityReport();
-        copyWithFallback(txt, 'Resumen para Antigravity (Tengo + Falta)');
+        copyAndPreview(txt, 'Resumen para Antigravity (Tengo + Falta)');
       });
 
       document.getElementById('copyWhatsappBtn').addEventListener('click', function () {
         var txt = buildWhatsappEnglish();
-        copyWithFallback(txt, 'Preguntas en inglés para WhatsApp');
+        copyAndPreview(txt, 'Preguntas en inglés para WhatsApp');
       });
 
       document.getElementById('printBtn').addEventListener('click', function () {
@@ -1378,8 +1390,17 @@
       document.getElementById('modalCopyBtn').addEventListener('click', function () {
         var ta = document.getElementById('modalTextarea');
         ta.select();
-        document.execCommand('copy');
-        showToast('Copiado al portapapeles');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(function () {
+            showToast('Copiado al portapapeles · pega con Cmd + V');
+          }).catch(function () {
+            document.execCommand('copy');
+            showToast('Copiado al portapapeles · pega con Cmd + V');
+          });
+        } else {
+          document.execCommand('copy');
+          showToast('Copiado al portapapeles · pega con Cmd + V');
+        }
       });
 
       renderClientSelector();

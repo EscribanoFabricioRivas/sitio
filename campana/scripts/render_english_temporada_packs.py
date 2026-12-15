@@ -294,51 +294,73 @@ def render_pack(cfg: dict, logo: Image.Image, watermark: Image.Image, portrait: 
     w_im.convert("RGB").save(p_wa, "JPEG", quality=92, optimize=True)
     generated.append(p_wa)
 
-    # Reel 9:16 Typewriter + Audio V4 Instrumental + fade
+    # Reel 9:16 3 escenas (Carbón <-> Bronce <-> Retrato) + Audio V4 Instrumental + fade
     fps = 24
-    total_dur = 12.5
-    typing_dur = 9.2
+    total_dur = 11.0
     n_frames = int(round(total_dur * fps))
-    typing_frames = int(round(typing_dur * fps))
-    full_body = cfg["reel_body"]
-    total_words = len(full_body.split(" "))
     out_mp4 = os.path.join(out_dir, "reel.mp4")
     p3s = os.path.join(out_dir, "preview_reel_3s.jpg")
     p11s = os.path.join(out_dir, "preview_reel_11s.jpg")
+    portrait_reel = extract_clean_portrait(520)
+    scenes = cfg["reel_scenes"]
 
-    def draw_reel_frame(wc: int) -> Image.Image:
-        canvas = Image.new("RGBA", (W, H), C_CARBON + (255,))
+    def draw_reel_frame(sc: dict, wc: int) -> Image.Image:
+        canvas = Image.new("RGBA", (W, H), sc["bg"] + (255,))
         canvas.paste(watermark, ((W - watermark.size[0]) // 2, 660), watermark)
         draw = ImageDraw.Draw(canvas, "RGBA")
-        draw.rectangle([(64, 304), (W - 64, 1436)], outline=C_GOLD_BORDER, width=1)
+        draw.rectangle([(64, 304), (968, 1436)], outline=C_GOLD_BORDER, width=1)
         canvas.paste(logo, (104, 344), logo)
-        draw_tracked(draw, (104, 464), cfg["reel_kicker"], get_font(20, "demibold"), C_GOLD, tracking=2.1)
-        f_rh = get_font(52, "demibold")
-        ry = 516
-        for ln in wrap_lines(draw, cfg["reel_title"], f_rh, 830):
-            draw.text((104, ry), ln, font=f_rh, fill=C_WHITE)
-            ry += 64
-        ry += 16
-        draw.line([(104, ry), (214, ry)], fill=C_GOLD, width=3)
-        f_rb = get_font(34, "regular")
-        wrapped = wrap_lines(draw, full_body, f_rb, 815)
-        ty = ry + 34
-        rem = max(0, wc)
-        for ln in wrapped:
-            if rem <= 0:
-                break
-            words = ln.split(" ")
-            take = words[:rem]
-            draw.text((104, ty), " ".join(take), font=f_rb, fill=C_PEARL)
-            rem -= len(take)
-            ty += 46
-        box_y1, box_y2 = 1056, 1236
-        draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (240,), outline=C_GOLD_BORDER, width=1)
-        draw_tracked(draw, (138, box_y1 + 26), "ENGLISH & PORTUGUESE SERVICE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.1)
-        by = box_y1 + 66
-        for ln in wrap_lines(draw, "Prior document pre-review via WhatsApp (+598 99 431 185) before signing.", get_font(27, "medium"), 760):
-            draw.text((138, by), ln, font=get_font(27, "medium"), fill=C_WHITE)
-            by += 37
+        draw_tracked(draw, (104, 464), sc["kicker"], get_font(19, "demibold"), C_GOLD, tracking=2.1)
+        if sc.get("has_portrait"):
+            pw, ph = portrait_reel.size
+            canvas.paste(portrait_reel, (936 - pw, 1294 - ph), portrait_reel)
+            draw = ImageDraw.Draw(canvas, "RGBA")
+            f_rh = get_font(44, "demibold")
+            ry = 516
+            for ln in sc["headline"]:
+                draw.text((104, ry), ln, font=f_rh, fill=C_WHITE)
+                ry += 56
+            ry += 14
+            draw.line([(104, ry), (194, ry)], fill=C_GOLD, width=3)
+            f_rb = get_font(30, "regular")
+            wrapped = wrap_lines(draw, sc["body"], f_rb, 430)
+            ty = ry + 30
+            rem = max(0, wc)
+            for ln in wrapped:
+                if rem <= 0:
+                    break
+                words = ln.split(" ")
+                take = words[:rem]
+                draw.text((104, ty), " ".join(take), font=f_rb, fill=C_PEARL)
+                rem -= len(take)
+                ty += 42
+        else:
+            f_rh = get_font(52, "demibold")
+            ry = 516
+            for ln in sc["headline"]:
+                draw.text((104, ry), ln, font=f_rh, fill=C_WHITE)
+                ry += 64
+            ry += 16
+            draw.line([(104, ry), (214, ry)], fill=C_GOLD, width=3)
+            f_rb = get_font(34, "regular")
+            wrapped = wrap_lines(draw, sc["body"], f_rb, 815)
+            ty = ry + 34
+            rem = max(0, wc)
+            for ln in wrapped:
+                if rem <= 0:
+                    break
+                words = ln.split(" ")
+                take = words[:rem]
+                draw.text((104, ty), " ".join(take), font=f_rb, fill=C_PEARL)
+                rem -= len(take)
+                ty += 46
+            box_y1, box_y2 = 1056, 1236
+            draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (240,), outline=C_GOLD_BORDER, width=1)
+            draw_tracked(draw, (138, box_y1 + 26), sc["box_kicker"], get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.1)
+            by = box_y1 + 66
+            for ln in wrap_lines(draw, sc["box_text"], get_font(27, "medium"), 760):
+                draw.text((138, by), ln, font=get_font(27, "medium"), fill=C_WHITE)
+                by += 37
         draw.line([(104, 1300), (936, 1300)], fill=C_GOLD_BORDER, width=1)
         draw.text((104, 1320), "Fabricio Rivas · Escribano Público", font=get_font(27, "medium"), fill=C_WHITE)
         draw.text((104, 1358), "SCJ Reg. 17058/5 · Punta del Este · +598 99 431 185", font=get_font(21, "regular"), fill=C_MUTED)
@@ -347,10 +369,21 @@ def render_pack(cfg: dict, logo: Image.Image, watermark: Image.Image, portrait: 
     with tempfile.TemporaryDirectory() as tmpdir:
         cache = {}
         for i in range(n_frames):
-            wc = total_words if i >= typing_frames else max(1, int(((i + 1) / typing_frames) * total_words))
-            if wc not in cache:
-                cache[wc] = draw_reel_frame(wc)
-            cache[wc].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
+            t = i / fps
+            if t < 3.6:
+                sc_idx, local_t, sc_dur = 0, t, 3.6
+            elif t < 7.4:
+                sc_idx, local_t, sc_dur = 1, t - 3.6, 3.8
+            else:
+                sc_idx, local_t, sc_dur = 2, t - 7.4, 3.6
+            sc = scenes[sc_idx]
+            total_words = len(sc["body"].split(" "))
+            typing_span = sc_dur * 0.72
+            wc = total_words if local_t >= typing_span else max(1, int(((local_t + 0.04) / typing_span) * total_words))
+            key = (sc_idx, wc)
+            if key not in cache:
+                cache[key] = draw_reel_frame(sc, wc)
+            cache[key].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
 
         fade_out_start = round(total_dur - 1.8, 2)
         cmd = [
@@ -367,8 +400,8 @@ def render_pack(cfg: dict, logo: Image.Image, watermark: Image.Image, portrait: 
             out_mp4,
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "3.0", "-i", out_mp4, "-vframes", "1", p3s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "11.0", "-i", out_mp4, "-vframes", "1", p11s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "2.5", "-i", out_mp4, "-vframes", "1", p3s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "9.5", "-i", out_mp4, "-vframes", "1", p11s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     generated.extend([p3s, p11s])
     for p in generated:
@@ -408,9 +441,31 @@ PACKS = [
         "story_sticker_hint": "TAP LINK  ·  READ ENGLISH PROPERTY GUIDE",
         "wa_title": "Protect your deposit\nbefore signing",
         "wa_body": "Send your reservation draft via WhatsApp (+598 99 431 185) during your 4-to-15-day trip.",
-        "reel_kicker": "REAL ESTATE · PUNTA DEL ESTE",
-        "reel_title": "Your deposit on a\n4-to-15-day trip",
-        "reel_body": "Finding the right property in Punta del Este during a short stay is exciting. Protect your deposit in notarial custody and sign your local Power of Attorney before flying home.",
+        "reel_scenes": [
+            {
+                "bg": C_CARBON,
+                "kicker": "REAL ESTATE · PUNTA DEL ESTE",
+                "headline": ["Your deposit on a", "4-to-15-day trip"],
+                "body": "Finding the right property in Punta del Este during a short stay is exciting.",
+                "box_kicker": "PROTECT YOUR CAPITAL",
+                "box_text": "Structure your reservation before wiring funds.",
+            },
+            {
+                "bg": C_BRONZE,
+                "kicker": "TWO VITAL STEPS",
+                "headline": ["Two vital steps", "before flying home"],
+                "body": "Keep your deposit in notarial custody and sign a local Power of Attorney in Uruguay.",
+                "box_kicker": "CLOSE IN ONE TRIP",
+                "box_text": "Your independent Escribano Público: your interests protected.",
+            },
+            {
+                "bg": C_CARBON,
+                "kicker": "DIRECT EXECUTION · URUGUAY",
+                "headline": ["Protect your deposit", "before signing"],
+                "body": "Send your reservation draft to +598 99 431 185 via WhatsApp.",
+                "has_portrait": True,
+            },
+        ],
     },
     {
         "folder": "tanda_7_en_certifications_poa",
@@ -441,9 +496,31 @@ PACKS = [
         "story_sticker_hint": "TAP LINK  ·  VIEW CERTIFICATIONS GUIDE",
         "wa_title": "Pre-review your document\nbefore departure",
         "wa_body": "Send your bank form or requirement to +598 99 431 185 before your signing appointment.",
-        "reel_kicker": "CERTIFICATIONS · MALDONADO",
-        "reel_title": "Your flight home can\nsave weeks abroad",
-        "reel_body": "A bank form, a Migración income certificate, or a local Power of Attorney signed in Punta del Este before flying home saves weeks of overseas steps. Same-day signature certification with prior WhatsApp review.",
+        "reel_scenes": [
+            {
+                "bg": C_CARBON,
+                "kicker": "CERTIFICATIONS · MALDONADO",
+                "headline": ["Your flight home can", "save weeks abroad"],
+                "body": "Sign your bank form, Migración income filing, or local Power of Attorney in Punta del Este.",
+                "box_kicker": "DIRECT EXECUTION",
+                "box_text": "Same-day signature certification with prior review.",
+            },
+            {
+                "bg": C_BRONZE,
+                "kicker": "ONE LOCAL APPOINTMENT",
+                "headline": ["One local visit,", "zero overseas delays"],
+                "body": "Signing in Uruguay avoids weeks of consular legalization, Apostille, and extra shipping steps.",
+                "box_kicker": "ADVANCE WRITTEN REVIEW",
+                "box_text": "Written coordination in English and Portuguese.",
+            },
+            {
+                "bg": C_CARBON,
+                "kicker": "DIRECT SERVICE · URUGUAY",
+                "headline": ["Confirm your signing", "before departure"],
+                "body": "Send your document to +598 99 431 185 via WhatsApp.",
+                "has_portrait": True,
+            },
+        ],
     },
 ]
 

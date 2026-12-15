@@ -312,47 +312,69 @@ def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.I
     return paths
 
 
-def draw_9x16_typewriter_frame(logo: Image.Image, watermark: Image.Image, full_body: str, words_to_show: int) -> Image.Image:
+def draw_9x16_reel_scene(bg_color, kicker, headline_lines, full_body, words_to_show, box_kicker, box_text, logo, watermark, portrait=None) -> Image.Image:
     W, H = 1080, 1920
-    canvas = Image.new("RGBA", (W, H), C_CARBON + (255,))
+    canvas = Image.new("RGBA", (W, H), bg_color + (255,))
     canvas.paste(watermark, ((W - watermark.size[0]) // 2, 660), watermark)
     draw = ImageDraw.Draw(canvas, "RGBA")
 
-    # Zona segura estricta (REEL_9_16: top>=220, bottom>=420 -> y=304..1436, x=104..924 -> right>=156)
-    draw.rectangle([(64, 304), (W - 64, 1436)], outline=C_GOLD_BORDER, width=1)
+    draw.rectangle([(64, 304), (968, 1436)], outline=C_GOLD_BORDER, width=1)
     canvas.paste(logo, (104, 344), logo)
+    draw_tracked(draw, (104, 464), kicker, get_font(19, "demibold"), C_GOLD, tracking=2.2)
 
-    draw_tracked(draw, (104, 464), "URUGUAY RESIDENCY · PUNTA DEL ESTE", get_font(20, "demibold"), C_GOLD, tracking=2.3)
+    if portrait is not None:
+        pw, ph = portrait.size
+        canvas.paste(portrait, (936 - pw, 1294 - ph), portrait)
+        draw = ImageDraw.Draw(canvas, "RGBA")
+        f_h = get_font(44, "demibold")
+        y = 516
+        for ln in headline_lines:
+            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
+            y += 56
+        y += 14
+        draw.line([(104, y), (194, y)], fill=C_GOLD, width=3)
+        f_b = get_font(30, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 430)
+        ty = y + 30
+        remaining = max(0, words_to_show)
+        for ln in wrapped_full:
+            if remaining <= 0:
+                break
+            ln_words = ln.split(" ")
+            take = ln_words[:remaining]
+            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            remaining -= len(take)
+            ty += 42
+    else:
+        f_h = get_font(52, "demibold")
+        y = 516
+        for ln in headline_lines:
+            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
+            y += 66
+        y += 18
+        draw.line([(104, y), (214, y)], fill=C_GOLD, width=3)
 
-    f_h = get_font(52, "demibold")
-    y = 516
-    for ln in ["Your appointment depends", "on certificate validity"]:
-        draw.text((104, y), ln, font=f_h, fill=C_WHITE)
-        y += 66
-    y += 18
-    draw.line([(104, y), (214, y)], fill=C_GOLD, width=3)
+        f_b = get_font(34, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 815)
+        ty = y + 36
+        remaining = max(0, words_to_show)
+        for ln in wrapped_full:
+            if remaining <= 0:
+                break
+            ln_words = ln.split(" ")
+            take = ln_words[:remaining]
+            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            remaining -= len(take)
+            ty += 46
 
-    f_b = get_font(34, "regular")
-    wrapped_full = wrap_lines(draw, full_body, f_b, 815)
-    ty = y + 36
-    remaining = max(0, words_to_show)
-    for ln in wrapped_full:
-        if remaining <= 0:
-            break
-        ln_words = ln.split(" ")
-        take = ln_words[:remaining]
-        draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
-        remaining -= len(take)
-        ty += 46
-
-    box_y1, box_y2 = 1056, 1236
-    draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (240,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(draw, (138, box_y1 + 26), "PROTECT YOUR TIMELINE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.3)
-    f_bt = get_font(28, "medium")
-    by = box_y1 + 66
-    for ln in wrap_lines(draw, "Send your written requirement via WhatsApp (+598 99 431 185) first.", f_bt, 760):
-        draw.text((138, by), ln, font=f_bt, fill=C_WHITE)
-        by += 38
+        box_y1, box_y2 = 1056, 1236
+        draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (240,), outline=C_GOLD_BORDER, width=1)
+        draw_tracked(draw, (138, box_y1 + 26), box_kicker, get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.3)
+        f_bt = get_font(28, "medium")
+        by = box_y1 + 66
+        for ln in wrap_lines(draw, box_text, f_bt, 760):
+            draw.text((138, by), ln, font=f_bt, fill=C_WHITE)
+            by += 38
 
     draw.line([(104, 1300), (936, 1300)], fill=C_GOLD_BORDER, width=1)
     draw.text((104, 1320), "Fabricio Rivas · Escribano Público", font=get_font(27, "medium"), fill=C_WHITE)
@@ -361,17 +383,35 @@ def draw_9x16_typewriter_frame(logo: Image.Image, watermark: Image.Image, full_b
 
 
 def build_9x16_reel(logo: Image.Image, watermark: Image.Image) -> tuple[str, str, str]:
-    full_body = (
-        "Residency, banking, and lease filings in Uruguay rely on exact timing and scope. "
-        "An outdated or mismatched income certificate adds weeks of delay and duplicate translation costs. "
-        "Send your written requirement via WhatsApp first."
-    )
+    portrait_reel = extract_clean_portrait(520)
+    scenes = [
+        {
+            "bg": C_CARBON,
+            "kicker": "URUGUAY RESIDENCY · PUNTA DEL ESTE",
+            "headline": ["Your appointment depends", "on certificate validity"],
+            "body": "Residency, banking, and lease filings in Uruguay rely on exact timing and scope.",
+            "box_kicker": "PROTECT YOUR FILING DATE",
+            "box_text": "Confirm your written requirement before issuing.",
+        },
+        {
+            "bg": C_BRONZE,
+            "kicker": "TIMELINE & BUDGET PROTECTION",
+            "headline": ["Avoid weeks of delay", "and extra costs"],
+            "body": "An outdated or mismatched income certificate triggers avoidable delays and duplicate translation fees.",
+            "box_kicker": "EXACT SCOPE FIRST",
+            "box_text": "Issuance in Uruguay with written English coordination.",
+        },
+        {
+            "bg": C_CARBON,
+            "kicker": "DIRECT NOTARIAL PRACTICE",
+            "headline": ["Protect your", "timeline today"],
+            "body": "Send your written requirement to +598 99 431 185 via WhatsApp.",
+            "portrait": portrait_reel,
+        },
+    ]
     fps = 24
-    total_dur = 12.5
-    typing_dur = 9.2
+    total_dur = 11.0
     n_frames = int(round(total_dur * fps))
-    typing_frames = int(round(typing_dur * fps))
-    total_words = len(full_body.split(" "))
 
     out_mp4 = os.path.join(OUT_DIR, "reel.mp4")
     p3s = os.path.join(OUT_DIR, "preview_reel_3s.jpg")
@@ -379,10 +419,25 @@ def build_9x16_reel(logo: Image.Image, watermark: Image.Image) -> tuple[str, str
     with tempfile.TemporaryDirectory() as tmpdir:
         cache = {}
         for i in range(n_frames):
-            wc = total_words if i >= typing_frames else max(1, int(((i + 1) / typing_frames) * total_words))
-            if wc not in cache:
-                cache[wc] = draw_9x16_typewriter_frame(logo, watermark, full_body, wc)
-            cache[wc].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
+            t = i / fps
+            if t < 3.6:
+                sc_idx, local_t, sc_dur = 0, t, 3.6
+            elif t < 7.4:
+                sc_idx, local_t, sc_dur = 1, t - 3.6, 3.8
+            else:
+                sc_idx, local_t, sc_dur = 2, t - 7.4, 3.6
+            sc = scenes[sc_idx]
+            total_words = len(sc["body"].split(" "))
+            typing_span = sc_dur * 0.72
+            wc = total_words if local_t >= typing_span else max(1, int(((local_t + 0.04) / typing_span) * total_words))
+            key = (sc_idx, wc)
+            if key not in cache:
+                cache[key] = draw_9x16_reel_scene(
+                    sc["bg"], sc["kicker"], sc["headline"], sc["body"], wc,
+                    sc.get("box_kicker", ""), sc.get("box_text", ""),
+                    logo, watermark, sc.get("portrait")
+                )
+            cache[key].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
 
         fade_out_start = round(total_dur - 1.8, 2)
         cmd = [
@@ -399,8 +454,8 @@ def build_9x16_reel(logo: Image.Image, watermark: Image.Image) -> tuple[str, str
             out_mp4,
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "3.0", "-i", out_mp4, "-vframes", "1", p3s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "11.0", "-i", out_mp4, "-vframes", "1", p11s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "2.5", "-i", out_mp4, "-vframes", "1", p3s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "9.5", "-i", out_mp4, "-vframes", "1", p11s], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return out_mp4, p3s, p11s
 
 

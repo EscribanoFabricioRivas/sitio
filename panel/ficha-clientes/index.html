@@ -663,63 +663,15 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'fr_super_ficha_clientes_v2';
+      var STORAGE_KEY = 'fr_super_ficha_clientes_v3';
 
       var SECTIONS = [
         {
           id: 'parte1',
-          title: 'Parte 1 · En la reunión (1 al 14 · flujo real de la charla)',
+          title: 'Parte 1 · En la reunión (1 al 14 · primero compra con Fabricio, luego residencia y cierre)',
           items: [
             {
               id: 1,
-              tag: 'reunion',
-              title: 'Pasaportes y nacionalidades vigentes',
-              purpose: 'Definir si aplican a vía Mercosur/Asociados, familiar de uruguayo o No Mercosur (Medios de Vida).',
-              en: 'Which passports or nationalities do you hold? If you have dual citizenship, please mention both.',
-              chips: ['Mercosur / Asociado', 'No Mercosur (UE / UK / EE. UU. / Otros)', 'Doble ciudadanía', 'Familiar de uruguayo']
-            },
-            {
-              id: 2,
-              tag: 'reunion',
-              title: 'Países donde vivieron 6 meses o más en los últimos 5 años',
-              purpose: 'Determinar de qué países deben traer antecedentes penales apostillados.',
-              en: 'Just so we know which background checks and apostilles apply, which countries have you lived in for six months or more over the past five years?',
-              chips: ['1 solo país', '2 o más países', 'Incluye EE. UU. (FBI)', 'Incluye Canadá (RCMP)', 'Incluye UE / UK / Turquía', 'País fuera de La Haya']
-            },
-            {
-              id: 3,
-              tag: 'reunion',
-              title: 'Fecha de ingreso a Uruguay, vencimiento turista y duración de estadía',
-              purpose: 'Controlar la ventana de 90 días de turista y saber hasta cuándo están en Punta del Este ahora.',
-              en: 'When did you enter Uruguay, when does your current tourist stay expire, and how long are you staying on this trip?',
-              chips: ['Ingresó hace menos de 30 días', 'Próximo a vencer (pedir prórroga)', 'Regresa pronto a su país', 'Se queda en Uruguay']
-            },
-            {
-              id: 4,
-              tag: 'reunion',
-              title: 'Trámites previos en Uruguay (Cédula o expediente abierto)',
-              purpose: 'Verificar si alguno ya tuvo Cédula uruguaya, usuario gub.uy o algún expediente migratorio antes.',
-              en: 'Have either of you ever started a residency application in Uruguay or held a Uruguayan ID card (Cédula) before?',
-              chips: ['Nunca inició trámite', 'Ya tuvo Cédula / trámite previo', 'Ya tiene usuario gub.uy']
-            },
-            {
-              id: 5,
-              tag: 'reunion',
-              title: 'Tipo de residencia que buscan y meses estimados al año en Uruguay',
-              purpose: 'Confirmar si buscan residencia permanente, temporaria o permiso de nómada digital según su plan real de estadía.',
-              en: 'Are you looking for permanent residency in Uruguay, temporary residency, or a flexible option depending on how many months a year you plan to live here?',
-              chips: ['Residencia permanente', 'Residencia temporaria', 'Nómada digital', 'Todo el año (>183 días)', 'Estadías parciales (<183 días)', 'Solo compra (sin residencia)']
-            },
-            {
-              id: 6,
-              tag: 'reunion',
-              title: 'Partidas y antecedentes penales apostillados',
-              purpose: 'Saber si ya trajeron documentos apostillados desde su país o si deben pedirlos allá antes de la cita.',
-              en: 'Do you already have recent apostilled birth certificates (and marriage certificate, if applicable) and criminal background checks with you, or do those still need to be requested in your home country?',
-              chips: ['Trajo documentos apostillados', 'Falta solicitar / apostillar en origen', 'Falta traducción pública en Uruguay', 'A revisar caso por caso']
-            },
-            {
-              id: 7,
               tag: 'reunion',
               title: 'Etapa actual de la compra y plazo objetivo',
               purpose: 'Saber si están viendo propiedades, por hacer oferta, por firmar reserva o en qué plazo esperan cerrar.',
@@ -727,7 +679,7 @@
               chips: ['Viendo opciones', 'Evaluando oferta', 'Por firmar reserva', 'Reserva firmada', 'Compra en 30–60 días', 'En 3–6 meses']
             },
             {
-              id: 8,
+              id: 2,
               tag: 'reunion',
               title: 'Uso previsto del inmueble',
               purpose: 'Distinguir vivienda permanente, segunda residencia de temporada o renta/inversión.',
@@ -735,7 +687,7 @@
               chips: ['Vivienda principal', 'Segunda vivienda / temporada', 'Inversión / alquiler']
             },
             {
-              id: 9,
+              id: 3,
               tag: 'reunion',
               title: 'Titularidad: a nombre personal o mediante sociedad',
               purpose: 'Confirmar si compran a título personal o por medio de una sociedad (local o extranjera).',
@@ -743,7 +695,7 @@
               chips: ['A nombre personal', 'Sociedad uruguaya (SAS / SA)', 'Sociedad extranjera', 'Aún sin definir']
             },
             {
-              id: 10,
+              id: 4,
               tag: 'reunion',
               title: 'Modalidad de pago: contado o crédito hipotecario',
               purpose: 'Confirmar si existe financiamiento bancario en Uruguay, porque la hipoteca suma plazos y controles.',
@@ -751,12 +703,60 @@
               chips: ['Contado / fondos propios', 'Hipoteca en Uruguay', 'Combinado', 'Evalúa opciones']
             },
             {
-              id: 11,
+              id: 5,
               tag: 'reunion',
               title: 'Estado real con el banco (cuenta y preaprobación)',
               purpose: 'Verificar si ya abrieron cuenta en Uruguay y en qué instancia real está la preaprobación bancaria.',
               en: 'Have you already opened a bank account in Uruguay or started the formal mortgage preapproval process with the bank?',
               chips: ['Banco privado en Uruguay', 'Ya tuvo reunión inicial', 'Armando carpeta de preaprobación', 'Ya tiene preaprobación', 'Cuenta bancaria ya abierta', 'Sin contacto bancario aún']
+            },
+            {
+              id: 6,
+              tag: 'reunion',
+              title: 'Pasaportes y nacionalidades vigentes',
+              purpose: 'Definir si aplican a vía Mercosur/Asociados, familiar de uruguayo o No Mercosur (Medios de Vida).',
+              en: 'Which passports or nationalities do you hold? If you have dual citizenship, please mention both.',
+              chips: ['Mercosur / Asociado', 'No Mercosur (UE / UK / EE. UU. / Otros)', 'Doble ciudadanía', 'Familiar de uruguayo']
+            },
+            {
+              id: 7,
+              tag: 'reunion',
+              title: 'Países donde vivieron 6 meses o más en los últimos 5 años',
+              purpose: 'Determinar de qué países deben traer antecedentes penales apostillados.',
+              en: 'Just so we know which background checks and apostilles apply, which countries have you lived in for six months or more over the past five years?',
+              chips: ['1 solo país', '2 o más países', 'Incluye EE. UU. (FBI)', 'Incluye Canadá (RCMP)', 'Incluye UE / UK / Turquía', 'País fuera de La Haya']
+            },
+            {
+              id: 8,
+              tag: 'reunion',
+              title: 'Fecha de ingreso a Uruguay, vencimiento turista y duración de estadía',
+              purpose: 'Controlar la ventana de 90 días de turista y saber hasta cuándo están en Punta del Este ahora.',
+              en: 'When did you enter Uruguay, when does your current tourist stay expire, and how long are you staying on this trip?',
+              chips: ['Ingresó hace menos de 30 días', 'Próximo a vencer (pedir prórroga)', 'Regresa pronto a su país', 'Se queda en Uruguay']
+            },
+            {
+              id: 9,
+              tag: 'reunion',
+              title: 'Trámites previos en Uruguay (Cédula o expediente abierto)',
+              purpose: 'Verificar si alguno ya tuvo Cédula uruguaya, usuario gub.uy o algún expediente migratorio antes.',
+              en: 'Have either of you ever started a residency application in Uruguay or held a Uruguayan ID card (Cédula) before?',
+              chips: ['Nunca inició trámite', 'Ya tuvo Cédula / trámite previo', 'Ya tiene usuario gub.uy']
+            },
+            {
+              id: 10,
+              tag: 'reunion',
+              title: 'Tipo de residencia que buscan y meses estimados al año en Uruguay',
+              purpose: 'Confirmar si buscan residencia permanente, temporaria o permiso de nómada digital según su plan real de estadía.',
+              en: 'Are you looking for permanent residency in Uruguay, temporary residency, or a flexible option depending on how many months a year you plan to live here?',
+              chips: ['Residencia permanente', 'Residencia temporaria', 'Nómada digital', 'Todo el año (>183 días)', 'Estadías parciales (<183 días)', 'Solo compra (sin residencia)']
+            },
+            {
+              id: 11,
+              tag: 'reunion',
+              title: 'Partidas y antecedentes penales apostillados',
+              purpose: 'Saber si ya trajeron documentos apostillados desde su país o si deben pedirlos allá antes de la cita.',
+              en: 'Do you already have recent apostilled birth certificates (and marriage certificate, if applicable) and criminal background checks with you, or do those still need to be requested in your home country?',
+              chips: ['Trajo documentos apostillados', 'Falta solicitar / apostillar en origen', 'Falta traducción pública en Uruguay', 'A revisar caso por caso']
             },
             {
               id: 12,

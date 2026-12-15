@@ -177,71 +177,72 @@ def draw_footer_4x5(draw, subline: str):
 def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.Image):
     paths = []
 
-    # 0.jpg · Matriz 3A Portada (fiel al boceto aprobado 01)
+    # 0.jpg · Matriz 3A Portada
     c0 = draw_base_4x5(C_CARBON, "01 / 04", logo, watermark)
     d0 = ImageDraw.Draw(c0, "RGBA")
-    draw_tracked(d0, (96, 286), "URUGUAY RESIDENCY · LEGAL & COMPLIANCE", get_font(21, "demibold"), C_GOLD, tracking=2.3)
-    f_h1 = get_font(72, "demibold")
+    draw_tracked(d0, (96, 286), "URUGUAY RESIDENCY · PUNTA DEL ESTE", get_font(21, "demibold"), C_GOLD, tracking=2.3)
+    f_h1 = get_font(56, "demibold")
     y = 330
-    for ln in ["Notarial income", "certificate in Uruguay"]:
+    for ln in wrap_lines(d0, "Your residency appointment depends on certificate validity", f_h1, 888):
         d0.text((96, y), ln, font=f_h1, fill=C_WHITE)
-        y += 84
-    y += 22
+        y += 68
+    y += 18
     d0.line([(96, y), (216, y)], fill=C_GOLD, width=3)
-    f_body = get_font(39, "regular")
+    f_body = get_font(36, "regular")
     ty = y + 30
-    for ln in wrap_lines(d0, "Official proof of means of support (certificado notarial de ingresos) for residency, local banks, and rental guarantees.", f_body, 888):
+    for ln in wrap_lines(d0, "An expired or mismatched income certificate delays residency, banking, or lease filings by weeks.", f_body, 888):
         d0.text((96, ty), ln, font=f_body, fill=C_PEARL)
-        ty += 52
-    box_y1, box_y2 = 776, 996
+        ty += 48
+    assert ty <= 770, f"Overflow slide 0 before box: {ty}"
+    box_y1, box_y2 = 790, 996
     d0.rounded_rectangle([(96, box_y1), (984, box_y2)], radius=18, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(d0, (132, box_y1 + 28), "PUNTA DEL ESTE & MALDONADO · LAW 18.250", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.2)
-    f_box = get_font(36, "medium")
+    draw_tracked(d0, (132, box_y1 + 28), "PROTECT YOUR FILING DATE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.2)
+    f_box = get_font(33, "medium")
     by = box_y1 + 74
-    for ln in wrap_lines(d0, "Service in English and Portuguese. Remote PDF pre-review before your signing appointment.", f_box, 816):
+    for ln in wrap_lines(d0, "Confirm your written requirement before issuing in Uruguay.", f_box, 816):
         d0.text((132, by), ln, font=f_box, fill=C_WHITE)
-        by += 48
+        by += 44
     draw_footer_4x5(d0, "SCJ Reg. 17058/5 · Punta del Este & Maldonado · Swipe for details")
     p0 = os.path.join(OUT_DIR, "0.jpg")
     c0.convert("RGB").save(p0, "JPEG", quality=92, optimize=True)
     paths.append(p0)
 
-    # 1.jpg · Matriz 3A Enfoque Notarial (sin contadores ni marcas privadas)
+    # 1.jpg · Matriz 3A
     c1 = draw_base_4x5(C_CARBON, "02 / 04", logo, watermark)
     d1 = ImageDraw.Draw(c1, "RGBA")
-    draw_tracked(d1, (96, 286), "NOTARIAL INCOME CERTIFICATE · USES", get_font(21, "demibold"), C_GOLD, tracking=2.3)
-    f_h2 = get_font(62, "demibold")
+    draw_tracked(d1, (96, 286), "TIMELINE & BUDGET PROTECTION", get_font(21, "demibold"), C_GOLD, tracking=2.3)
+    f_h2 = get_font(54, "demibold")
     y = 324
-    for ln in ["Where your certificate", "applies in Uruguay"]:
+    for ln in ["Your timeline and budget", "face two avoidable setbacks"]:
         d1.text((96, y), ln, font=f_h2, fill=C_WHITE)
-        y += 74
-    y += 20
+        y += 66
+    y += 18
     d1.line([(96, y), (216, y)], fill=C_GOLD, width=3)
 
     col_y1, col_y2 = 520, 858
     left_x1, left_x2 = 96, 524
     right_x1, right_x2 = 556, 984
     d1.rounded_rectangle([(left_x1, col_y1), (left_x2, col_y2)], radius=18, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(d1, (left_x1 + 28, col_y1 + 24), "RESIDENCY · MIGRACIÓN", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
-    d1.text((left_x1 + 28, col_y1 + 64), "Legal Residency", font=get_font(37, "demibold"), fill=C_WHITE)
-    f_col = get_font(32, "regular")
+    draw_tracked(d1, (left_x1 + 28, col_y1 + 24), "TIMING WINDOW", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+    d1.text((left_x1 + 28, col_y1 + 64), "Expired Timing", font=get_font(36, "demibold"), fill=C_WHITE)
+    f_col = get_font(31, "regular")
     cy = col_y1 + 124
-    for ln in wrap_lines(d1, "Law 18.250 filings for remote contractors, foreign founders, investors, and retirees.", f_col, 372):
+    for ln in wrap_lines(d1, "Issuing too early misses your residency or banking filing window.", f_col, 372):
         d1.text((left_x1 + 28, cy), ln, font=f_col, fill=C_PEARL)
         cy += 42
 
     d1.rounded_rectangle([(right_x1, col_y1), (right_x2, col_y2)], radius=18, fill=C_BOX_ALT + (245,), outline=C_GOLD, width=1)
-    draw_tracked(d1, (right_x1 + 28, col_y1 + 24), "BANKS & RENTALS", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
-    d1.text((right_x1 + 28, col_y1 + 64), "Banking & Leases", font=get_font(35, "demibold"), fill=C_WHITE)
+    draw_tracked(d1, (right_x1 + 28, col_y1 + 24), "EXACT SCOPE", get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+    d1.text((right_x1 + 28, col_y1 + 64), "Extra Costs", font=get_font(36, "demibold"), fill=C_WHITE)
     cy = col_y1 + 124
-    for ln in wrap_lines(d1, "Prior review of your bank or rental guarantee checklist before drafting and signing.", f_col, 372):
+    for ln in wrap_lines(d1, "Mismatched wording triggers avoidable duplicate translation expenses.", f_col, 372):
         d1.text((right_x1 + 28, cy), ln, font=f_col, fill=C_PEARL)
         cy += 42
 
     bar_y1, bar_y2 = 884, 1020
     d1.rounded_rectangle([(96, bar_y1), (984, bar_y2)], radius=16, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
-    f_bar = get_font(31, "medium")
-    bar_lines = wrap_lines(d1, "Send your written checklist via WhatsApp before booking.", f_bar, 824)
+    f_bar = get_font(30, "medium")
+    bar_lines = wrap_lines(d1, "Send your written requirement via WhatsApp before issuing.", f_bar, 824)
     by = bar_y1 + max(22, (bar_y2 - bar_y1 - len(bar_lines) * 40) // 2)
     for ln in bar_lines:
         d1.text((128, by), ln, font=f_bar, fill=C_GOLD_LIGHT)
@@ -251,34 +252,23 @@ def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.I
     c1.convert("RGB").save(p1, "JPEG", quality=92, optimize=True)
     paths.append(p1)
 
-    # 2.jpg · Matriz 3B Bronce (#221e16)
+    # 2.jpg · Matriz 3B Bronce (#221e16) sin listas numeradas
     c2 = draw_base_4x5(C_BRONZE, "03 / 04", logo, watermark)
     d2 = ImageDraw.Draw(c2, "RGBA")
-    draw_tracked(d2, (96, 286), "REMOTE CONTRACTORS & FOREIGN ENTITIES", get_font(20, "demibold"), C_GOLD, tracking=2.2)
+    draw_tracked(d2, (96, 294), "INDEPENDENT ESCRIBANO PÚBLICO", get_font(20, "demibold"), C_GOLD, tracking=2.2)
     f_h3 = get_font(54, "demibold")
-    y = 330
-    for ln in wrap_lines(d2, "What we review via WhatsApp in advance", f_h3, 884):
+    y = 350
+    for ln in wrap_lines(d2, "Your independent Escribano Público: your filing protected", f_h3, 884):
         d2.text((96, y), ln, font=f_h3, fill=C_WHITE)
         y += 66
-    y += 14
+    y += 22
     d2.line([(96, y), (216, y)], fill=C_GOLD, width=3)
-    y += 34
-
-    f_it_t = get_font(31, "demibold")
-    f_it_b = get_font(29, "regular")
-    items3 = [
-        ("01 · Foreign inflows & contracts:", "Bank statements, recurring invoices, consulting agreements, and US LLC or company filings."),
-        ("02 · Pre-review in English:", "Clear PDF scans suffice during initial review so we align wording before booking."),
-        ("03 · Apostille & Traductor Público:", "We confirm upfront which foreign public exhibits need Apostille and sworn Spanish translation."),
-    ]
-    for tit, desc in items3:
-        d2.text((96, y), tit, font=f_it_t, fill=C_GOLD_LIGHT)
-        y += 42
-        for ln in wrap_lines(d2, desc, f_it_b, 880):
-            d2.text((96, y), ln, font=f_it_b, fill=C_PEARL)
-            y += 40
-        y += 24
-    assert y <= 1036, f"Overflow on plate 2: y={y}"
+    y += 38
+    f_b3 = get_font(36, "regular")
+    for ln in wrap_lines(d2, "I review your institution's written requirement first so every date, figure, and scope aligns before issuance in Uruguay.", f_b3, 880):
+        d2.text((96, y), ln, font=f_b3, fill=C_PEARL)
+        y += 50
+    assert y <= 1020, f"Overflow on plate 2: y={y}"
     draw_footer_4x5(d2, "SCJ Reg. 17058/5 · Punta del Este & Maldonado · Swipe for details")
     p2 = os.path.join(OUT_DIR, "2.jpg")
     c2.convert("RGB").save(p2, "JPEG", quality=92, optimize=True)
@@ -294,18 +284,18 @@ def render_carousel(logo: Image.Image, watermark: Image.Image, portrait: Image.I
     draw_tracked(d3, (96, 310), "DIRECT NOTARIAL PRACTICE · PUNTA DEL ESTE", get_font(19, "demibold"), C_GOLD, tracking=2.2)
 
     col_w = min(470, px - 96 - 24)
-    f_h4 = get_font(46, "demibold")
+    f_h4 = get_font(44, "demibold")
     y = 368
-    for ln in wrap_lines(d3, "Remote PDF review before you sign", f_h4, col_w):
+    for ln in wrap_lines(d3, "Protect your appointment date and budget", f_h4, col_w):
         d3.text((96, y), ln, font=f_h4, fill=C_WHITE)
-        y += 58
+        y += 56
     y += 16
     d3.line([(96, y), (196, y)], fill=C_GOLD, width=3)
     y += 28
     f_b4 = get_font(28, "regular")
     body4 = (
-        "Direct service in Punta del Este and Maldonado, with prior remote coordination.\n\n"
-        "Service in English and Portuguese. Read the full guide at the link in bio or message on WhatsApp."
+        "Direct service in Punta del Este and Maldonado, with prior written coordination in English and Portuguese.\n\n"
+        "Send your written requirement via WhatsApp or link in bio."
     )
     for ln in wrap_lines(d3, body4, f_b4, col_w):
         if ln == "":
@@ -334,15 +324,15 @@ def draw_9x16_typewriter_frame(logo: Image.Image, watermark: Image.Image, full_b
 
     draw_tracked(draw, (104, 464), "URUGUAY RESIDENCY · PUNTA DEL ESTE", get_font(20, "demibold"), C_GOLD, tracking=2.3)
 
-    f_h = get_font(56, "demibold")
+    f_h = get_font(52, "demibold")
     y = 516
-    for ln in ["Notarial income", "certificate in Uruguay"]:
+    for ln in ["Your appointment depends", "on certificate validity"]:
         draw.text((104, y), ln, font=f_h, fill=C_WHITE)
-        y += 70
+        y += 66
     y += 18
     draw.line([(104, y), (214, y)], fill=C_GOLD, width=3)
 
-    f_b = get_font(35, "regular")
+    f_b = get_font(34, "regular")
     wrapped_full = wrap_lines(draw, full_body, f_b, 815)
     ty = y + 36
     remaining = max(0, words_to_show)
@@ -353,14 +343,14 @@ def draw_9x16_typewriter_frame(logo: Image.Image, watermark: Image.Image, full_b
         take = ln_words[:remaining]
         draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
         remaining -= len(take)
-        ty += 48
+        ty += 46
 
     box_y1, box_y2 = 1056, 1236
     draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (240,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(draw, (138, box_y1 + 26), "SERVICE IN ENGLISH & PORTUGUESE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.3)
+    draw_tracked(draw, (138, box_y1 + 26), "PROTECT YOUR TIMELINE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.3)
     f_bt = get_font(28, "medium")
     by = box_y1 + 66
-    for ln in wrap_lines(draw, "Send your written checklist via WhatsApp (+598 99 431 185) for remote PDF pre-review.", f_bt, 760):
+    for ln in wrap_lines(draw, "Send your written requirement via WhatsApp (+598 99 431 185) first.", f_bt, 760):
         draw.text((138, by), ln, font=f_bt, fill=C_WHITE)
         by += 38
 
@@ -372,9 +362,9 @@ def draw_9x16_typewriter_frame(logo: Image.Image, watermark: Image.Image, full_b
 
 def build_9x16_reel(logo: Image.Image, watermark: Image.Image) -> tuple[str, str, str]:
     full_body = (
-        "Relocating to Punta del Este or Maldonado? An Escribano Público certifies "
-        "your foreign or remote income for Dirección Nacional de Migración, banks, "
-        "and eligible rental guarantees."
+        "Residency, banking, and lease filings in Uruguay rely on exact timing and scope. "
+        "An outdated or mismatched income certificate adds weeks of delay and duplicate translation costs. "
+        "Send your written requirement via WhatsApp first."
     )
     fps = 24
     total_dur = 12.5
@@ -427,21 +417,21 @@ def render_special_formats(logo: Image.Image, watermark: Image.Image):
     logo_s = load_logo(target_height=36)
     g.paste(logo_s, (52, 50), logo_s)
     draw_tracked(dg, (52, 118), "URUGUAY RESIDENCY & COMPLIANCE", get_font(15, "demibold"), C_GOLD, tracking=1.8)
-    f_gh = get_font(46, "demibold")
+    f_gh = get_font(40, "demibold")
     gy = 152
-    for ln in ["Notarial income", "certificate"]:
+    for ln in ["Residency & bank", "certificate validity"]:
         dg.text((52, gy), ln, font=f_gh, fill=C_WHITE)
-        gy += 54
+        gy += 48
     gy += 14
     dg.line([(52, gy), (142, gy)], fill=C_GOLD, width=2)
     gy += 22
-    f_gb = get_font(26, "regular")
-    for ln in wrap_lines(dg, "Residency (Law 18.250), banks & rental guarantees in Punta del Este & Maldonado.", f_gb, 596):
+    f_gb = get_font(24, "regular")
+    for ln in wrap_lines(dg, "Protect your appointment date and avoid duplicate translations before issuing in Uruguay.", f_gb, 596):
         dg.text((52, gy), ln, font=f_gb, fill=C_PEARL)
-        gy += 34
+        gy += 33
     dg.rounded_rectangle([(52, 464), (648, 566)], radius=14, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
     draw_tracked(dg, (74, 482), "SERVICE IN ENGLISH & PORTUGUESE", get_font(14, "demibold"), C_GOLD_LIGHT, tracking=1.8)
-    dg.text((74, 514), "Remote PDF pre-review via WhatsApp", font=get_font(23, "medium"), fill=C_WHITE)
+    dg.text((74, 514), "Send your written requirement via WhatsApp", font=get_font(21, "medium"), fill=C_WHITE)
     dg.line([(52, 592), (648, 592)], fill=C_GOLD_BORDER, width=1)
     dg.text((52, 608), "Fabricio Rivas · Escribano Público (SCJ 17058/5)", font=get_font(18, "medium"), fill=C_WHITE)
     dg.text((52, 636), "ARTOWER, Punta del Este · +598 99 431 185", font=get_font(16, "regular"), fill=C_MUTED)
@@ -457,16 +447,16 @@ def render_special_formats(logo: Image.Image, watermark: Image.Image):
     ds.rectangle([(64, 304), (W - 64, 1436)], outline=C_GOLD_BORDER, width=1)
     s.paste(logo, (104, 344), logo)
     draw_tracked(ds, (104, 464), "NEW GUIDE · FOREIGN CLIENTS", get_font(20, "demibold"), C_GOLD, tracking=2.3)
-    f_sh = get_font(56, "demibold")
+    f_sh = get_font(52, "demibold")
     sy = 516
-    for ln in ["Notarial income", "certificate in Uruguay"]:
+    for ln in ["Your residency depends", "on certificate validity"]:
         ds.text((104, sy), ln, font=f_sh, fill=C_WHITE)
-        sy += 70
+        sy += 66
     sy += 18
     ds.line([(104, sy), (214, sy)], fill=C_GOLD, width=3)
     sy += 34
     f_sb = get_font(34, "regular")
-    for ln in wrap_lines(ds, "Official proof of means of support for Dirección Nacional de Migración, local banks, and rental requirements in Punta del Este & Maldonado.", f_sb, 856):
+    for ln in wrap_lines(ds, "Confirm your written requirement before issuing to avoid weeks of delay and duplicate translation fees.", f_sb, 856):
         ds.text((104, sy), ln, font=f_sb, fill=C_PEARL)
         sy += 48
     # Zona reservada para Sticker de Enlace de Instagram (y=1084..1236)
@@ -487,19 +477,19 @@ def render_special_formats(logo: Image.Image, watermark: Image.Image):
     w_im.paste(logo, (104, 344), logo)
     draw_tracked(dw, (104, 464), "NOTARIAL PRACTICE · PUNTA DEL ESTE", get_font(20, "demibold"), C_GOLD, tracking=2.3)
     wy = 516
-    for ln in ["Notarial income", "certificate in Uruguay"]:
+    for ln in ["Protect your filing date", "and budget in Uruguay"]:
         dw.text((104, wy), ln, font=f_sh, fill=C_WHITE)
-        wy += 70
+        wy += 66
     wy += 18
     dw.line([(104, wy), (214, wy)], fill=C_GOLD, width=3)
     wy += 34
-    for ln in wrap_lines(dw, "Residency before Dirección Nacional de Migración, remote contractors, foreign LLCs, banks & rental guarantees.", f_sb, 856):
+    for ln in wrap_lines(dw, "Your independent Escribano Público aligns your income certificate with your Migración, bank, or lease deadline.", f_sb, 856):
         dw.text((104, wy), ln, font=f_sb, fill=C_PEARL)
         wy += 48
     dw.rounded_rectangle([(104, 1058), (W - 104, 1236)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
     draw_tracked(dw, (140, 1086), "SERVICE IN ENGLISH & PORTUGUESE", get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.3)
     by = 1126
-    for ln in wrap_lines(dw, "Send your checklist via WhatsApp (+598 99 431 185) for remote PDF pre-review.", get_font(28, "medium"), 792):
+    for ln in wrap_lines(dw, "Send your checklist via WhatsApp (+598 99 431 185) for notarial document review.", get_font(28, "medium"), 792):
         dw.text((140, by), ln, font=get_font(28, "medium"), fill=C_WHITE)
         by += 38
     dw.line([(104, 1300), (W - 104, 1300)], fill=C_GOLD_BORDER, width=1)

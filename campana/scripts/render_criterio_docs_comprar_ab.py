@@ -210,6 +210,27 @@ def render_cover_4x5(out_path, bg_color, kicker, headline, body, box_kicker, box
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
+def render_statement_4x5(out_path, bg_color, badge_num, kicker, headline, body, footer_sub, logo, wm):
+    c = draw_base_4x5(bg_color, badge_num, logo, wm)
+    d = ImageDraw.Draw(c, "RGBA")
+    draw_tracked(d, (96, 294), kicker, get_font(20, "demibold"), C_GOLD, tracking=2.3)
+    f_h = get_font(56, "demibold")
+    y = 352
+    for ln in wrap_lines(d, headline, f_h, 888):
+        d.text((96, y), ln, font=f_h, fill=C_WHITE)
+        y += 68
+    y += 22
+    d.line([(96, y), (220, y)], fill=C_GOLD, width=3)
+    y += 38
+    f_b = get_font(36, "regular")
+    for ln in wrap_lines(d, body, f_b, 888):
+        d.text((96, y), ln, font=f_b, fill=C_PEARL)
+        y += 50
+    assert y <= 1020, f"Overflow statement 4x5 in {out_path}: {y}"
+    draw_footer_4x5(d, footer_sub)
+    c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
+
+
 def render_items_4x5(out_path, bg_color, badge_num, kicker, headline, items, footer_sub, logo, wm):
     c = draw_base_4x5(bg_color, badge_num, logo, wm)
     d = ImageDraw.Draw(c, "RGBA")
@@ -500,42 +521,34 @@ def build_all():
     render_cover_4x5(
         os.path.join(d4, "0.jpg"), C_CARBON,
         "CRITERIO NOTARIAL · PUNTA DEL ESTE",
-        "Qué revisa tu Escribano antes de comprar",
-        "En Uruguay tú eliges tu Escribano Público independiente, separado del vendedor, la inmobiliaria y el banco que financia la operación.",
-        "REVISIÓN ANTES DE SEÑAR",
-        "Envía ubicación o padrón y borrador de reserva por WhatsApp antes de transferir la seña.",
+        "Tu seña queda comprometida apenas firmas la reserva",
+        "El entusiasmo por ese apartamento, chacra o barrio privado merece respaldo previo.",
+        "RESGUARDO ANTES DE TRANSFERIR",
+        "Tu Escribano independiente: tus intereses resguardados.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
-    render_items_4x5(
+    render_statement_4x5(
         os.path.join(d4, "1.jpg"), C_CARBON, "02 / 04",
-        "DEL FOLLETO AL PADRÓN",
-        "Tres controles antes de firmar la reserva",
-        [
-            ("01 · Títulos y registros:", "Cadena completa de títulos, hipotecas, embargos e interdicciones personales."),
-            ("02 · Catastro y tributos:", "Padrón definitivo, planos aprobados, Contribución Inmobiliaria y Primaria."),
-            ("03 · Crédito hipotecario:", "Cláusula sujeta a aprobación y cierre de obra ante BPS antes de señar."),
-        ],
+        "TU CAPITAL EN JUEGO",
+        "Tu dinero necesita revisión antes de reservar",
+        "Al firmar el boleto o pedir crédito hipotecario, cada condición define tu operación.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
-    render_items_4x5(
+    render_statement_4x5(
         os.path.join(d4, "2.jpg"), C_BRONZE, "03 / 04",
-        "SEGÚN EL INMUEBLE Y EL COMPRADOR",
-        "Qué cambia en cada tipo de operación",
-        [
-            ("Apartamentos:", "Reglamento de copropiedad, mensura horizontal y gastos comunes."),
-            ("Barrio privado y club de campo:", "Fraccionamiento en Catastro, reglamento interno, plazos de obra y country."),
-            ("Chacra, campo y poderes:", "Límites, servidumbres, origen de fondos y poder en Uruguay o exterior."),
-        ],
+        "RESPALDO INDEPENDIENTE",
+        "Tu Escribano independiente: tus intereses resguardados",
+        "Reviso tu borrador y protejo tu seña con custodia notarial antes de transferir.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
     render_portrait_4x5(
         os.path.join(d4, "3.jpg"), C_CARBON,
         "ATENCIÓN DIRECTA · URUGUAY",
-        "Tu compra empieza con revisión previa",
-        "Atención directa en Punta del Este, también con coordinación previa a distancia.\n\nConsulta la guía en el enlace de la biografía o escribe por WhatsApp.",
+        "Antes de firmar, asegura tu patrimonio",
+        "Envía ubicación y borrador por WhatsApp para revisar tu operación.\n\nAtención directa, también con coordinación previa a distancia. Enlace en bio.",
         "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185",
         logo, wm, portrait,
     )
@@ -549,24 +562,24 @@ def build_all():
             {
                 "bg": C_CARBON,
                 "kicker": "CRITERIO NOTARIAL · PUNTA DEL ESTE",
-                "headline": ["Qué revisa tu Escribano", "antes de comprar"],
-                "body": "En Uruguay tú eliges tu propio Escribano Público independiente, separado del vendedor, la inmobiliaria y el banco.",
-                "box_kicker": "REVISIÓN PREVIA POR WHATSAPP",
-                "box_text": "Antes de transferir la seña ordenamos la documentación de la operación.",
+                "headline": ["Tu seña entra en juego", "al firmar la reserva"],
+                "body": "Cuando encuentras tu propiedad en Punta del Este o Maldonado, el entusiasmo impulsa a cerrar rápido.",
+                "box_kicker": "TU CAPITAL PRIMERO",
+                "box_text": "Revisa cada condición antes de transferir fondos.",
             },
             {
                 "bg": C_BRONZE,
-                "kicker": "SEGÚN EL INMUEBLE Y EL PAGO",
-                "headline": ["Apartamento, barrio", "privado o crédito"],
-                "body": "Controlamos cadena histórica de títulos, Catastro, BPS, reglamento en country o chacra y cláusulas en crédito hipotecario.",
-                "box_kicker": "RESGUARDO DOCUMENTAL",
-                "box_text": "Poder local en Uruguay o control previo del instrumento otorgado en el exterior.",
+                "kicker": "RESPALDO INDEPENDIENTE",
+                "headline": ["Tu Escribano:", "tus intereses resguardados"],
+                "body": "Apartamento, chacra, barrio privado o compra con crédito hipotecario exigen confirmar cada condición antes de transferir tu dinero.",
+                "box_kicker": "CUSTODIA NOTARIAL",
+                "box_text": "Atención directa, también con coordinación previa a distancia.",
             },
             {
                 "bg": C_CARBON,
                 "kicker": "ATENCIÓN DIRECTA · URUGUAY",
-                "headline": ["Inicia la revisión", "antes de señar"],
-                "body": "Envía ubicación o padrón y borrador de reserva al +598 99 431 185 antes de firmar.",
+                "headline": ["Antes de firmar,", "asegura tu patrimonio"],
+                "body": "Envía ubicación y borrador al +598 99 431 185 antes de transferir.",
                 "portrait": portrait_reel,
             },
         ],
@@ -578,19 +591,19 @@ def build_all():
     all_images.extend(render_story_and_wa(
         d4, C_CARBON, C_BRONZE,
         "NUEVA GUÍA · CRITERIO NOTARIAL",
-        ["Qué revisa tu Escribano", "antes de comprar"],
-        "Apartamento, barrio privado, country, chacra o compra con crédito hipotecario: qué documentos ordenan tu operación en Punta del Este y Maldonado.",
-        "REVISIÓN POR WHATSAPP (+598 99 431 185)",
-        "Comparte ubicación o padrón, si compras al contado o con crédito y el borrador de reserva.",
+        ["Tu seña queda", "comprometida al reservar"],
+        "Apartamento, chacra, barrio privado o crédito hipotecario en Punta del Este: asegura tu patrimonio antes de transferir.",
+        "WHATSAPP DIRECTO (+598 99 431 185)",
+        "Envía ubicación y borrador de reserva antes de firmar.",
         logo, wm,
     ))
     all_images.append(render_gbp_700(
         d4, C_CARBON,
         "CRITERIO NOTARIAL · COMPRAVENTAS",
-        ["Qué revisa tu Escribano", "antes de comprar"],
-        "Control de títulos, planos, BPS, barrio privado, chacra y reserva con crédito hipotecario en Punta del Este.",
+        ["Antes de firmar,", "asegura tu patrimonio"],
+        "Tu seña queda comprometida apenas firmas la reserva. Tu Escribano independiente: tus intereses resguardados en Punta del Este.",
         "CONSULTA PREVIA POR WHATSAPP",
-        "Envía ubicación o padrón antes de señar",
+        "Envía ubicación y borrador antes de transferir",
         wm,
     ))
 
@@ -603,42 +616,34 @@ def build_all():
     render_cover_4x5(
         os.path.join(d3, "0.jpg"), C_BRONZE,
         "REAL ESTATE · PUNTA DEL ESTE Y MALDONADO",
-        "Del borrador de reserva a la escritura",
-        "Qué documentos respaldan tu compra en Punta del Este desde la primera oferta hasta la transferencia de dominio.",
-        "ETAPA POR ETAPA",
-        "El estudio ordena títulos, certificados y cláusulas de resguardo antes de entregar la seña.",
+        "Tu seña y tu calendario empiezan antes de transferir",
+        "Entre elegir tu propiedad y escriturar, cada condición pactada protege tu operación.",
+        "PREVISIBILIDAD DESDE EL INICIO",
+        "Asegura tu operación antes de mover fondos.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
-    render_items_4x5(
+    render_statement_4x5(
         os.path.join(d3, "1.jpg"), C_CARBON, "02 / 04",
-        "CADA INMUEBLE DEFINE SU CARPETA",
-        "Apartamento, barrio cerrado o chacra",
-        [
-            ("01 · Propiedad horizontal:", "Reglamento de copropiedad, fraccionamiento horizontal y gastos comunes."),
-            ("02 · Club de campo y country:", "Padrón definitivo en Catastro, reglamento interno y plazos de obra."),
-            ("03 · Chacra y campo:", "Plano de mensura registrado, límites físicos, servidumbres y cédula catastral."),
-        ],
+        "PLAZOS CLAROS",
+        "Tu fecha de escritura depende de cada condición",
+        "Apartamento, barrio privado, chacra, crédito, sociedad o firma exterior exigen plazos claros.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
-    render_items_4x5(
+    render_statement_4x5(
         os.path.join(d3, "2.jpg"), C_BRONZE, "03 / 04",
-        "FINANCIAMIENTO, SOCIEDAD Y PODER",
-        "Documentos que destraban la escritura",
-        [
-            ("Crédito hipotecario:", "Reserva sujeta a tasación y aprobación del banco más cierre de obra en BPS."),
-            ("Persona o sociedad:", "Documento vigente o vigencia societaria y trazabilidad bancaria de fondos."),
-            ("Poder en Uruguay o exterior:", "Escritura local directa o control previo para Apostilla y Traductor Público."),
-        ],
+        "CRITERIO NOTARIAL INDEPENDIENTE",
+        "Tu Escribano independiente: tus intereses resguardados",
+        "Ordeno plazos, custodia notarial de la seña y condiciones previas para llegar a escritura.",
         "Matrícula SCJ 17058/5 · Punta del Este · Desliza para ver más",
         logo, wm,
     )
     render_portrait_4x5(
         os.path.join(d3, "3.jpg"), C_BRONZE,
-        "CRITERIO NOTARIAL INDEPENDIENTE",
-        "Inicia la revisión con lo que ya tienes",
-        "Atención directa en Punta del Este y Maldonado, con coordinación previa por escrito en español, inglés y portugués.\n\nLee la guía completa desde el enlace en la biografía.",
+        "ATENCIÓN DIRECTA · URUGUAY",
+        "Antes de transferir, asegura tu patrimonio",
+        "Envía ubicación y forma de pago por WhatsApp antes de mover fondos.\n\nCoordinación previa por escrito en español, inglés y portugués. Enlace en bio.",
         "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185",
         logo, wm, portrait,
     )
@@ -650,24 +655,24 @@ def build_all():
             {
                 "bg": C_BRONZE,
                 "kicker": "REAL ESTATE · PUNTA DEL ESTE",
-                "headline": ["De la reserva", "a la escritura"],
-                "body": "Qué documentos respaldan tu compra en Punta del Este desde la primera oferta hasta la transferencia de dominio.",
-                "box_kicker": "ETAPA CLAVE",
-                "box_text": "El estudio ordena títulos y certificados antes de entregar la seña.",
+                "headline": ["Tu seña y tu calendario", "en juego al reservar"],
+                "body": "Al elegir tu propiedad en Punta del Este o Maldonado, el entusiasmo impulsa a avanzar rápido.",
+                "box_kicker": "ASEGURA TU OPERACIÓN",
+                "box_text": "Cada condición pactada protege tu compra hasta la escritura.",
             },
             {
                 "bg": C_CARBON,
-                "kicker": "CADA OPERACIÓN DEFINE SU CARPETA",
-                "headline": ["Crédito, barrio cerrado", "chacra y sociedad"],
-                "body": "Boleto condicionado ante crédito hipotecario, reglamento y obra en club de campo, mensura en chacra y trazabilidad bancaria.",
-                "box_kicker": "FIRMA EN URUGUAY",
-                "box_text": "Coordinación previa por escrito en español, inglés y portugués.",
+                "kicker": "CADA OPERACIÓN",
+                "headline": ["Cada operación", "pide respaldo previo"],
+                "body": "Apartamento, barrio privado o chacra, al contado, con crédito, por sociedad o desde el exterior exigen condiciones claras.",
+                "box_kicker": "RESGUARDO NOTARIAL",
+                "box_text": "Tu Escribano independiente: tus intereses resguardados.",
             },
             {
                 "bg": C_BRONZE,
-                "kicker": "CRITERIO NOTARIAL INDEPENDIENTE",
-                "headline": ["Empieza con lo", "que ya tienes"],
-                "body": "Comparte ubicación o padrón y forma de pago al +598 99 431 185 para ordenar el control.",
+                "kicker": "ATENCIÓN DIRECTA · URUGUAY",
+                "headline": ["Antes de transferir,", "asegura tu patrimonio"],
+                "body": "Envía ubicación y forma de pago al +598 99 431 185.",
                 "portrait": portrait_reel,
             },
         ],
@@ -679,19 +684,19 @@ def build_all():
     all_images.extend(render_story_and_wa(
         d3, C_BRONZE, C_CARBON,
         "GUÍA DE COMPRA · REAL ESTATE",
-        ["De la reserva", "a la escritura"],
-        "Qué documentos respaldan tu compra en Punta del Este y Maldonado desde el borrador inicial hasta la escritura definitiva.",
-        "ENVÍA LOS DATOS INICIALES",
-        "Ubicación o padrón, pago al contado o con crédito hipotecario y borrador de reserva por WhatsApp.",
+        ["Tu seña y tu fecha", "empiezan al reservar"],
+        "Asegura cada condición de tu apartamento, barrio privado, chacra o crédito antes de transferir fondos en Punta del Este.",
+        "ENVÍA UBICACIÓN Y FORMA DE PAGO",
+        "Tu Escribano independiente: tus intereses resguardados antes de mover fondos (+598 99 431 185).",
         logo, wm,
     ))
     all_images.append(render_gbp_700(
         d3, C_BRONZE,
         "ESCRIBANÍA INMOBILIARIA · MALDONADO",
-        ["De la reserva", "a la escritura"],
-        "Resguardo notarial de la seña, estudio completo de títulos y coordinación para compradores en Punta del Este.",
+        ["Tu seña y calendario,", "respaldados hoy"],
+        "Custodia notarial de la seña y plazos ordenados hasta la escritura definitiva en Punta del Este.",
         "WHATSAPP DIRECTO (+598 99 431 185)",
-        "Revisión documental previa antes de firmar",
+        "Envía ubicación y forma de pago antes de transferir",
         wm,
     ))
 

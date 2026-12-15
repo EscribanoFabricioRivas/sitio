@@ -84,18 +84,18 @@ def render_pack(cfg: dict, logo: Image.Image, watermark: Image.Image, portrait: 
         c0 = draw_base_4x5(C_CARBON, "01 / 04", logo, watermark)
     d0 = ImageDraw.Draw(c0, "RGBA")
     draw_tracked(d0, (96, 294), cfg["s1_kicker"], get_font(20, "demibold"), C_GOLD, tracking=2.2)
-    f_h1 = get_font(62, "demibold")
+    f_h1 = get_font(56, "demibold")
     y = 342
     for ln in wrap_lines(d0, cfg["s1_title"], f_h1, 884):
         d0.text((96, y), ln, font=f_h1, fill=C_WHITE)
-        y += 74
+        y += 68
     y += 18
     d0.line([(96, y), (224, y)], fill=C_GOLD, width=3)
-    y += 38
+    y += 34
     f_b1 = get_font(34, "regular")
     for ln in wrap_lines(d0, cfg["s1_sub"], f_b1, 880):
         d0.text((96, y), ln, font=f_b1, fill=C_PEARL)
-        y += 48
+        y += 46
     d0.rounded_rectangle([(96, 848), (984, 1008)], radius=18, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
     draw_tracked(d0, (128, 874), cfg["s1_box_kicker"], get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.1)
     by = 912
@@ -134,27 +134,33 @@ def render_pack(cfg: dict, logo: Image.Image, watermark: Image.Image, portrait: 
     c1.convert("RGB").save(p1, "JPEG", quality=92, optimize=True)
     generated.append(p1)
 
-    # 2.jpg · Matriz 3B Bronce (#221e16)
+    # 2.jpg · Matriz 3B Bronce (#221e16) — bloque limpio sin viñetas escolares
     c2 = draw_base_4x5(C_BRONZE, "03 / 04", logo, watermark)
     d2 = ImageDraw.Draw(c2, "RGBA")
-    draw_tracked(d2, (96, 286), cfg["s3_kicker"], get_font(20, "demibold"), C_GOLD, tracking=2.2)
+    draw_tracked(d2, (96, 294), cfg["s3_kicker"], get_font(20, "demibold"), C_GOLD, tracking=2.2)
     f_h3 = get_font(54, "demibold")
-    y = 330
+    y = 350
     for ln in wrap_lines(d2, cfg["s3_title"], f_h3, 884):
         d2.text((96, y), ln, font=f_h3, fill=C_WHITE)
         y += 66
-    y += 14
+    y += 22
     d2.line([(96, y), (216, y)], fill=C_GOLD, width=3)
-    y += 34
-    f_it_t = get_font(30, "demibold")
-    f_it_b = get_font(28, "regular")
-    for tit, desc in cfg["s3_items"]:
-        d2.text((96, y), tit, font=f_it_t, fill=C_GOLD_LIGHT)
-        y += 40
-        for ln in wrap_lines(d2, desc, f_it_b, 880):
-            d2.text((96, y), ln, font=f_it_b, fill=C_PEARL)
-            y += 38
-        y += 22
+    y += 38
+    if "s3_body" in cfg:
+        f_b3 = get_font(35, "regular")
+        for ln in wrap_lines(d2, cfg["s3_body"], f_b3, 880):
+            d2.text((96, y), ln, font=f_b3, fill=C_PEARL)
+            y += 48
+    else:
+        f_it_t = get_font(30, "demibold")
+        f_it_b = get_font(28, "regular")
+        for tit, desc in cfg["s3_items"]:
+            d2.text((96, y), tit, font=f_it_t, fill=C_GOLD_LIGHT)
+            y += 40
+            for ln in wrap_lines(d2, desc, f_it_b, 880):
+                d2.text((96, y), ln, font=f_it_b, fill=C_PEARL)
+                y += 38
+            y += 22
     assert y <= 1044, f"Overflow slide 2 in {cfg['folder']}: {y}"
     draw_footer_4x5(d2, "SCJ Reg. 17058/5 · Punta del Este & Maldonado · Swipe to continue")
     p2 = os.path.join(out_dir, "2.jpg")
@@ -377,75 +383,67 @@ PACKS = [
         "folder": "tanda_6_en_buying_property",
         "use_matriz1_cover": True,
         "s1_kicker": "PUNTA DEL ESTE REAL ESTATE",
-        "s1_title": "Buying property during\na 4-to-15-day trip",
-        "s1_sub": "Buyer-side Escribano Público review before you transfer a reservation deposit.",
-        "s1_box_kicker": "KEY URUGUAYAN RULE",
-        "s1_box_text": "The buyer selects the Escribano Público to safeguard title, deposit custody, and closing.",
-        "s2_kicker": "TWO CRITICAL SAFEGUARDS",
-        "s2_title": "Structure reservation and POA early",
+        "s1_title": "Your deposit and flight home\ndeserve protection this week",
+        "s1_sub": "Buying in Punta del Este on a 4-to-15-day trip works smoothly with early planning.",
+        "s1_box_kicker": "INDEPENDENT REPRESENTATION",
+        "s1_box_text": "Your independent Escribano Público: your interests protected.",
+        "s2_kicker": "TWO VITAL STEPS",
+        "s2_title": "Your short stay covers two vital steps",
         "s2_boxes": [
-            ("Notarial Deposit Custody", "Your reservation deposit stays in Escribano Público custody until full title and tax clearance."),
-            ("Local POA Before Flying Home", "Sign a Uruguayan Power of Attorney in Punta del Este for direct closing validity."),
+            ("Your Deposit", "Notarial custody of the reservation deposit until every check clears."),
+            ("Your Closing", "Sign a local Power of Attorney in Uruguay before flying home."),
         ],
-        "s3_kicker": "FULL TITLE & REGISTRY DUE DILIGENCE",
-        "s3_title": "Every certificate verified first",
-        "s3_items": [
-            ("01 · Registry & Actos Personales:", "Complete deed chain, liens, mortgages, and seller capacity."),
-            ("02 · Catastro & BPS:", "Cadastral registration and construction social security compliance."),
-            ("03 · Taxes & HOA:", "Intendencia de Maldonado, Primary Tax, and gastos comunes clearance."),
-        ],
-        "s4_title": "Fabricio Rivas | Escribano Público",
-        "s4_body": "SCJ Reg. 17058/5 · Member AEU · Universidad CLAEH. Service in English and Portuguese.\n\nPrior document pre-review via WhatsApp before signing in Punta del Este. Link in bio.",
+        "s3_kicker": "INDEPENDENT ESCRIBANO PÚBLICO",
+        "s3_title": "Your independent Escribano Público: your interests protected",
+        "s3_body": "I review your reservation draft now so you leave Punta del Este ready to close from home in one trip.",
+        "s4_title": "Protect your deposit before you sign",
+        "s4_body": "Direct local execution in Punta del Este, with written coordination in English and Portuguese.\n\nSend your reservation draft via WhatsApp. Link in bio.",
         "gbp_kicker": "FOREIGN CLIENTS · PUNTA DEL ESTE",
-        "gbp_title": "Buyer-Side Real Estate\nDue Diligence",
-        "gbp_body": "Reservation contracts, notarial custody of the deposit, full title checks & local Powers of Attorney. SCJ Reg. 17058/5.",
-        "gbp_cta": "Coordinate via WhatsApp (+598 99 431 185)",
+        "gbp_title": "Protect Your Deposit &\nReturn Flight",
+        "gbp_body": "Reservation review, notarial custody of the reservation deposit & local POA before flying home. SCJ Reg. 17058/5.",
+        "gbp_cta": "Send draft via WhatsApp (+598 99 431 185)",
         "story_kicker": "PUNTA DEL ESTE REAL ESTATE",
-        "story_title": "Buying property as a foreign buyer?",
-        "story_body": "Full title and registry due diligence, deposit custody, and local POA. Service in English and Portuguese.",
+        "story_title": "Your deposit and flight home\ndeserve protection",
+        "story_body": "Notarial custody of the reservation deposit and local POA before flying home. Service in English and Portuguese.",
         "story_sticker_hint": "TAP LINK  ·  READ ENGLISH PROPERTY GUIDE",
-        "wa_title": "Reservation review before\nyou wire funds",
-        "wa_body": "Send your draft boleto de reserva via WhatsApp (+598 99 431 185) before your signing appointment.",
+        "wa_title": "Protect your deposit\nbefore signing",
+        "wa_body": "Send your reservation draft via WhatsApp (+598 99 431 185) during your 4-to-15-day trip.",
         "reel_kicker": "REAL ESTATE · PUNTA DEL ESTE",
-        "reel_title": "Safe closing on a\n4-to-15-day trip",
-        "reel_body": "Visit Punta del Este for days, protect your reservation deposit in notarial custody, verify full title due diligence, and sign a local Power of Attorney.",
+        "reel_title": "Your deposit on a\n4-to-15-day trip",
+        "reel_body": "Finding the right property in Punta del Este during a short stay is exciting. Protect your deposit in notarial custody and sign your local Power of Attorney before flying home.",
     },
     {
         "folder": "tanda_7_en_certifications_poa",
         "use_matriz1_cover": False,
         "s1_kicker": "PUNTA DEL ESTE · NOTARIAL CERTIFICATIONS",
-        "s1_title": "Certifications, Powers\n& Income Proof",
-        "s1_sub": "Same-day signature certification and coordinated notarial acts in Punta del Este.",
-        "s1_box_kicker": "PRE-REVIEW FIRST",
-        "s1_box_text": "Prior document pre-review via WhatsApp before your signing appointment in Punta del Este.",
-        "s2_kicker": "MATCH THE RIGHT DOCUMENT",
-        "s2_title": "Local POA vs. Cross-Border",
+        "s1_title": "Your flight home can save\nweeks of overseas paperwork",
+        "s1_sub": "Sign your bank form, income filing, or local Power of Attorney in Punta del Este.",
+        "s1_box_kicker": "PUNTA DEL ESTE · DIRECT EXECUTION",
+        "s1_box_text": "Same-day signature certification in Punta del Este with prior review.",
+        "s2_kicker": "ONE LOCAL APPOINTMENT",
+        "s2_title": "Your schedule protected in one visit",
         "s2_boxes": [
-            ("Local Uruguayan POA", "Executed in Punta del Este in Spanish for immediate local registry and banking validity."),
-            ("Signed Abroad", "Requires foreign notarization, Hague Apostille, and sworn Traductor Público translation."),
+            ("Same-Day Signature", "Signature certification on bank forms and authorizations with prior WhatsApp review."),
+            ("Local POA & Income", "Uruguayan Powers of Attorney and Migración income certificates prepared cleanly."),
         ],
-        "s3_kicker": "RESIDENCY, RENTALS & VEHICLES",
-        "s3_title": "Practical acts for foreign residents",
-        "s3_items": [
-            ("01 · Income Certificates:", "Notarial proof of means of support for Migración residency and banking."),
-            ("02 · Rentals & Travel:", "Seasonal leases and minor travel authorizations (permiso de menor)."),
-            ("03 · Vehicles & Boats:", "Certified carta poder for cross-border driving and title transfers."),
-        ],
-        "s4_title": "Fabricio Rivas | Escribano Público",
-        "s4_body": "SCJ Reg. 17058/5 · Member AEU · Universidad CLAEH. Service in English and Portuguese.\n\nSame-day signature certification with prior WhatsApp coordination. Link in bio.",
+        "s3_kicker": "ADVANCE WRITTEN REVIEW",
+        "s3_title": "Paperwork ready before departure",
+        "s3_body": "I review your document via WhatsApp first so your signing appointment in Punta del Este takes minutes.",
+        "s4_title": "Confirm your signing before flying home",
+        "s4_body": "Direct service in Punta del Este and Maldonado, with written coordination in English and Portuguese.\n\nSend your document via WhatsApp first. Link in bio.",
         "gbp_kicker": "NOTARIAL CERTIFICATIONS · MALDONADO",
-        "gbp_title": "Signature Certification,\nPOAs & Income Proof",
-        "gbp_body": "Same-day signature certification, Migración income certificates, rental agreements & vehicle cartas poder.",
+        "gbp_title": "Your Flight Home Saves\nWeeks Abroad",
+        "gbp_body": "Same-day signature certification, local POAs & Migración income certificates with prior WhatsApp review.",
         "gbp_cta": "Pre-Review on WhatsApp (+598 99 431 185)",
         "story_kicker": "SAME-DAY SIGNATURE CERTIFICATION",
-        "story_title": "Signing documents in\nPunta del Este?",
-        "story_body": "English bank forms, POAs, Migración income proof & vehicle permits. Service in English and Portuguese.",
+        "story_title": "Save weeks of paperwork\nbefore flying home",
+        "story_body": "Bank forms, Migración income certificates, and local POAs in Punta del Este. Service in English and Portuguese.",
         "story_sticker_hint": "TAP LINK  ·  VIEW CERTIFICATIONS GUIDE",
-        "wa_title": "Pre-review your document\nvia WhatsApp",
-        "wa_body": "Send your form or checklist to +598 99 431 185 before your signing appointment in Punta del Este.",
+        "wa_title": "Pre-review your document\nbefore departure",
+        "wa_body": "Send your bank form or requirement to +598 99 431 185 before your signing appointment.",
         "reel_kicker": "CERTIFICATIONS · MALDONADO",
-        "reel_title": "Clarity before your\nsigning appointment",
-        "reel_body": "Coordinate same-day signature certification, local Powers of Attorney, or Migración income certificates with prior WhatsApp document pre-review before signing in Punta del Este.",
+        "reel_title": "Your flight home can\nsave weeks abroad",
+        "reel_body": "A bank form, a Migración income certificate, or a local Power of Attorney signed in Punta del Este before flying home saves weeks of overseas steps. Same-day signature certification with prior WhatsApp review.",
     },
 ]
 

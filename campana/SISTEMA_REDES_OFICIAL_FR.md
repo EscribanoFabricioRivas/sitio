@@ -9,16 +9,20 @@
 
 Las redes sociales NO son un circuito cerrado de diseño ni un boletín académico para colegas. **Todo posteo, reel o artículo nace del Dossier de Raíz (`claude/`)**:
 1. **Intención Real de Búsqueda:** Extraída de Search Console, Google Ads y `claude/BANCO_BUSQUEDAS_REALES_SC_FR.md` (términos con dinero o riesgo real en juego: compraventas, estudio completo de títulos, poderes, certificados de ingresos, cartas poder).
-2. **Fricciones de Trinchera:** Extraídas de `claude/Registro semanal de consultas - FR.md` (las dudas y trabas que verbalizan clientes reales por teléfono y WhatsApp).
-3. **Doble Carril (Redes vs. Web/IA):**
+2. **Fricciones de Trinchera:** Extraídas de `claude/Registro semanal de consultas - FR.md` (las dudas y riesgos que verbalizan clientes reales por teléfono y WhatsApp).
+3. **Regla Ogilvy + Cero Ataque a Terceros (15/12):**
+   - **Dinero/Riesgo en las primeras 3 palabras:** abrir siempre con lo que el cliente pone en juego (`"Tu seña..."`, `"Tu patrimonio..."`, `"Tu turno..."`), jamás con abstracciones técnicas.
+   - **Cero ataque a terceros:** el Escribano jamás se carga a inmobiliarias, corredores, vendedores, bancos ni colegas; la tensión nace del entusiasmo o los plazos del comprador.
+   - **Términos prohibidos adicionales y cierres positivos:** prohibido usar `"traba"` / `"trabas"` / `"trabar"` (remite a travestis en Rioplatense), `"frena antes de firmar"` o `"solo ante ti"`. Cerrar en clave positiva (*"Tu Escribano independiente: tus intereses resguardados"*, *"Antes de firmar, asegura tu patrimonio"*).
+4. **Doble Carril (Redes vs. Web/IA):**
    - **Redes Sociales:** `1` escena humana en `3` golpes secos (problema → consecuencia → qué mandar por WhatsApp), cero listas escolares y cero explicación técnica. **Higiene algorítmica:** desde la cuenta oficial no se interactúa con colegas Escribanos; se interactúa con inmobiliarias, brokers y compradores en Maldonado.
    - **Google Ads:** Anuncio directo para quien busca hoy con ancla geográfica.
    - **Web / Landing:** Cajita de triaje a WhatsApp arriba del pliegue + respuesta breve (`3` líneas) de problema y riesgo para Google y ChatGPT, sin manuales internos.
    - **Blog Criterio Notarial:** Problema, riesgo real y puerta a WhatsApp (sin cátedra nivel facultad ni recetas técnicas para competidores).
-4. **Criterio no binario sobre *"Qué es..."* y *"Paso 1 / Paso 2"*:** están permitidos cuando nombran el riesgo del cliente o le indican cómo coordinar con el estudio; quedan prohibidos cuando explican el oficio interno del Escribano.
-5. **Prueba del Colega (obligatoria antes de pasar cualquier pieza a aprobación):**
+5. **Criterio no binario sobre *"Qué es..."* y *"Paso 1 / Paso 2"*:** están permitidos cuando nombran el riesgo del cliente o le indican cómo coordinar con el estudio; quedan prohibidos cuando explican el oficio interno del Escribano.
+6. **Prueba del Colega (obligatoria antes de pasar cualquier pieza a aprobación):**
    - *Pregunta 1:* Si la lee otro Escribano de alrededor, ¿aprende cómo trabajamos o cómo resolver un caso? → Se reescribe.
-   - *Pregunta 2:* Si la lee un comprador, viajero o extranjero con un problema activo, ¿reconoce su traba en `2` segundos y entiende qué dato mandar por WhatsApp? → Si falta claridad, se reescribe.
+   - *Pregunta 2:* Si la lee un comprador, viajero o extranjero con un problema activo, ¿reconoce su riesgo en `2` segundos y entiende qué dato mandar por WhatsApp? → Si falta claridad, se reescribe.
 
 ---
 
@@ -58,8 +62,8 @@ Las redes sociales NO son un circuito cerrado de diseño ni un boletín académi
 
 ### A) Instagram · Post Carrusel Editorial (`4:5` · `1080x1350`)
 * **Estructura fija años 80 de `3` golpes secos (`mean_luma <= 39`, tope `<=12–15` palabras por placa, `70%` vacío oscuro, cero viñetas didácticas):**
-  1. **Placa 01 (Escena del problema):** Matriz 3A (Solo Letras Carbón) o Matriz 1 (Arquitectura). Lugar y minuto exacto donde se traba el plan del cliente.
-  2. **Placa 02 (Consecuencia real):** Matriz 3B (Bronce / Oro Apagado). Qué pierde o qué se frena si avanza sin respaldo, sin explicar la técnica notarial.
+  1. **Placa 01 (Escena del problema):** Matriz 3A (Solo Letras Carbón) o Matriz 1 (Arquitectura). Lugar y minuto exacto donde corre riesgo el dinero o el plazo del cliente.
+  2. **Placa 02 (Consecuencia real):** Matriz 3B (Bronce / Oro Apagado). Qué pierde o qué se demora si avanza sin respaldo, sin explicar la técnica notarial.
   3. **Placa 03 (Salida privada a WhatsApp):** Matriz 2 (Retrato + firma + Matrícula SCJ `17058/5` + qué dato puntual enviar por WhatsApp + *"Enlace en bio"*).
 
 ### B) Instagram — Reel Tipográfico (`9:16` · `1080x1920` · MP4)

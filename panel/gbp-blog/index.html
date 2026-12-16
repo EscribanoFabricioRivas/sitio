@@ -82,7 +82,7 @@
 
     .guide-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 24px;
     }
@@ -330,7 +330,7 @@
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
           <h1>Placas Cuadradas GBP · Problema → Solución (19 Notas Vivas)</h1>
-          <p class="sub">Formato 700×700 px para Novedades de Google Business Profile · Botón “Más información / Learn more / Saiba mais”</p>
+          <p class="sub">Formato 700×700 px · Ordenadas con Certificaciones Rápidas arriba (01 a 11) primero · Botón “Más información / Learn more / Saiba mais”</p>
         </div>
       </div>
       <a class="btn" href="/panel/mapa-intro/">Ver presentación iPad</a>
@@ -353,12 +353,6 @@
         <h2>Apple Business Connect (5 minutos)</h2>
         <p>Entras con Apple ID, buscas “Fabricio Rivas” en Punta del Este y cargas dirección, web y WhatsApp para aparecer en Apple Maps.</p>
         <a class="guide-link" href="https://businessconnect.apple.com/" target="_blank" rel="noopener">Abrir businessconnect.apple.com ↗</a>
-      </article>
-      <article class="guide-card">
-        <span class="guide-kicker">04 · Padrón AEU (Socio)</span>
-        <h2>Mi cuentAEU (Lo revisa Fabricio)</h2>
-        <p>Ingreso personal de Fabricio como socio AEU para confirmar que teléfono, web y domicilio de Punta del Este figuren actualizados.</p>
-        <a class="guide-link" href="https://www.aeu.org.uy/" target="_blank" rel="noopener">Abrir aeu.org.uy ↗</a>
       </article>
     </section>
 
@@ -420,7 +414,7 @@
           const fname = 'gbp_blog_' + String(e.num).padStart(2, '0') + '.jpg';
           card.innerHTML = `
             <div class="img-wrap">
-              <img src="${e.image}?v=20261216a" alt="${e.gbp_title}" loading="lazy" />
+              <img src="${e.image}?v=20261216b" alt="${e.gbp_title}" loading="lazy" />
             </div>
             <div class="card-body">
               <div class="meta-row">
@@ -436,7 +430,7 @@
               <div class="actions">
                 <button type="button" class="btn primary" data-copy-text="${e.num}">Copiar Copy GBP</button>
                 <button type="button" class="btn" data-copy-url="${e.num}">Copiar URL</button>
-                <a class="btn" href="${e.image}?v=20261216a" download="${fname}">Descargar JPG 700×700</a>
+                <a class="btn" href="${e.image}?v=20261216b" download="${fname}">Descargar JPG 700×700</a>
                 <a class="btn" href="${e.url}" target="_blank" rel="noopener">Ver nota viva ↗</a>
               </div>
             </div>
@@ -470,7 +464,7 @@
         });
       });
 
-      fetch('/campana/gbp_blog_actual/entries.json?v=20261216a')
+      fetch('/campana/gbp_blog_actual/entries.json?v=20261216b')
         .then((r) => r.json())
         .then((data) => {
           allEntries = data;

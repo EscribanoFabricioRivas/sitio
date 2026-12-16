@@ -1,0 +1,416 @@
+/* Chasis editorial dc1-* ("Criterio Directo") · Fabricio Rivas
+ * Paleta exclusiva: Carbón #111111, Piedra #e9e7e1, Dorado #c4ad7a (AA #6e5a2c en claro), Papel mate #f6f6f4.
+ * Tipografía: Avenir Next · peso 600 en titulares · piso >= 14px en mobile.
+ */
+:root {
+  --dc-carbon: #111111;
+  --dc-stone: #e9e7e1;
+  --dc-paper: #f6f6f4;
+  --dc-gold: #c4ad7a;
+  --dc-gold-aa: #6e5a2c;
+  --dc-ink: #1f1f1f;
+  --dc-muted: #4b4b4b;
+}
+
+.dc1-page {
+  background: var(--dc-stone);
+  color: var(--dc-ink);
+}
+
+.dc1-page .container {
+  width: min(calc(100% - 64px), 1180px);
+  margin: 0 auto;
+}
+
+.dc1-page .topbar {
+  background: var(--dc-carbon);
+  color: var(--dc-stone);
+}
+
+.dc1-page .topbar-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dc1-page .topbar-lang {
+  display: inline-flex !important;
+  align-items: center;
+}
+
+.dc1-page .topbar-lang-buttons {
+  display: inline-flex !important;
+  gap: 6px;
+}
+
+.dc1-page .topbar-pill {
+  font-size: 0.875rem;
+  min-height: 30px;
+  padding: 4px 10px;
+}
+
+.dc1-hero {
+  background: var(--dc-paper);
+  padding: 44px 0 34px;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.10);
+}
+
+.dc1-kicker {
+  margin: 0 0 12px;
+  color: var(--dc-gold-aa);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.35;
+}
+
+.dc1-hero h1 {
+  margin: 0 0 16px;
+  color: var(--dc-carbon);
+  font-family: "Avenir Next", "Avenir", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  max-width: 26ch;
+  text-align: left;
+}
+
+.dc1-lead {
+  margin: 0 0 20px;
+  color: var(--dc-ink);
+  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  line-height: 1.62;
+  max-width: 74ch;
+  text-align: left;
+}
+
+/* Barra de autoridad plana en Carbon + filete Dorado 1px */
+.dc1-auth {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  margin: 0 0 20px;
+  background: var(--dc-carbon);
+  color: #f8f7f4;
+  border: 1px solid var(--dc-gold);
+  border-radius: 10px;
+}
+
+.dc1-auth img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border: 1px solid var(--dc-gold);
+  flex-shrink: 0;
+}
+
+.dc1-auth-text {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #f8f7f4;
+}
+
+.dc1-auth-text strong {
+  color: #f8f7f4;
+  font-weight: 600;
+}
+
+.dc1-auth-text a {
+  color: var(--dc-gold);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Tarjetas planas de triaje 1-toque (sin caja envolvente extra) */
+.dc1-triage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.dc1-triage-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  background: var(--dc-paper);
+  border: 1px solid var(--dc-gold);
+  border-radius: 10px;
+}
+
+.dc1-triage-tag {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--dc-gold-aa);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.dc1-triage-title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--dc-carbon);
+  text-align: left;
+}
+
+.dc1-btn,
+.dc1-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  background: var(--dc-carbon);
+  color: #ffffff;
+  border: 1px solid var(--dc-carbon);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  align-self: flex-start;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.dc1-btn:hover,
+.dc1-btn-primary:hover {
+  background: var(--dc-gold);
+  border-color: var(--dc-gold);
+  color: var(--dc-carbon);
+}
+
+/* Cuerpo editorial continuo */
+.dc1-body {
+  padding: 36px 0 54px;
+  background: var(--dc-stone);
+}
+
+.dc1-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.72fr) minmax(260px, 0.72fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.dc1-sheet {
+  background: var(--dc-paper);
+  border: 1px solid rgba(17, 17, 17, 0.08);
+  border-radius: 12px;
+  padding: 32px 36px;
+}
+
+.dc1-section + .dc1-section {
+  margin-top: 26px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+}
+
+.dc1-section-rule {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: var(--dc-gold);
+  margin: 0 0 12px;
+}
+
+.dc1-sheet h2 {
+  margin: 0 0 12px;
+  color: var(--dc-carbon);
+  font-family: "Avenir Next", "Avenir", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.32rem, 2vw, 1.68rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.dc1-sheet p {
+  margin: 0 0 14px;
+  color: var(--dc-ink);
+  font-size: 1rem;
+  line-height: 1.66;
+  text-align: left;
+}
+
+.dc1-sheet p:last-child {
+  margin-bottom: 0;
+}
+
+.dc1-creds {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(17, 17, 17, 0.12);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--dc-muted);
+}
+
+/* Columna lateral desktop */
+.dc1-aside {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 16px;
+}
+
+.dc1-summary {
+  background: var(--dc-carbon);
+  color: #f8f7f4;
+  border: 1px solid rgba(196, 173, 122, 0.45);
+  border-radius: 12px;
+  padding: 22px 24px;
+}
+
+.dc1-summary .dc1-kicker {
+  color: var(--dc-gold);
+  margin-bottom: 8px;
+}
+
+.dc1-summary ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dc1-summary li {
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: rgba(248, 247, 244, 0.92);
+}
+
+.dc1-summary li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.dc1-inquiry {
+  background: var(--dc-paper);
+  border: 1px solid rgba(17, 17, 17, 0.10);
+  border-left: 3px solid var(--dc-gold);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+
+.dc1-inquiry .dc1-kicker {
+  margin-bottom: 8px;
+}
+
+.dc1-inquiry p {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--dc-ink);
+  text-align: left;
+}
+
+/* Remate único en mobile (oculta aside duplicado en <900px) */
+.dc1-mobile-close {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .dc1-page .container {
+    width: min(calc(100% - 40px), 1180px);
+  }
+  .dc1-layout {
+    grid-template-columns: 1fr;
+  }
+  .dc1-aside {
+    display: none;
+  }
+  .dc1-mobile-close {
+    display: block;
+    margin-top: 18px;
+    padding: 20px;
+    background: var(--dc-carbon);
+    color: #f8f7f4;
+    border: 1px solid var(--dc-gold);
+    border-radius: 12px;
+  }
+  .dc1-mobile-close .dc1-kicker {
+    color: var(--dc1-gold);
+    margin-bottom: 8px;
+  }
+  .dc1-mobile-close ul {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .dc1-mobile-close li {
+    padding: 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: #f8f7f4;
+  }
+  .dc1-mobile-close li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .dc1-mobile-close .dc1-btn {
+    background: var(--dc-gold);
+    border-color: var(--dc-gold);
+    color: var(--dc-carbon);
+  }
+  .dc1-mobile-close-creds {
+    margin: 14px 0 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: rgba(248, 247, 244, 0.82);
+  }
+  .dc1-mobile-close-creds a {
+    color: var(--dc-gold);
+  }
+}
+
+@media (max-width: 760px) {
+  .dc1-page .container {
+    width: min(calc(100% - 32px), 1180px);
+  }
+  .dc1-hero {
+    padding: 20px 0 22px;
+  }
+  .dc1-hero h1 {
+    font-size: clamp(1.65rem, 6.4vw, 2.15rem);
+    margin-bottom: 12px;
+  }
+  .dc1-lead {
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+  }
+  .dc1-triage-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .dc1-triage-card {
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .dc1-body {
+    padding: 22px 0 42px;
+  }
+  .dc1-sheet {
+    padding: 22px 18px;
+  }
+  .dc1-page .sticky-mobile {
+    display: flex;
+  }
+  .dc1-page .sticky-mobile a {
+    width: 100%;
+    text-align: center;
+  }
+}

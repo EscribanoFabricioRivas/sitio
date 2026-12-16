@@ -532,12 +532,12 @@
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
           <h1>Generador de Presupuestos · Fabricio Rivas</h1>
-          <p>En 1 clic imprimes o guardas documento A4 con IVA 22%, cuentas fijas y WhatsApp trackeado</p>
+          <p>Paso 1: guarda el documento A4 · Paso 2: adjúntalo en WhatsApp y pega el texto de acompañamiento</p>
         </div>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn primary" id="printBtn">Imprimir / Guardar documento A4</button>
-        <button type="button" class="btn" id="copyWaMsgBtn">Copiar mensaje para WhatsApp</button>
+        <button type="button" class="btn primary" id="printBtn">Paso 1 · Guardar / Imprimir A4</button>
+        <button type="button" class="btn" id="copyWaMsgBtn">Paso 2 · Copiar texto para acompañar el adjunto</button>
         <button type="button" class="btn" id="resetClientBtn">Limpiar cliente</button>
       </div>
     </header>
@@ -759,8 +759,8 @@
           vat: 'VAT (22%)',
           total: 'Total Professional Fees',
           waBtn: 'Confirm on WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, trackUrl) =>
-            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for ' + subj + '.\n\n• Professional fee estimate: ' + totStr + '\n• Validity: ' + valDays + ' days\n\nTo confirm or coordinate next steps in WhatsApp: ' + trackUrl
+          waCompanion: (cli, subj, totStr, valDays) =>
+            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fee estimate: ' + totStr + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.'
         },
         es: {
           docType: 'PRESUPUESTO NOTARIAL',
@@ -778,8 +778,8 @@
           vat: 'IVA (22%)',
           total: 'Total Honorarios',
           waBtn: 'Confirmar por WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, trackUrl) =>
-            'Hola ' + (cli || '') + ', te comparto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios estimados: ' + totStr + '\n• Validez: ' + valDays + ' días\n\nPara confirmar o avanzar por WhatsApp: ' + trackUrl
+          waCompanion: (cli, subj, totStr, valDays) =>
+            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios estimados: ' + totStr + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.'
         },
         pt: {
           docType: 'ORÇAMENTO NOTARIAL',
@@ -797,8 +797,8 @@
           vat: 'IVA (22%)',
           total: 'Total Honorários',
           waBtn: 'Confirmar no WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, trackUrl) =>
-            'Olá ' + (cli || '') + ', segue o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários estimados: ' + totStr + '\n• Validade: ' + valDays + ' dias\n\nPara confirmar pelo WhatsApp: ' + trackUrl
+          waCompanion: (cli, subj, totStr, valDays) =>
+            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários estimados: ' + totStr + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.'
         }
       };
 
@@ -1165,7 +1165,13 @@
         renderSheet();
       });
 
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('printBtn').addEventListener('click', () => {
+        const origTitle = document.title;
+        const cleanCli = (state.client || 'Cliente').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || 'Cliente';
+        document.title = 'Presupuesto_Fabricio_Rivas_' + cleanCli + '_' + (state.date || '');
+        window.print();
+        setTimeout(() => { document.title = origTitle; }, 600);
+      });
       document.getElementById('resetClientBtn').addEventListener('click', () => {
         state.client = '';
         state.ref = '';
@@ -1175,7 +1181,7 @@
 
       document.getElementById('copyWaMsgBtn').addEventListener('click', (ev) => {
         const btn = ev.currentTarget;
-        const msg = I18N[state.lang].waCompanion(state.client, state.subject, state._lastTotalStr, state.validDays, state._lastTrackUrl);
+        const msg = I18N[state.lang].waCompanion(state.client, state.subject, state._lastTotalStr, state.validDays);
         navigator.clipboard.writeText(msg).then(() => {
           const prev = btn.textContent;
           btn.textContent = 'Mensaje copiado';

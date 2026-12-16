@@ -388,8 +388,7 @@
     table.quote-tbl td.amt {
       text-align: right;
       font-weight: 600;
-      white-space: nowrap;
-      width: 140px;
+      width: 215px;
     }
 
     .totals-box {
@@ -727,20 +726,33 @@
 
   <script>
     (function () {
-      const BANK_KEY = 'fr_quote_banks_v1';
-      const DEFAULT_BANKS = {
-        itauUyu: 'Banco Itaú (Pesos $U) · CA $U Nº 5364486 · Titular: Fabricio Javier Rivas Brito',
-        itauUsd: 'Banco Itaú (Dólares USD) · CA USD Nº 8337422 · Titular: Fabricio Javier Rivas Brito',
-        santanderUsd: 'Banco Santander UY (USD / International) · Account: 0037005206362741 · SWIFT: BSCHUYMM · Holder: Fabricio Javier Rivas Brito'
+      const BANK_KEY = 'fr_quote_banks_v2';
+      const DEFAULT_BANKS_BY_LANG = {
+        en: {
+          itauUyu: 'Banco Itaú Uruguay (UYU) · Savings Account Nº 5364486 · Holder: Fabricio Javier Rivas Brito',
+          itauUsd: 'Banco Itaú Uruguay (USD) · Savings Account Nº 8337422 · Holder: Fabricio Javier Rivas Brito',
+          santanderUsd: 'Banco Santander Uruguay (USD / International) · Account: 0037005206362741 · SWIFT: BSCHUYMM · Holder: Fabricio Javier Rivas Brito'
+        },
+        es: {
+          itauUyu: 'Banco Itaú (Pesos $U) · CA $U Nº 5364486 · Titular: Fabricio Javier Rivas Brito',
+          itauUsd: 'Banco Itaú (Dólares USD) · CA USD Nº 8337422 · Titular: Fabricio Javier Rivas Brito',
+          santanderUsd: 'Banco Santander UY (USD / Exterior) · Cuenta: 0037005206362741 · SWIFT: BSCHUYMM · Titular: Fabricio Javier Rivas Brito'
+        },
+        pt: {
+          itauUyu: 'Banco Itaú Uruguai (Pesos $U) · Conta Nº 5364486 · Titular: Fabricio Javier Rivas Brito',
+          itauUsd: 'Banco Itaú Uruguai (Dólares USD) · Conta Nº 8337422 · Titular: Fabricio Javier Rivas Brito',
+          santanderUsd: 'Banco Santander Uruguai (USD / Exterior) · Conta: 0037005206362741 · SWIFT: BSCHUYMM · Titular: Fabricio Javier Rivas Brito'
+        }
       };
 
-      let savedBanks = Object.assign({}, DEFAULT_BANKS);
+      let customBanks = {};
       try {
-        const raw = JSON.parse(localStorage.getItem(BANK_KEY) || '{}');
-        if (raw.itauUyu) savedBanks.itauUyu = raw.itauUyu;
-        if (raw.itauUsd) savedBanks.itauUsd = raw.itauUsd;
-        if (raw.santanderUsd) savedBanks.santanderUsd = raw.santanderUsd;
+        customBanks = JSON.parse(localStorage.getItem(BANK_KEY) || '{}') || {};
       } catch (_) {}
+
+      function getBankText(key) {
+        return customBanks[key] || DEFAULT_BANKS_BY_LANG[state.lang][key];
+      }
 
       const I18N = {
         en: {
@@ -757,10 +769,11 @@
           lblPayTitle: 'Payment Schedule & Bank Accounts',
           subtotal: 'Subtotal (Fees)',
           vat: 'VAT (22%)',
+          vatSuffix: '+ 22% VAT',
           total: 'Total Professional Fees',
           waBtn: 'Confirm on WhatsApp · +598 99 431 185',
           waCompanion: (cli, subj, totStr, valDays) =>
-            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fee estimate: ' + totStr + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.'
+            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fee: ' + totStr + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.'
         },
         es: {
           docType: 'PRESUPUESTO NOTARIAL',
@@ -776,10 +789,11 @@
           lblPayTitle: 'Forma de pago y cuentas bancarias',
           subtotal: 'Subtotal Honorarios',
           vat: 'IVA (22%)',
+          vatSuffix: '+ IVA 22%',
           total: 'Total Honorarios',
           waBtn: 'Confirmar por WhatsApp · +598 99 431 185',
           waCompanion: (cli, subj, totStr, valDays) =>
-            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios estimados: ' + totStr + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.'
+            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios: ' + totStr + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.'
         },
         pt: {
           docType: 'ORÇAMENTO NOTARIAL',
@@ -795,10 +809,11 @@
           lblPayTitle: 'Forma de pagamento e contas bancárias',
           subtotal: 'Subtotal Honorários',
           vat: 'IVA (22%)',
+          vatSuffix: '+ IVA 22%',
           total: 'Total Honorários',
           waBtn: 'Confirmar no WhatsApp · +598 99 431 185',
           waCompanion: (cli, subj, totStr, valDays) =>
-            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários estimados: ' + totStr + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.'
+            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários: ' + totStr + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.'
         }
       };
 
@@ -806,42 +821,42 @@
         realestate: {
           en: {
             subject: 'Independent Escribano Representation · Property Purchase & Mortgage Coordination (Punta del Este)',
-            fees: [{ desc: 'Title due diligence, reservation review, notarial custody & deed coordination', amt: 2500 }],
+            fees: [{ desc: 'Independent buyer representation: reservation review, full title & registry due diligence, notarial custody of the reservation deposit, bank coordination & closing deed', amt: '3% of purchase price' }],
             exps: [
-              { desc: 'Registry certificates (Actos Personales / Propiedad)', amt: 'To be confirmed' },
-              { desc: 'ITP Property Transfer Tax (2% on cadastral value)', amt: 'To be confirmed' },
-              { desc: 'Registry filing & notarial stamps', amt: 'To be confirmed' }
+              { desc: 'Public Registry certificates (Property & Personal Acts)', amt: 'At cost / To be confirmed' },
+              { desc: 'Property Transfer Tax (ITP · 2% on cadastral value, buyer share)', amt: 'At cost / To be confirmed' },
+              { desc: 'Registry filing fees, notarial stamps & municipal prorations', amt: 'At cost / To be confirmed' }
             ],
             showExp: true,
-            included: '• Review of reservation agreement (boleto de reserva) & financing clauses\n• Full registry & municipal tax due diligence\n• Coordination with the lending bank legal team and closing deed',
-            excluded: '• Foreign Hague Apostilles or sworn Traductor Público translations\n• State taxes (ITP), bank fees, and registry filings settled by buyer',
-            payment: '50% upon starting due diligence · 50% at closing deed execution.'
+            included: '• Review of reservation agreement (boleto de reserva) & bank financing/appraisal exit clauses\n• Notarial custody of the reservation deposit during due diligence\n• Full title, registry, BPS construction & municipal tax clearance audit\n• Coordination with the lending bank legal department through final deed signing',
+            excluded: '• State transfer taxes (ITP), public registry fees, stamps & bank loan charges\n• Foreign Hague Apostilles or sworn Traductor Público translations (if required)\n• Separate bank mortgage deed fees if executed by the lending bank notary',
+            payment: 'Expense advance upon reservation; professional fees settled at final purchase deed signing (or as agreed).'
           },
           es: {
             subject: 'Representación notarial independiente · Compraventa inmobiliaria en Punta del Este',
-            fees: [{ desc: 'Estudio de títulos, revisión de reserva, custodia de seña y escritura', amt: 2500 }],
+            fees: [{ desc: 'Representación del comprador: revisión de boleto de reserva, estudio de títulos, custodia de seña, coordinación bancaria y escritura', amt: '3% del precio de compra' }],
             exps: [
-              { desc: 'Certificados registrales (Propiedad y Actos Personales)', amt: 'A confirmar' },
-              { desc: 'ITP (2% sobre valor real catastral · parte compradora)', amt: 'A confirmar' },
-              { desc: 'Tasas registrales y timbres de escritura', amt: 'A confirmar' }
+              { desc: 'Certificados registrales (Propiedad y Actos Personales)', amt: 'Al costo / A confirmar' },
+              { desc: 'ITP (2% sobre valor real catastral · parte compradora)', amt: 'Al costo / A confirmar' },
+              { desc: 'Tasas registrales, timbres notariales y prorrateos municipales', amt: 'Al costo / A confirmar' }
             ],
             showExp: true,
-            included: '• Revisión de boleto de reserva y cláusulas de resguardo\n• Estudio de títulos, BPS, Catastro, Contribución y Primaria\n• Coordinación con banco (si aplica) y autorización de escritura',
-            excluded: '• Apostillas del exterior o traducciones por Traductor Público\n• Impuestos estatales (ITP), tasas registrales y timbres',
-            payment: '50% al iniciar el estudio de títulos · 50% al firmar la escritura definitiva.'
+            included: '• Revisión de boleto de reserva y cláusulas de financiación o tasación\n• Custodia notarial de la seña durante la auditoría documental\n• Estudio completo de títulos, BPS, Catastro, Contribución y Primaria\n• Coordinación con el área legal del banco (si aplica) hasta la escritura',
+            excluded: '• Impuestos estatales (ITP), tasas registrales, timbres y cargos bancarios\n• Apostillas del exterior o traducciones por Traductor Público\n• Actos propios de la hipoteca bancaria si los autoriza el Escribano del banco',
+            payment: 'Adelanto para certificados al reservar; honorarios al otorgar la escritura definitiva (o según acuerdo).'
           },
           pt: {
             subject: 'Assessoria notarial independente · Compra de imóvel em Punta del Este',
-            fees: [{ desc: 'Estudo de títulos, revisão do contrato de reserva, custódia do sinal e escritura', amt: 2500 }],
+            fees: [{ desc: 'Representação do comprador: revisão do contrato de reserva, estudo completo de títulos, custódia do sinal, coordenação bancária e escritura', amt: '3% do valor da compra' }],
             exps: [
-              { desc: 'Certidões registrais e controle cadastral', amt: 'A confirmar' },
-              { desc: 'ITP (2% sobre valor cadastral · parte compradora)', amt: 'A confirmar' },
-              { desc: 'Taxas de registro e selos oficiais', amt: 'A confirmar' }
+              { desc: 'Certidões registrais e controle cadastral', amt: 'Ao custo / A confirmar' },
+              { desc: 'ITP (2% sobre valor cadastral · parte compradora)', amt: 'Ao custo / A confirmar' },
+              { desc: 'Taxas de registro, selos notariais e rateios municipais', amt: 'Ao custo / A confirmar' }
             ],
             showExp: true,
-            included: '• Revisão do contrato preliminar de reserva e cláusulas de saída\n• Estudo completo de títulos, Prefeitura de Maldonado, BPS e Catastro\n• Coordenação com banco (se aplicável) e escritura definitiva',
-            excluded: '• Apostila de Haia no Brasil ou tradução juramentada no Uruguai\n• Impostos estatais (ITP) e taxas oficiais de registro',
-            payment: '50% ao iniciar o estudo de títulos · 50% na assinatura da escritura.'
+            included: '• Revisão do contrato preliminar de reserva e cláusulas bancárias\n• Custódia notarial do sinal durante a auditoria documental\n• Estudo completo de títulos, Prefeitura de Maldonado, BPS e Catastro\n• Coordenação com o jurídico do banco (se aplicável) até a escritura',
+            excluded: '• Impostos estatais (ITP), taxas de registro, selos e tarifas bancárias\n• Apostila de Haia no Brasil ou tradução juramentada no Uruguai\n• Eventuais custos próprios da escritura de hipoteca do banco',
+            payment: 'Adiantamento para certidões na reserva; honorários na assinatura da escritura definitiva (ou conforme combinado).'
           }
         },
         income: {
@@ -997,12 +1012,12 @@
         state.fees.forEach((row, idx) => {
           const div = document.createElement('div');
           div.className = 'item-row';
-          div.innerHTML = '<input type="text" value="" placeholder="Concepto" /><input type="number" step="any" value="" placeholder="0" /><button type="button" class="del-btn" title="Quitar">×</button>';
+          div.innerHTML = '<input type="text" value="" placeholder="Concepto" /><input type="text" value="" placeholder="3% o 200" /><button type="button" class="del-btn" title="Quitar">×</button>';
           const [inpD, inpA, btnDel] = div.children;
           inpD.value = row.desc;
           inpA.value = row.amt;
           inpD.addEventListener('input', () => { row.desc = inpD.value; renderSheet(); });
-          inpA.addEventListener('input', () => { row.amt = parseFloat(inpA.value) || 0; renderSheet(); });
+          inpA.addEventListener('input', () => { row.amt = inpA.value; renderSheet(); });
           btnDel.addEventListener('click', () => { state.fees.splice(idx, 1); renderEditorLists(); renderSheet(); });
           fWrap.appendChild(div);
         });
@@ -1037,29 +1052,55 @@
         document.getElementById('lblFeesSec').textContent = L.lblFeesSec;
         const fTbl = document.getElementById('outFeesTbl');
         fTbl.innerHTML = '';
-        let subtotal = 0;
+        const pureNumRx = /^\s*\d+(?:[.,]\d+)?\s*$/;
+        let numericSum = 0;
+        let hasTextFee = false;
+        const textParts = [];
+
         state.fees.forEach((r) => {
-          const amt = Number(r.amt) || 0;
-          subtotal += amt;
+          const rawStr = String(r.amt == null ? '' : r.amt).trim();
           const tr = document.createElement('tr');
           const td1 = document.createElement('td');
           td1.textContent = r.desc || '-';
           const td2 = document.createElement('td');
           td2.className = 'amt';
-          td2.textContent = fmtMoney(amt);
+          if (rawStr && pureNumRx.test(rawStr)) {
+            const val = parseFloat(rawStr.replace(',', '.')) || 0;
+            numericSum += val;
+            td2.textContent = fmtMoney(val);
+          } else if (rawStr) {
+            hasTextFee = true;
+            textParts.push(rawStr);
+            td2.textContent = rawStr;
+          } else {
+            td2.textContent = fmtMoney(0);
+          }
           tr.append(td1, td2);
           fTbl.appendChild(tr);
         });
 
-        const vat = state.vatOn ? subtotal * 0.22 : 0;
-        const total = subtotal + vat;
         const totWrap = document.getElementById('outTotals');
         totWrap.innerHTML = '';
-        if (state.vatOn) {
-          totWrap.innerHTML += '<div class="tot-line"><span>' + L.subtotal + '</span><span>' + fmtMoney(subtotal) + '</span></div>';
-          totWrap.innerHTML += '<div class="tot-line"><span>' + L.vat + '</span><span>' + fmtMoney(vat) + '</span></div>';
+        let totalDisplayStr = '';
+
+        if (!hasTextFee) {
+          const vat = state.vatOn ? numericSum * 0.22 : 0;
+          const total = numericSum + vat;
+          if (state.vatOn) {
+            totWrap.innerHTML += '<div class="tot-line"><span>' + L.subtotal + '</span><span>' + fmtMoney(numericSum) + '</span></div>';
+            totWrap.innerHTML += '<div class="tot-line"><span>' + L.vat + '</span><span>' + fmtMoney(vat) + '</span></div>';
+          }
+          totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + fmtMoney(total) + '</span></div>';
+          totalDisplayStr = fmtMoney(total);
+        } else {
+          if (numericSum > 0) {
+            textParts.push(state.vatOn ? fmtMoney(numericSum * 1.22) : fmtMoney(numericSum));
+          }
+          const combined = textParts.join(' + ');
+          const needsVatSuffix = state.vatOn && !/\b(vat|iva)\b/i.test(combined);
+          totalDisplayStr = combined + (needsVatSuffix ? ' (' + L.vatSuffix + ')' : '');
+          totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span style="text-align:right;">' + totalDisplayStr + '</span></div>';
         }
-        totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + fmtMoney(total) + '</span></div>';
 
         const expWrap = document.getElementById('outExpWrap');
         expWrap.style.display = state.showExp && state.exps.length ? '' : 'none';
@@ -1087,13 +1128,13 @@
         const banksEl = document.getElementById('outBanks');
         banksEl.innerHTML = '';
         if (document.getElementById('chkItauUyu').checked) {
-          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = savedBanks.itauUyu; banksEl.appendChild(d);
+          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = getBankText('itauUyu'); banksEl.appendChild(d);
         }
         if (document.getElementById('chkItauUsd').checked) {
-          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = savedBanks.itauUsd; banksEl.appendChild(d);
+          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = getBankText('itauUsd'); banksEl.appendChild(d);
         }
         if (document.getElementById('chkSantanderUsd').checked) {
-          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = savedBanks.santanderUsd; banksEl.appendChild(d);
+          const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = getBankText('santanderUsd'); banksEl.appendChild(d);
         }
 
         const slug = (state.ref || state.client || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
@@ -1101,18 +1142,22 @@
         const waBtn = document.getElementById('outWaBtn');
         waBtn.href = waHref;
         waBtn.textContent = L.waBtn;
-        state._lastTotalStr = fmtMoney(total);
+        state._lastTotalStr = totalDisplayStr;
         state._lastTrackUrl = waHref;
       }
 
-      document.getElementById('editItauUyu').value = savedBanks.itauUyu;
-      document.getElementById('editItauUsd').value = savedBanks.itauUsd;
-      document.getElementById('editSantanderUsd').value = savedBanks.santanderUsd;
+      document.getElementById('editItauUyu').value = customBanks.itauUyu || '';
+      document.getElementById('editItauUsd').value = customBanks.itauUsd || '';
+      document.getElementById('editSantanderUsd').value = customBanks.santanderUsd || '';
       document.getElementById('saveBanksBtn').addEventListener('click', () => {
-        savedBanks.itauUyu = document.getElementById('editItauUyu').value.trim() || DEFAULT_BANKS.itauUyu;
-        savedBanks.itauUsd = document.getElementById('editItauUsd').value.trim() || DEFAULT_BANKS.itauUsd;
-        savedBanks.santanderUsd = document.getElementById('editSantanderUsd').value.trim() || DEFAULT_BANKS.santanderUsd;
-        try { localStorage.setItem(BANK_KEY, JSON.stringify(savedBanks)); } catch (_) {}
+        customBanks = {};
+        const v1 = document.getElementById('editItauUyu').value.trim();
+        const v2 = document.getElementById('editItauUsd').value.trim();
+        const v3 = document.getElementById('editSantanderUsd').value.trim();
+        if (v1) customBanks.itauUyu = v1;
+        if (v2) customBanks.itauUsd = v2;
+        if (v3) customBanks.santanderUsd = v3;
+        try { localStorage.setItem(BANK_KEY, JSON.stringify(customBanks)); } catch (_) {}
         renderSheet();
       });
 

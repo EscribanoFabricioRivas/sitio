@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Google Tag Manager -->
+  <script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({site_version:'2026-12-16-wa-presupuesto'});</script>
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KKH9D4KS');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>WhatsApp · Fabricio Rivas · Escribano Público</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: #10100f;
+      color: #f8f7f4;
+      font-family: "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      max-width: 440px;
+      margin: 20px;
+      padding: 28px;
+      border-radius: 20px;
+      background: #181714;
+      border: 1px solid rgba(196, 173, 122, 0.48);
+      text-align: center;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #dec996;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #d6d2ca;
+    }
+    a.btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 12px;
+      background: #c4ad7a;
+      color: #10100f;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KKH9D4KS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <div class="card">
+    <h1 id="titleTxt">Fabricio Rivas · Escribano Público</h1>
+    <p id="descTxt">Abriendo WhatsApp directo (+598 99 431 185)…</p>
+    <a class="btn" id="waLink" href="https://api.whatsapp.com/send?phone=59899431185&text=Hola%20Fabricio%2C%20recib%C3%AD%20el%20presupuesto%20y%20quiero%20confirmar%20los%20pr%C3%B3ximos%20pasos.">Abrir WhatsApp</a>
+  </div>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search || '');
+      var rawLang = (params.get('lang') || 'es').toLowerCase();
+      var lang = (rawLang === 'en' || rawLang === 'pt' || rawLang === 'es') ? rawLang : 'es';
+      var rawRef = (params.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+
+      var msgs = {
+        en: 'Hello Fabricio, I received the fee quotation' + (rawRef ? ' (' + rawRef + ')' : '') + ' and would like to confirm next steps.',
+        es: 'Hola Fabricio, recibí el presupuesto' + (rawRef ? ' (' + rawRef + ')' : '') + ' y quiero confirmar los próximos pasos.',
+        pt: 'Olá Fabricio, recebi o orçamento' + (rawRef ? ' (' + rawRef + ')' : '') + ' e gostaria de confirmar os próximos passos.'
+      };
+      var titles = {
+        en: 'Opening WhatsApp · Fabricio Rivas',
+        es: 'Abriendo WhatsApp · Fabricio Rivas',
+        pt: 'Abrindo WhatsApp · Fabricio Rivas'
+      };
+      var labels = {
+        en: 'Continue to WhatsApp (+598 99 431 185)',
+        es: 'Continuar en WhatsApp (+598 99 431 185)',
+        pt: 'Continuar no WhatsApp (+598 99 431 185)'
+      };
+
+      var dest = 'https://api.whatsapp.com/send?phone=59899431185&text=' + encodeURIComponent(msgs[lang]);
+      var linkEl = document.getElementById('waLink');
+      linkEl.href = dest;
+      linkEl.textContent = labels[lang];
+      document.getElementById('descTxt').textContent = titles[lang];
+
+      var src = 'presupuesto:' + lang + (rawRef ? '|' + rawRef : '');
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'whatsapp_click_presupuesto',
+        quote_lang: lang,
+        quote_ref: rawRef
+      });
+
+      var trackUrl = 'https://aprobala-app.943ari.workers.dev/ir/track?slug=fabricio-wa&src=' + encodeURIComponent(src);
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(trackUrl);
+        } else {
+          fetch(trackUrl, { mode: 'no-cors', keepalive: true });
+        }
+      } catch (_) {}
+
+      setTimeout(function () {
+        window.location.replace(dest);
+      }, 180);
+    })();
+  </script>
+</body>
+</html>

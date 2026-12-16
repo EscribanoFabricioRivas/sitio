@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Generador de Presupuestos | Fabricio Rivas · Escribano Público</title>
+  <title>Presupuestos | Fabricio Rivas · Escribano Público</title>
   <style>
     :root {
       --bg: #10100f;
@@ -18,6 +18,7 @@
       --gold: #c4ad7a;
       --gold-light: #e2cb96;
       --ok: #8cc49a;
+      --danger: #e08a80;
     }
 
     * { box-sizing: border-box; }
@@ -30,10 +31,78 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* PIN Gate */
+    .pin-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(16, 16, 15, 0.98);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .pin-gate.hidden {
+      display: none !important;
+    }
+
+    .pin-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .pin-card .monogram {
+      margin: 0 auto 14px;
+      width: 52px;
+      height: 52px;
+      font-size: 19px;
+    }
+
+    .pin-card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .pin-card p {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.45;
+    }
+
+    .pin-input {
+      width: 100%;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.35em;
+      font-weight: 700;
+      padding: 12px 14px;
+      background: #10100f;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .pin-err {
+      min-height: 18px;
+      font-size: 12px;
+      color: var(--danger);
+      margin-top: 8px;
+    }
+
     .app {
-      max-width: 1400px;
+      max-width: 1420px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 16px 16px 56px;
     }
 
     .topbar {
@@ -42,9 +111,9 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
     }
 
     .brand-row {
@@ -64,17 +133,18 @@
       place-items: center;
       font-weight: 700;
       font-size: 16px;
+      flex-shrink: 0;
     }
 
     .topbar h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: 19px;
       letter-spacing: -0.02em;
     }
 
     .topbar p {
       margin: 2px 0 0;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--dim);
     }
 
@@ -91,7 +161,8 @@
       font: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 10px 14px;
+      min-height: 42px;
+      padding: 9px 14px;
       border-radius: 11px;
       cursor: pointer;
       text-decoration: none;
@@ -99,6 +170,14 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn.sm {
+      min-height: 36px;
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
     }
 
     .btn.primary {
@@ -113,11 +192,72 @@
       border-color: var(--ok);
     }
 
+    /* Navigation Tabs */
+    .mobile-tabs {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(16, 16, 15, 0.94);
+      padding: 6px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .tab-btn {
+      min-height: 42px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 6px 4px;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #10100f;
+    }
+
+    .right-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .right-tabs .tab-btn {
+      border-color: var(--border);
+      background: var(--panel);
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
     .workspace {
       display: grid;
-      grid-template-columns: 440px minmax(0, 1fr);
+      grid-template-columns: 430px minmax(0, 1fr);
       gap: 22px;
       align-items: start;
+    }
+
+    .right-col {
+      min-width: 0;
+    }
+
+    .view-pane {
+      display: none;
+    }
+
+    .view-pane.active {
+      display: block;
     }
 
     /* Editor Sidebar */
@@ -128,7 +268,7 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .ed-block {
@@ -165,7 +305,7 @@
       font: inherit;
       font-size: 12px;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 8px 11px;
       border-radius: 999px;
       cursor: pointer;
     }
@@ -174,6 +314,18 @@
       background: var(--gold);
       color: #10100f;
       border-color: var(--gold);
+    }
+
+    .chip-btn {
+      border: 1px dashed var(--border-strong);
+      background: rgba(196, 173, 122, 0.08);
+      color: var(--gold-light);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
     .grid-2 {
@@ -190,7 +342,7 @@
       color: var(--muted);
     }
 
-    input[type="text"], input[type="number"], input[type="date"], select, textarea {
+    input[type="text"], input[type="number"], input[type="date"], input[type="tel"], input[type="url"], input[type="password"], select, textarea {
       width: 100%;
       background: #10100f;
       border: 1px solid var(--border);
@@ -198,25 +350,49 @@
       color: var(--text);
       font: inherit;
       font-size: 13px;
-      padding: 8px 10px;
+      padding: 9px 10px;
     }
 
     textarea {
       resize: vertical;
-      min-height: 60px;
-      line-height: 1.4;
+      min-height: 62px;
+      line-height: 1.45;
+    }
+
+    .fee-row-card {
+      background: rgba(16, 16, 15, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fee-row-top {
+      display: grid;
+      grid-template-columns: 1fr 34px;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .fee-row-bot {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 6px;
+      align-items: center;
     }
 
     .item-row {
       display: grid;
-      grid-template-columns: 1fr 110px 28px;
+      grid-template-columns: 1fr 112px 34px;
       gap: 6px;
       align-items: center;
     }
 
     .del-btn {
-      width: 28px;
-      height: 32px;
+      width: 34px;
+      height: 36px;
       border: 1px solid var(--border);
       background: #10100f;
       color: var(--dim);
@@ -232,19 +408,149 @@
       font-size: 13px;
       color: var(--muted);
       cursor: pointer;
+      min-height: 32px;
     }
 
-    .warn-note {
+    .hint-box {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       background: rgba(196, 173, 122, 0.08);
       font-size: 12px;
       line-height: 1.45;
+      color: var(--muted);
+    }
+
+    /* Texts Panel (Visible & Copyable) */
+    .texts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .msg-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .msg-head h3 {
+      margin: 0;
+      font-size: 15px;
       color: var(--gold-light);
     }
 
+    .msg-sub {
+      margin: 0;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .copy-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .msg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* History Panel */
+    .history-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hist-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sync-badge {
+      font-size: 12px;
+      color: var(--gold-light);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #10100f;
+    }
+
+    .hist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hist-item {
+      background: #10100f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hist-meta {
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+
+    .hist-ctrl {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .hist-ctrl select {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
     /* A4 Document Preview Sheet */
+    .print-tip {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .sheet-stage {
       display: flex;
       justify-content: center;
@@ -343,7 +649,7 @@
       border-radius: 8px;
       padding: 13px 16px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
+      grid-template-columns: 1.1fr 1.2fr;
       gap: 10px 18px;
     }
 
@@ -388,13 +694,13 @@
     table.quote-tbl td.amt {
       text-align: right;
       font-weight: 600;
-      width: 215px;
+      width: 225px;
     }
 
     .totals-box {
       margin-top: 8px;
       margin-left: auto;
-      width: 290px;
+      width: 310px;
       display: flex;
       flex-direction: column;
       gap: 4px;
@@ -404,6 +710,7 @@
     .tot-line {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       color: #3d3a34;
     }
 
@@ -483,13 +790,24 @@
     }
 
     @media (max-width: 1060px) {
+      .mobile-tabs { display: grid; }
+      .right-tabs { display: none; }
       .workspace { grid-template-columns: 1fr; }
+      .editor { display: none; }
+      body[data-mobtab="edit"] .editor { display: flex; }
+      body[data-mobtab="edit"] .right-col { display: none; }
+      body[data-mobtab="sheet"] .right-col,
+      body[data-mobtab="texts"] .right-col,
+      body[data-mobtab="history"] .right-col { display: block; }
     }
 
     @media (max-width: 680px) {
-      .doc-header, .doc-body, .doc-footer { padding-left: 18px; padding-right: 18px; }
-      .client-box, .two-col { grid-template-columns: 1fr; }
+      .app { padding: 12px 10px 44px; }
+      .doc-header, .doc-body, .doc-footer { padding-left: 16px; padding-right: 16px; }
+      .client-box, .two-col, .grid-2, .hist-item { grid-template-columns: 1fr; }
       .doc-meta { text-align: left; }
+      .totals-box { width: 100%; }
+      table.quote-tbl td.amt { width: 140px; }
     }
 
     @page {
@@ -501,14 +819,14 @@
       html, body {
         background: #ffffff !important;
       }
+      .pin-gate, .topbar, .mobile-tabs, .right-tabs, .editor, .print-tip, #paneTexts, #paneHistory {
+        display: none !important;
+      }
       .app {
         padding: 0 !important;
         max-width: none !important;
       }
-      .topbar, .editor {
-        display: none !important;
-      }
-      .workspace {
+      .workspace, .right-col, #paneSheet {
         display: block !important;
       }
       .sheet {
@@ -524,116 +842,153 @@
     }
   </style>
 </head>
-<body>
+<body data-mobtab="edit">
+  <div class="pin-gate" id="pinGate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <form class="pin-card" id="pinForm">
+      <div class="monogram" aria-hidden="true">FR</div>
+      <h2 id="pinTitle">Acceso Privado · Estudio Fabricio Rivas</h2>
+      <p>Ingresa tu PIN de 4 dígitos para abrir el generador de presupuestos, cuentas e historial.</p>
+      <input class="pin-input" id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" placeholder="••••" autofocus />
+      <button class="btn primary" type="submit" style="width:100%;">Ingresar</button>
+      <div class="pin-err" id="pinErr"></div>
+    </form>
+  </div>
+
   <div class="app">
     <header class="topbar">
       <div class="brand-row">
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
-          <h1>Generador de Presupuestos · Fabricio Rivas</h1>
-          <p>Paso 1: guarda el documento A4 · Paso 2: adjúntalo en WhatsApp o Email y pega el texto de acompañamiento</p>
+          <h1>Presupuestos · Escribano Público Fabricio Rivas</h1>
+          <p>Carga en español, salida en EN / ES / PT · Guarda el archivo A4 y copia los mensajes desde cualquier celular o computadora</p>
         </div>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn primary" id="printBtn">Paso 1 · Guardar / Imprimir A4</button>
-        <button type="button" class="btn" id="copyWaMsgBtn">Paso 2A · Copiar texto WhatsApp</button>
-        <button type="button" class="btn" id="copyEmailMsgBtn">Paso 2B · Copiar texto Email</button>
-        <button type="button" class="btn" id="resetClientBtn">Limpiar cliente</button>
+        <button type="button" class="btn primary" id="printBtn">Guardar / Imprimir A4</button>
+        <button type="button" class="btn" id="saveHistoryBtn">Registrar en Historial</button>
+        <button type="button" class="btn" id="newQuoteBtn">Nuevo</button>
+        <button type="button" class="btn" id="lockBtn">Bloquear</button>
       </div>
     </header>
+
+    <nav class="mobile-tabs" id="mobileTabs" aria-label="Navegación en celular">
+      <button type="button" class="tab-btn active" data-tab="edit">1 · Datos</button>
+      <button type="button" class="tab-btn" data-tab="sheet">2 · Hoja A4</button>
+      <button type="button" class="tab-btn" data-tab="texts">3 · Textos</button>
+      <button type="button" class="tab-btn" data-tab="history">4 · Historial</button>
+    </nav>
 
     <div class="workspace">
       <aside class="editor">
         <div class="ed-block">
-          <span class="ed-title">1 · Idioma del presupuesto</span>
+          <span class="ed-title">1 · Idioma de salida y plantilla</span>
           <div class="pill-row" id="langPills">
             <button type="button" class="pill active" data-lang="en">English (EN)</button>
             <button type="button" class="pill" data-lang="es">Español (ES)</button>
             <button type="button" class="pill" data-lang="pt">Português (PT)</button>
           </div>
-          <span class="ed-title" style="margin-top:6px;">Plantilla rápida</span>
+          <span class="ed-title" style="margin-top:4px;">Tipo de operación (toca 1 clic)</span>
           <div class="pill-row" id="presetPills">
             <button type="button" class="pill active" data-preset="realestate">Real Estate / Hipoteca</button>
             <button type="button" class="pill" data-preset="income">Certificado Ingresos</button>
-            <button type="button" class="pill" data-preset="poa">Power of Attorney</button>
+            <button type="button" class="pill" data-preset="poa">Poder / POA</button>
             <button type="button" class="pill" data-preset="bcu">Sociedades / BCU</button>
+            <button type="button" class="pill" data-preset="firma">Certificación de Firma</button>
+            <button type="button" class="pill" data-preset="automotor">Automotor</button>
+            <button type="button" class="pill" data-preset="menor">Permiso Menor / Partidas</button>
+            <button type="button" class="pill" data-preset="alquiler">Alquiler</button>
             <button type="button" class="pill" data-preset="blank">En blanco</button>
           </div>
         </div>
 
         <div class="ed-block">
-          <span class="ed-title">2 · Datos del cliente y vigencia</span>
-          <label class="fld">Para (Nombre / Empresa)
-            <input type="text" id="inClient" placeholder="Ej. Ahmet &amp; Martje" />
-          </label>
+          <span class="ed-title">2 · Cliente, número y contacto</span>
+          <div class="grid-2">
+            <label class="fld">Para (Nombre / Empresa)
+              <input type="text" id="inClient" placeholder="Ej: Ahmet & Martje" />
+            </label>
+            <label class="fld">Nº Presupuesto
+              <input type="text" id="inNumber" placeholder="FR-2026-001" />
+            </label>
+          </div>
           <div class="grid-2">
             <label class="fld">Fecha
               <input type="date" id="inDate" />
             </label>
             <label class="fld">Validez (días)
-              <input type="number" id="inValidDays" value="15" min="1" max="90" />
+              <input type="number" id="inValidDays" min="1" max="180" value="15" />
             </label>
           </div>
-          <label class="fld">Qué es (Título / Operación)
+          <label class="fld">Asunto / Operación en el presupuesto
             <input type="text" id="inSubject" />
           </label>
-          <label class="fld">Referencia interna (opcional, para trackeo)
-            <input type="text" id="inRef" placeholder="Ej. ahmet_martje" />
-          </label>
+          <div class="grid-2">
+            <label class="fld">WhatsApp cliente (opcional, para abrir chat)
+              <input type="tel" id="inPhone" placeholder="Ej: +1 305 555 0199" />
+            </label>
+            <label class="fld">Etiqueta de seguimiento
+              <input type="text" id="inRef" placeholder="Ej: ahmet_martje" />
+            </label>
+          </div>
         </div>
 
         <div class="ed-block">
-          <span class="ed-title">3 · Honorarios profesionales</span>
+          <span class="ed-title">3 · Honorarios (USD o $U comercial, % o texto)</span>
           <div class="grid-2">
-            <label class="fld">Moneda
+            <label class="fld">Moneda de este presupuesto
               <select id="inCurrency">
-                <option value="USD">USD</option>
-                <option value="$U">$U (Pesos Uruguayos)</option>
+                <option value="USD">Dólares (USD)</option>
+                <option value="$U">Pesos uruguayos ($U)</option>
               </select>
             </label>
-            <label class="fld" style="justify-content:flex-end;">
-              <span class="chk-row" style="padding:7px 0;">
-                <input type="checkbox" id="inVatOn" checked />
-                Sumar IVA / VAT 22%
-              </span>
+            <label class="fld">IVA / VAT (22%)
+              <select id="inVatMode">
+                <option value="none">Sin discriminar IVA / VAT</option>
+                <option value="add22">Sumar + 22% IVA / VAT</option>
+                <option value="included">Aclarar IVA / VAT incluido</option>
+              </select>
             </label>
           </div>
-          <div id="feeRows" style="display:flex;flex-direction:column;gap:6px;"></div>
-          <button type="button" class="btn" id="addFeeBtn" style="padding:7px 10px;font-size:12px;">+ Agregar línea de honorario</button>
+          <div id="feeRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <button type="button" class="btn sm" id="addFeeBtn">+ Agregar línea de honorario</button>
         </div>
 
         <div class="ed-block">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="ed-title">4 · Gastos registrales e impuestos (terceros)</span>
-            <label class="chk-row" style="font-size:12px;">
-              <input type="checkbox" id="inShowExp" checked /> Mostrar
-            </label>
+          <span class="ed-title">4 · Costos y gastos de terceros (no honorario)</span>
+          <label class="chk-row">
+            <input type="checkbox" id="inShowExp" checked /> Mostrar bloque de costos / gastos de terceros
+          </label>
+          <div class="pill-row" id="expChips">
+            <button type="button" class="chip-btn" data-chip="cert">+ Certificados registrales</button>
+            <button type="button" class="chip-btn" data-chip="itp">+ ITP (2% catastral)</button>
+            <button type="button" class="chip-btn" data-chip="stamps">+ Tasas y timbres</button>
+            <button type="button" class="chip-btn" data-chip="tbd">+ Gastos a confirmar</button>
+            <button type="button" class="chip-btn" data-chip="apostille">+ Apostilla / Traducción</button>
           </div>
-          <div id="expRows" style="display:flex;flex-direction:column;gap:6px;"></div>
-          <button type="button" class="btn" id="addExpBtn" style="padding:7px 10px;font-size:12px;">+ Agregar gasto o impuesto</button>
+          <div id="expRows" style="display:flex;flex-direction:column;gap:8px;"></div>
+          <button type="button" class="btn sm" id="addExpBtn">+ Agregar gasto manual</button>
         </div>
 
         <div class="ed-block">
           <span class="ed-title">5 · Alcance y forma de pago</span>
-          <label class="fld">Qué incluye (editable)
-            <textarea id="inIncluded"></textarea>
+          <label class="fld">Qué incluye
+            <textarea id="inIncluded" rows="4"></textarea>
           </label>
-          <label class="fld">No incluye / Notas (editable)
-            <textarea id="inExcluded"></textarea>
+          <label class="fld">No incluye / Notas
+            <textarea id="inExcluded" rows="3"></textarea>
           </label>
           <label class="fld">Forma de pago
-            <input type="text" id="inPayment" />
+            <textarea id="inPayment" rows="2"></textarea>
           </label>
         </div>
 
         <div class="ed-block">
-          <span class="ed-title">6 · Cuentas bancarias fijas (sin tipear)</span>
-          <div class="warn-note">Verifica con Fabricio qué cuentas quedan activas antes de enviar (recuperadas de tus Canva previos; esta nota no se imprime).</div>
+          <span class="ed-title">6 · Cuentas bancarias (confirmar activas con Fabricio)</span>
           <label class="chk-row"><input type="checkbox" id="chkItauUyu" /> Mostrar Itaú Pesos ($U)</label>
           <label class="chk-row"><input type="checkbox" id="chkItauUsd" checked /> Mostrar Itaú Dólares (USD)</label>
           <label class="chk-row"><input type="checkbox" id="chkSantanderUsd" checked /> Mostrar Santander USD + SWIFT (Exterior)</label>
           <details>
-            <summary style="font-size:12px;color:var(--gold-light);cursor:pointer;margin-top:4px;">Editar textos de cuentas fijas (se guarda en este navegador)</summary>
+            <summary style="font-size:12px;color:var(--gold-light);cursor:pointer;margin-top:4px;">Editar textos de cuentas fijas (se guarda aquí)</summary>
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
               <label class="fld">Cuenta Itaú $U
                 <input type="text" id="editItauUyu" />
@@ -644,90 +999,257 @@
               <label class="fld">Cuenta Santander USD / SWIFT
                 <input type="text" id="editSantanderUsd" />
               </label>
-              <button type="button" class="btn" id="saveBanksBtn" style="padding:7px 10px;font-size:12px;">Guardar cuentas fijas</button>
+              <button type="button" class="btn sm" id="saveBanksBtn">Guardar cuentas fijas</button>
             </div>
           </details>
         </div>
       </aside>
 
-      <section class="sheet-stage">
-        <article class="sheet" id="quoteSheet">
-          <div class="doc-header">
-            <div class="doc-brand">
-              <img src="/images/fr%20logo%20transparente%20fondo%20dorado%20FR%20escribano%20fabricio%20rivas.png" alt="Logo Fabricio Rivas" />
-              <div>
-                <div class="doc-brand-name">FABRICIO RIVAS · ESCRIBANO PÚBLICO</div>
-                <div class="doc-brand-cred" id="outCred">Matrícula SCJ 17058/5 · Universidad CLAEH · Miembro AEU</div>
+      <div class="right-col">
+        <div class="right-tabs" id="desktopTabs">
+          <button type="button" class="tab-btn active" data-tab="sheet">Hoja A4 para guardar</button>
+          <button type="button" class="tab-btn" data-tab="texts">Mensajes listos (Email y WhatsApp)</button>
+          <button type="button" class="tab-btn" data-tab="history">Historial y sincronización</button>
+        </div>
+
+        <section class="view-pane active" id="paneSheet">
+          <div class="print-tip">
+            <span><strong>Cómo guardar:</strong> toca <strong>Guardar / Imprimir A4</strong> (en iPhone: Compartir → Guardar en Archivos; en compu: Guardar). El archivo ya toma el nombre limpio y conserva el botón dorado de WhatsApp clicable.</span>
+            <button type="button" class="btn sm" id="goTextsBtn">Ir a mensajes (Email / WA) →</button>
+          </div>
+          <div class="sheet-stage">
+            <article class="sheet" id="quoteSheet">
+              <div class="doc-header">
+                <div class="doc-brand">
+                  <img src="/images/fr%20logo%20transparente%20fondo%20dorado%20FR%20escribano%20fabricio%20rivas.png" alt="Logo Fabricio Rivas" />
+                  <div>
+                    <div class="doc-brand-name">FABRICIO RIVAS · ESCRIBANO PÚBLICO</div>
+                    <div class="doc-brand-cred" id="outCred">SCJ Reg. 17058/5 · Universidad CLAEH · Member AEU</div>
+                  </div>
+                </div>
+                <div class="doc-meta">
+                  <div class="doc-type" id="outDocType">FEE QUOTATION</div>
+                  <div class="doc-date" id="outQuoteNum">Quote Nº FR-2026-001</div>
+                  <div class="doc-date" id="outDate">Date: 2026-12-16</div>
+                  <span class="doc-valid" id="outValid">Valid for 15 days</span>
+                </div>
+              </div>
+
+              <div class="doc-body">
+                <div class="client-box">
+                  <div>
+                    <div class="cb-label" id="lblFor">Prepared for</div>
+                    <div class="cb-val" id="outClient">Client name</div>
+                  </div>
+                  <div>
+                    <div class="cb-label" id="lblSubject">Service / Scope</div>
+                    <div class="cb-val" id="outSubject">Property purchase</div>
+                  </div>
+                </div>
+
+                <div>
+                  <h2 class="doc-sec-title" id="lblFeesSec">1 · Professional Fees</h2>
+                  <table class="quote-tbl" id="outFeesTbl"></table>
+                  <div class="totals-box" id="outTotals"></div>
+                </div>
+
+                <div id="outExpWrap">
+                  <h2 class="doc-sec-title" id="lblExpSec">2 · Estimated Registry Costs &amp; Taxes (Third-Party / Non-Fee)</h2>
+                  <table class="quote-tbl" id="outExpTbl"></table>
+                </div>
+
+                <div class="two-col">
+                  <div>
+                    <h2 class="doc-sec-title" id="lblIncSec">Included in Scope</h2>
+                    <div class="info-card" id="outIncluded"></div>
+                  </div>
+                  <div>
+                    <h2 class="doc-sec-title" id="lblExcSec">Not Included / Notes</h2>
+                    <div class="info-card" id="outExcluded"></div>
+                  </div>
+                </div>
+
+                <div class="bank-box">
+                  <div class="cb-label" id="lblPayTitle">Payment Schedule &amp; Bank Accounts</div>
+                  <div id="outPayment" style="font-weight:600;color:#111111;margin:4px 0 6px;"></div>
+                  <div id="outBanks"></div>
+                </div>
+              </div>
+
+              <div class="doc-footer">
+                <div class="doc-foot-info">
+                  <div><strong>Fabricio Rivas · Escribano Público</strong> · SCJ Reg. 17058/5</div>
+                  <div>
+                    <a href="https://maps.app.goo.gl/KrqAEZTXhgrZ58yR9" target="_blank" rel="noopener">ARTOWER · Francisco Salazar y Chiverta, Punta del Este, Uruguay</a>
+                    · <a href="https://escribanofabriciorivas.com" target="_blank" rel="noopener">escribanofabriciorivas.com</a>
+                  </div>
+                </div>
+                <a class="doc-wa-btn" id="outWaBtn" href="https://escribanofabriciorivas.com/wa-presupuesto/?lang=en" target="_blank" rel="noopener">
+                  Confirm on WhatsApp · +598 99 431 185
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view-pane" id="paneTexts">
+          <div class="texts-grid">
+            <div class="msg-card">
+              <div class="msg-head">
+                <div>
+                  <h3>1 · Correo electrónico (para copiar desde celular o webmail)</h3>
+                  <p class="msg-sub">Adjunta primero el archivo A4 guardado. El cliente recibe asunto, resumen con gastos y enlace trackeado privado a WhatsApp.</p>
+                </div>
+              </div>
+              <label class="fld">Asunto
+                <div class="copy-row">
+                  <input type="text" id="outEmailSubj" readonly />
+                  <button type="button" class="btn sm copy-btn" data-target="outEmailSubj">Copiar asunto</button>
+                </div>
+              </label>
+              <label class="fld">Cuerpo del correo
+                <textarea id="outEmailBody" rows="9" readonly></textarea>
+              </label>
+              <div class="msg-actions">
+                <button type="button" class="btn primary sm copy-btn" data-target="outEmailBody">Copiar cuerpo del Email</button>
               </div>
             </div>
-            <div class="doc-meta">
-              <div class="doc-type" id="outDocType">FEE QUOTATION</div>
-              <div class="doc-date" id="outDate">Date: 2026-12-16</div>
-              <span class="doc-valid" id="outValid">Valid for 15 days</span>
+
+            <div class="msg-card">
+              <div class="msg-head">
+                <div>
+                  <h3>2 · Mensaje de WhatsApp para acompañar el archivo adjunto</h3>
+                  <p class="msg-sub">Incluye honorarios y aclara + gastos de terceros cuando la sección 2 está activa.</p>
+                </div>
+              </div>
+              <textarea id="outWaAdj" rows="6" readonly></textarea>
+              <div class="msg-actions">
+                <button type="button" class="btn primary sm copy-btn" data-target="outWaAdj">Copiar texto WhatsApp</button>
+                <a class="btn sm" id="openWaAdj" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Abrir WhatsApp con este texto</a>
+              </div>
+            </div>
+
+            <div class="msg-card">
+              <div class="msg-head">
+                <div>
+                  <h3>3 · Aviso express por WhatsApp (cuando enviaste por Email)</h3>
+                  <p class="msg-sub">Útil la primera vez que escribes por correo para evitar que quede perdido en spam y dejar abierto el chat.</p>
+                </div>
+              </div>
+              <textarea id="outWaExpress" rows="4" readonly></textarea>
+              <div class="msg-actions">
+                <button type="button" class="btn primary sm copy-btn" data-target="outWaExpress">Copiar aviso express</button>
+                <a class="btn sm" id="openWaExpress" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Abrir WhatsApp con aviso express</a>
+              </div>
+            </div>
+
+            <div class="msg-card">
+              <div class="msg-head">
+                <div>
+                  <h3>4 · Seguimiento a los 5 días (sin respuesta)</h3>
+                  <p class="msg-sub">Mensaje corto y cordial en primera persona de Fabricio en el idioma elegido.</p>
+                </div>
+              </div>
+              <textarea id="outWaFollow" rows="4" readonly></textarea>
+              <div class="msg-actions">
+                <button type="button" class="btn sm copy-btn" data-target="outWaFollow">Copiar seguimiento</button>
+                <a class="btn sm" id="openWaFollow" href="https://api.whatsapp.com/send" target="_blank" rel="noopener">Abrir WhatsApp con seguimiento</a>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="doc-body">
-            <div class="client-box">
+        <section class="view-pane" id="paneHistory">
+          <div class="history-panel">
+            <div class="hist-toolbar">
               <div>
-                <div class="cb-label" id="lblFor">Prepared for</div>
-                <div class="cb-val" id="outClient">Client name</div>
+                <h2 style="margin:0;font-size:17px;">Historial de presupuestos emitidos</h2>
+                <p style="margin:2px 0 0;font-size:12px;color:var(--dim);">Se guarda en este equipo y se sincroniza en privado con la pestaña Presupuestos de tu Google Sheet.</p>
               </div>
-              <div>
-                <div class="cb-label" id="lblSubject">Scope / Matter</div>
-                <div class="cb-val" id="outSubject">Property purchase</div>
-              </div>
-            </div>
-
-            <div>
-              <h2 class="doc-sec-title" id="lblFeesSec">1 · Professional Fees (Honorarios)</h2>
-              <table class="quote-tbl" id="outFeesTbl"></table>
-              <div class="totals-box" id="outTotals"></div>
-            </div>
-
-            <div id="outExpWrap">
-              <h2 class="doc-sec-title" id="lblExpSec">2 · Estimated Registry Costs &amp; Taxes (Third-Party)</h2>
-              <table class="quote-tbl" id="outExpTbl"></table>
-            </div>
-
-            <div class="two-col">
-              <div>
-                <h2 class="doc-sec-title" id="lblIncSec">Included in Scope</h2>
-                <div class="info-card" id="outIncluded"></div>
-              </div>
-              <div>
-                <h2 class="doc-sec-title" id="lblExcSec">Excluded / Notes</h2>
-                <div class="info-card" id="outExcluded"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <span class="sync-badge" id="syncStatus">Solo local</span>
+                <button type="button" class="btn sm" id="syncNowBtn">Sincronizar ahora</button>
+                <button type="button" class="btn sm" id="exportCsvBtn">Exportar CSV</button>
               </div>
             </div>
 
-            <div class="bank-box">
-              <div class="cb-label" id="lblPayTitle">Payment Schedule &amp; Bank Accounts</div>
-              <div id="outPayment" style="font-weight:600;color:#111111;margin:4px 0 6px;"></div>
-              <div id="outBanks"></div>
-            </div>
+            <details>
+              <summary style="font-size:12px;color:var(--gold-light);cursor:pointer;">Sincronización en la nube · Google Sheet privado (pegar URL de Web App una sola vez)</summary>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+                <div class="hint-box">
+                  La planilla privada recibe una fila por presupuesto mediante tu propio Apps Script con PIN. El cliente nunca ve enlaces de Google Drive ni de Google Sheets.
+                </div>
+                <label class="fld">URL del Web App de Google Apps Script
+                  <input type="url" id="inSyncUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+                </label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn primary sm" id="saveSyncUrlBtn">Guardar conexión y sincronizar</button>
+                  <button type="button" class="btn sm" id="clearSyncUrlBtn">Quitar conexión</button>
+                </div>
+              </div>
+            </details>
+
+            <div class="hist-list" id="histList"></div>
           </div>
-
-          <div class="doc-footer">
-            <div class="doc-foot-info">
-              <div><strong>Fabricio Rivas · Escribano Público</strong> · SCJ Reg. 17058/5</div>
-              <div>
-                <a href="https://maps.app.goo.gl/KrqAEZTXhgrZ58yR9" target="_blank" rel="noopener">ARTOWER · Francisco Salazar y Chiverta, Punta del Este, Uruguay</a>
-                · <a href="https://escribanofabriciorivas.com" target="_blank" rel="noopener">escribanofabriciorivas.com</a>
-              </div>
-            </div>
-            <a class="doc-wa-btn" id="outWaBtn" href="https://escribanofabriciorivas.com/wa-presupuesto/?lang=en" target="_blank" rel="noopener">
-              WhatsApp · +598 99 431 185
-            </a>
-          </div>
-        </article>
-      </section>
+        </section>
+      </div>
     </div>
   </div>
 
   <script>
     (function () {
+      const PIN_HASH = '3eb5e2c42f63d88b228bae3d0924c8bf1e9a3f0d94a0cea27fbf8102dd3e5825';
+      const PIN_OK_KEY = 'fr_presu_pin_ok_v2';
+      const PIN_VAL_KEY = 'fr_presu_pin_val_v2';
       const BANK_KEY = 'fr_quote_banks_v2';
+      const HIST_KEY = 'fr_quote_history_v2';
+      const SYNC_URL_KEY = 'fr_quote_sync_url_v2';
+
+      async function hashPin(str) {
+        if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        return str === '4926' ? PIN_HASH : '';
+      }
+
+      const pinGate = document.getElementById('pinGate');
+      const pinInput = document.getElementById('pinInput');
+      const pinErr = document.getElementById('pinErr');
+
+      try {
+        if (localStorage.getItem(PIN_OK_KEY) === '1' && localStorage.getItem(PIN_VAL_KEY)) {
+          pinGate.classList.add('hidden');
+        }
+      } catch (_) {}
+
+      document.getElementById('pinForm').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const rawPin = String(pinInput.value || '').trim();
+        const hashed = await hashPin(rawPin);
+        if (hashed === PIN_HASH) {
+          try {
+            localStorage.setItem(PIN_OK_KEY, '1');
+            localStorage.setItem(PIN_VAL_KEY, rawPin);
+          } catch (_) {}
+          pinErr.textContent = '';
+          pinInput.value = '';
+          pinGate.classList.add('hidden');
+          pullHistoryFromCloud();
+        } else {
+          pinErr.textContent = 'PIN incorrecto. Verifica los 4 dígitos.';
+        }
+      });
+
+      document.getElementById('lockBtn').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(PIN_OK_KEY);
+          localStorage.removeItem(PIN_VAL_KEY);
+        } catch (_) {}
+        pinGate.classList.remove('hidden');
+        pinInput.focus();
+      });
+
       const DEFAULT_BANKS_BY_LANG = {
         en: {
           itauUyu: 'Banco Itaú Uruguay (UYU) · Savings Account Nº 5364486 · Holder: Fabricio Javier Rivas Brito',
@@ -747,18 +1269,44 @@
       };
 
       let customBanks = {};
-      try {
-        customBanks = JSON.parse(localStorage.getItem(BANK_KEY) || '{}') || {};
-      } catch (_) {}
-
+      try { customBanks = JSON.parse(localStorage.getItem(BANK_KEY) || '{}') || {}; } catch (_) {}
       function getBankText(key) {
         return customBanks[key] || DEFAULT_BANKS_BY_LANG[state.lang][key];
       }
+
+      const EXPENSE_CHIPS = {
+        cert: {
+          en: { desc: 'Public Registry certificates (Property & Personal Acts)', amt: 'At cost / To be confirmed' },
+          es: { desc: 'Certificados registrales (Propiedad y Actos Personales)', amt: 'Al costo / A confirmar' },
+          pt: { desc: 'Certidões registrais (Propriedade e Atos Pessoais)', amt: 'Ao custo / A confirmar' }
+        },
+        itp: {
+          en: { desc: 'Property Transfer Tax (ITP · 2% on cadastral value, buyer share)', amt: 'At cost / To be confirmed' },
+          es: { desc: 'ITP (2% sobre valor real catastral · parte compradora)', amt: 'Al costo / A confirmar' },
+          pt: { desc: 'ITP (2% sobre valor cadastral · parte compradora)', amt: 'Ao custo / A confirmar' }
+        },
+        stamps: {
+          en: { desc: 'Registry filing fees, notarial stamps & municipal prorations', amt: 'At cost / To be confirmed' },
+          es: { desc: 'Tasas registrales, timbres notariales y prorrateos', amt: 'Al costo / A confirmar' },
+          pt: { desc: 'Taxas de registro, selos notariais e rateios', amt: 'Ao custo / A confirmar' }
+        },
+        tbd: {
+          en: { desc: 'General registry fees, stamps & official charges', amt: 'To be confirmed' },
+          es: { desc: 'Gastos registrales, timbres y tasas oficiales', amt: 'A confirmar' },
+          pt: { desc: 'Despesas registrais, selos e taxas oficiais', amt: 'A confirmar' }
+        },
+        apostille: {
+          en: { desc: 'Hague Apostille or sworn Traductor Público translation (if required)', amt: 'At cost / Separate quote' },
+          es: { desc: 'Apostilla de La Haya o Traductor Público (si aplica)', amt: 'Al costo / Aparte' },
+          pt: { desc: 'Apostila de Haia ou tradução juramentada (se aplicável)', amt: 'Ao custo / À parte' }
+        }
+      };
 
       const I18N = {
         en: {
           filePrefix: 'Fee_Quotation_Fabricio_Rivas_',
           docType: 'FEE QUOTATION',
+          quoteNumPrefix: 'Quote Nº ',
           cred: 'SCJ Reg. 17058/5 · Universidad CLAEH · Member AEU',
           datePrefix: 'Date: ',
           validFmt: (d) => 'Valid for ' + d + ' days',
@@ -772,91 +1320,113 @@
           subtotal: 'Subtotal (Fees)',
           vat: 'VAT (22%)',
           vatSuffix: '+ 22% VAT',
+          vatIncludedTag: 'VAT included',
+          pctPhrase: (v) => v + '% of property purchase price',
           total: 'Total Professional Fees',
           waBtn: 'Confirm on WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
-            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fees: ' + totStr + (hasExp ? ' + third-party registry costs & taxes (detailed in section 2)' : '') + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.',
-          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
-            'Subject: Fee Quotation · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+          emailSubj: (subj, num) => 'Fee Quotation ' + (num ? '(' + num + ') ' : '') + '· ' + subj + ' · Fabricio Rivas, Escribano Público',
+          emailBody: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
             'Dear ' + (cli || 'Client') + ',\n\n' +
-            'It was a pleasure meeting with you. Please find attached our formal quotation for: ' + subj + '.\n\n' +
+            'It was a pleasure speaking with you. Please find attached my formal quotation for: ' + subj + '.\n\n' +
             'Summary:\n' +
             '• Professional fees: ' + totStr + (hasExp ? ' + third-party registry costs & taxes (detailed in section 2 of the attached document)' : '') + '\n' +
             '• Validity: ' + valDays + ' days\n\n' +
-            'If you have any questions or would like to proceed once you make an offer, you can reply to this email or message me on WhatsApp:\n' + trackUrl + '\n\n' +
-            'Warm regards,\nFabricio Rivas · Escribano Público\nSCJ Reg. 17058/5 · Punta del Este, Uruguay'
+            'If you have any questions or would like to move forward, you can reply to this email or message me on WhatsApp:\n' + trackUrl + '\n\n' +
+            'Warm regards,\nFabricio Rivas · Escribano Público\nSCJ Reg. 17058/5 · Punta del Este, Uruguay',
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Hello ' + (cli || 'there') + ', attached is my formal quotation as Escribano Público for: ' + subj + '.\n\n• Professional fees: ' + totStr + (hasExp ? ' + third-party registry costs & taxes (detailed in section 2)' : '') + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and let me know right here if you have any questions or would like to confirm next steps.',
+          waExpress: (cli) =>
+            'Hi ' + (cli || 'there') + '! Just a quick note to confirm I just sent over my formal fee quotation by email (please check your spam folder just in case).\n\nFeel free to reply there or right here on WhatsApp if you have any questions.',
+          waFollow: (cli, subj) =>
+            'Hi ' + (cli || 'there') + ', following up briefly on the quotation I sent for ' + subj + '. Let me know if you need any clarification or when you plan to move forward.'
         },
         es: {
           filePrefix: 'Presupuesto_Fabricio_Rivas_',
           docType: 'PRESUPUESTO NOTARIAL',
+          quoteNumPrefix: 'Presupuesto Nº ',
           cred: 'Matrícula SCJ 17058/5 · Universidad CLAEH · Miembro AEU',
           datePrefix: 'Fecha: ',
           validFmt: (d) => 'Validez: ' + d + ' días',
           lblFor: 'Preparado para',
           lblSubject: 'Servicio / Operación',
           lblFeesSec: '1 · Honorarios Profesionales',
-          lblExpSec: '2 · Gastos Registrales y Tributos Estimados (Terceros)',
+          lblExpSec: '2 · Costos y Gastos de Terceros Estimados (No Honorario)',
           lblIncSec: 'Qué incluye',
           lblExcSec: 'No incluye / Alcance',
           lblPayTitle: 'Forma de pago y cuentas bancarias',
           subtotal: 'Subtotal Honorarios',
           vat: 'IVA (22%)',
           vatSuffix: '+ IVA 22%',
+          vatIncludedTag: 'IVA incluido',
+          pctPhrase: (v) => v + '% del precio de compra',
           total: 'Total Honorarios',
           waBtn: 'Confirmar por WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
-            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios: ' + totStr + (hasExp ? ' + gastos registrales y tributos de terceros (detallados en el punto 2)' : '') + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.',
-          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
-            'Asunto: Presupuesto Notarial · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+          emailSubj: (subj, num) => 'Presupuesto Notarial ' + (num ? '(' + num + ') ' : '') + '· ' + subj + ' · Fabricio Rivas, Escribano Público',
+          emailBody: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
             'Hola ' + (cli || '') + ',\n\n' +
-            'Te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n' +
+            'Te adjunto mi presupuesto formal como Escribano Público para: ' + subj + '.\n\n' +
             'Resumen:\n' +
             '• Honorarios: ' + totStr + (hasExp ? ' + gastos registrales y tributos de terceros (detallados en el punto 2 del documento adjunto)' : '') + '\n' +
             '• Validez: ' + valDays + ' días\n\n' +
-            'Ante cualquier duda o para coordinar los próximos pasos, puedes responder por este medio o escribir por WhatsApp:\n' + trackUrl + '\n\n' +
-            'Saludos cordiales,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguay'
+            'Ante cualquier duda o para coordinar los próximos pasos, puedes responder por este medio o escribirme por WhatsApp:\n' + trackUrl + '\n\n' +
+            'Saludos cordiales,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguay',
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Hola ' + (cli || '') + ', te adjunto mi presupuesto formal como Escribano Público para: ' + subj + '.\n\n• Honorarios: ' + totStr + (hasExp ? ' + gastos registrales y tributos de terceros (detallados en el punto 2)' : '') + '\n• Validez: ' + valDays + ' días\n\nQuedo a tu disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.',
+          waExpress: (cli) =>
+            'Hola ' + (cli || '') + ', te aviso por aquí que acabo de enviarte mi presupuesto formal por correo electrónico (revisa la carpeta de correo no deseado por si acaso).\n\nPuedes responderme por el correo o por este mismo WhatsApp ante cualquier consulta.',
+          waFollow: (cli, subj) =>
+            'Hola ' + (cli || '') + ', retomo en una línea el presupuesto que te envié por: ' + subj + '. Avísame si necesitas alguna aclaración o cuándo te gustaría avanzar.'
         },
         pt: {
           filePrefix: 'Orcamento_Fabricio_Rivas_',
           docType: 'ORÇAMENTO NOTARIAL',
+          quoteNumPrefix: 'Orçamento Nº ',
           cred: 'Matrícula SCJ 17058/5 · Universidade CLAEH · Membro AEU',
           datePrefix: 'Data: ',
           validFmt: (d) => 'Validade: ' + d + ' dias',
           lblFor: 'Preparado para',
           lblSubject: 'Serviço / Operação',
           lblFeesSec: '1 · Honorários Profissionais',
-          lblExpSec: '2 · Despesas Registrais e Tributos Estimados (Terceiros)',
+          lblExpSec: '2 · Custos e Despesas de Terceiros Estimados',
           lblIncSec: 'O que inclui',
           lblExcSec: 'Não inclui / Observações',
           lblPayTitle: 'Forma de pagamento e contas bancárias',
           subtotal: 'Subtotal Honorários',
           vat: 'IVA (22%)',
           vatSuffix: '+ IVA 22%',
+          vatIncludedTag: 'IVA incluído',
+          pctPhrase: (v) => v + '% do valor da compra',
           total: 'Total Honorários',
           waBtn: 'Confirmar no WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
-            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários: ' + totStr + (hasExp ? ' + despesas registrais e tributos de terceiros (detalhados no item 2)' : '') + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.',
-          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
-            'Assunto: Orçamento Notarial · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+          emailSubj: (subj, num) => 'Orçamento Notarial ' + (num ? '(' + num + ') ' : '') + '· ' + subj + ' · Fabricio Rivas, Escribano Público',
+          emailBody: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
             'Olá ' + (cli || '') + ',\n\n' +
-            'Segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n' +
+            'Segue em anexo o meu orçamento formal como Escribano Público para: ' + subj + '.\n\n' +
             'Resumo:\n' +
             '• Honorários: ' + totStr + (hasExp ? ' + despesas registrais e tributos de terceiros (detalhados no item 2 do documento anexo)' : '') + '\n' +
             '• Validade: ' + valDays + ' dias\n\n' +
-            'Em caso de dúvidas ou para avançar nos próximos passos, pode responder a esta mensagem ou falar no WhatsApp:\n' + trackUrl + '\n\n' +
-            'Com os melhores cumprimentos,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguai'
+            'Em caso de dúvidas ou para avançar nos próximos passos, pode responder a esta mensagem ou falar comigo no WhatsApp:\n' + trackUrl + '\n\n' +
+            'Com os melhores cumprimentos,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguai',
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Olá ' + (cli || '') + ', segue em anexo o meu orçamento formal como Escribano Público para: ' + subj + '.\n\n• Honorários: ' + totStr + (hasExp ? ' + despesas registrais e tributos de terceiros (detalhados no item 2)' : '') + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.',
+          waExpress: (cli) =>
+            'Olá ' + (cli || '') + ', passando para confirmar que acabei de enviar o meu orçamento formal por e-mail (por via das dúvidas, confira também a caixa de spam).\n\nPode responder por lá ou aqui mesmo no WhatsApp se tiver qualquer dúvida.',
+          waFollow: (cli, subj) =>
+            'Olá ' + (cli || '') + ', retomando por aqui o orçamento enviado para: ' + subj + '. Me avise se precisar de algum esclarecimento ou quando desejar avançar.'
         }
       };
 
       const PRESETS = {
         realestate: {
+          currency: 'USD',
+          vatMode: 'none',
           en: {
-            subject: 'Independent Escribano Representation · Property Purchase & Mortgage Coordination (Punta del Este)',
-            fees: [{ desc: 'Independent buyer representation: reservation review, full title & registry due diligence, notarial custody of the reservation deposit, bank coordination & closing deed', amt: '3% of purchase price' }],
+            subject: 'Independent Escribano Representation · Property Purchase (Punta del Este)',
+            fees: [{ desc: 'Independent buyer representation: reservation review, full title & registry due diligence, notarial custody of the reservation deposit, bank coordination & closing deed', type: 'pct', amt: '2' }],
             exps: [
-              { desc: 'Public Registry certificates (Property & Personal Acts)', amt: 'At cost / To be confirmed' },
-              { desc: 'Property Transfer Tax (ITP · 2% on cadastral value, buyer share)', amt: 'At cost / To be confirmed' },
-              { desc: 'Registry filing fees, notarial stamps & municipal prorations', amt: 'At cost / To be confirmed' }
+              EXPENSE_CHIPS.cert.en,
+              EXPENSE_CHIPS.itp.en,
+              EXPENSE_CHIPS.stamps.en
             ],
             showExp: true,
             included: '• Review of reservation agreement (boleto de reserva) & bank financing/appraisal exit clauses\n• Notarial custody of the reservation deposit during due diligence\n• Full title, registry, BPS construction & municipal tax clearance audit\n• Coordination with the lending bank legal department through final deed signing',
@@ -865,11 +1435,11 @@
           },
           es: {
             subject: 'Representación notarial independiente · Compraventa inmobiliaria en Punta del Este',
-            fees: [{ desc: 'Representación del comprador: revisión de boleto de reserva, estudio de títulos, custodia de seña, coordinación bancaria y escritura', amt: '3% del precio de compra' }],
+            fees: [{ desc: 'Representación del comprador: revisión de boleto de reserva, estudio de títulos, custodia de seña, coordinación bancaria y escritura', type: 'pct', amt: '2' }],
             exps: [
-              { desc: 'Certificados registrales (Propiedad y Actos Personales)', amt: 'Al costo / A confirmar' },
-              { desc: 'ITP (2% sobre valor real catastral · parte compradora)', amt: 'Al costo / A confirmar' },
-              { desc: 'Tasas registrales, timbres notariales y prorrateos municipales', amt: 'Al costo / A confirmar' }
+              EXPENSE_CHIPS.cert.es,
+              EXPENSE_CHIPS.itp.es,
+              EXPENSE_CHIPS.stamps.es
             ],
             showExp: true,
             included: '• Revisión de boleto de reserva y cláusulas de financiación o tasación\n• Custodia notarial de la seña durante la auditoría documental\n• Estudio completo de títulos, BPS, Catastro, Contribución y Primaria\n• Coordinación con el área legal del banco (si aplica) hasta la escritura',
@@ -878,11 +1448,11 @@
           },
           pt: {
             subject: 'Assessoria notarial independente · Compra de imóvel em Punta del Este',
-            fees: [{ desc: 'Representação do comprador: revisão do contrato de reserva, estudo completo de títulos, custódia do sinal, coordenação bancária e escritura', amt: '3% do valor da compra' }],
+            fees: [{ desc: 'Representação do comprador: revisão do contrato de reserva, estudo completo de títulos, custódia do sinal, coordenação bancária e escritura', type: 'pct', amt: '2' }],
             exps: [
-              { desc: 'Certidões registrais e controle cadastral', amt: 'Ao custo / A confirmar' },
-              { desc: 'ITP (2% sobre valor cadastral · parte compradora)', amt: 'Ao custo / A confirmar' },
-              { desc: 'Taxas de registro, selos notariais e rateios municipais', amt: 'Ao custo / A confirmar' }
+              EXPENSE_CHIPS.cert.pt,
+              EXPENSE_CHIPS.itp.pt,
+              EXPENSE_CHIPS.stamps.pt
             ],
             showExp: true,
             included: '• Revisão do contrato preliminar de reserva e cláusulas bancárias\n• Custódia notarial do sinal durante a auditoria documental\n• Estudo completo de títulos, Prefeitura de Maldonado, BPS e Catastro\n• Coordenação com o jurídico do banco (se aplicável) até a escritura',
@@ -891,9 +1461,11 @@
           }
         },
         income: {
+          currency: 'USD',
+          vatMode: 'none',
           en: {
             subject: 'Notarial Income Certificate (Certificado Notarial de Ingresos)',
-            fees: [{ desc: 'Review of supporting income records & issuance of official certificate in Uruguay', amt: 200 }],
+            fees: [{ desc: 'Review of supporting income records & issuance of official certificate in Uruguay', type: 'fixed', amt: '200' }],
             exps: [{ desc: 'Official notarial stamps / Soporte Notarial Electrónico', amt: 'Included in fee' }],
             showExp: false,
             included: '• Prior review of employment/income records against receiving agency criteria\n• Drafting and issuance in Uruguay (electronic format when accepted online)',
@@ -902,36 +1474,38 @@
           },
           es: {
             subject: 'Certificado Notarial de Ingresos / Medios de Vida',
-            fees: [{ desc: 'Revisión documental y emisión de certificado notarial en Uruguay', amt: 200 }],
-            exps: [{ desc: 'Timbres y Soporte Notarial Electrónico', amt: 'Incluidos' }],
+            fees: [{ desc: 'Revisión documental y emisión de certificado notarial en Uruguay', type: 'fixed', amt: '200' }],
+            exps: [{ desc: 'Timbres y Soporte Notarial Electrónico', amt: 'Incluido' }],
             showExp: false,
-            included: '• Verificación previa de respaldos frente al requisito de Migración, banco o garantía\n• Emisión en Uruguay en Soporte Notarial Electrónico cuando aplica',
-            excluded: '• Traducciones por Traductor Público o apostillas extranjeras\n• Envíos físicos por courier fuera de Uruguay',
-            payment: '100% al confirmar documentación previa para emisión.'
+            included: '• Control previo de documentación respaldatoria según organismo receptor\n• Emisión notarial en Uruguay con Soporte Notarial Electrónico cuando aplica',
+            excluded: '• Apostillas en el exterior o traducciones por Traductor Público\n• Envío físico al exterior si el destinatario exige papel',
+            payment: '100% al confirmar documentación completa.'
           },
           pt: {
-            subject: 'Certidão Notarial de Renda (Certificado Notarial de Ingresos)',
-            fees: [{ desc: 'Conferência documental e emissão de certidão notarial no Uruguai', amt: 200 }],
-            exps: [{ desc: 'Selos oficiais e Suporte Notarial Eletrônico', amt: 'Incluídos' }],
+            subject: 'Certidão Notarial de Renda (Certificado de Ingresos)',
+            fees: [{ desc: 'Análise documental e emissão de certidão notarial no Uruguai', type: 'fixed', amt: '200' }],
+            exps: [{ desc: 'Selos notariais e Suporte Notarial Eletrônico', amt: 'Incluído' }],
             showExp: false,
-            included: '• Conferência prévia dos comprovantes conforme exigência da DNM ou banco\n• Emissão no Uruguai em formato eletrônico quando aceito no protocolo',
-            excluded: '• Tradução pública uruguaia ou Apostila de Haia de documentos do Brasil\n• Envio físico internacional caso o órgão exija papel',
-            payment: '100% após validação dos comprovantes antes da emissão.'
+            included: '• Conferência prévia de comprovantes segundo o órgão solicitante\n• Emissão no Uruguai em formato eletrônico ou papel conforme exigência',
+            excluded: '• Apostila de Haia ou tradução juramentada\n• Envio físico internacional se exigido pelo órgão receptor',
+            payment: '100% após validação documental.'
           }
         },
         poa: {
+          currency: 'USD',
+          vatMode: 'none',
           en: {
-            subject: 'Special Power of Attorney (Poder Especial in Uruguay)',
-            fees: [{ desc: 'Drafting and execution of scoped Power of Attorney in Punta del Este', amt: 350 }],
-            exps: [{ desc: 'Notarial protocol & official stamps', amt: 'To be confirmed' }],
+            subject: 'Special Power of Attorney (Poder Especial ante Escribano Público)',
+            fees: [{ desc: 'Drafting and execution of specific Power of Attorney in Uruguay', type: 'fixed', amt: '350' }],
+            exps: [{ desc: 'Official notarial stamps and registry filing (if applicable)', amt: 'To be confirmed' }],
             showExp: true,
-            included: '• Scoped drafting tailored to specific property, bank, or administrative powers\n• Execution in Uruguay avoiding foreign Apostille and translation delays',
-            excluded: '• Foreign notarization or Hague Apostille if executed outside Uruguay',
-            payment: '100% prior to or at signing.'
+            included: '• Tailored drafting with exact authority for property, banking or corporate acts\n• Execution in Uruguay ready for immediate domestic use without Apostille',
+            excluded: '• Foreign notarization or Apostille fees if signed abroad\n• Sworn translation if executed in another jurisdiction',
+            payment: '100% upon draft approval and signing appointment.'
           },
           es: {
             subject: 'Poder Especial ante Escribano Público',
-            fees: [{ desc: 'Redacción y autorización de poder especial acotado', amt: 350 }],
+            fees: [{ desc: 'Redacción y autorización de poder especial acotado', type: 'fixed', amt: '350' }],
             exps: [{ desc: 'Sellados notariales e inscripción si corresponde', amt: 'A confirmar' }],
             showExp: true,
             included: '• Redacción con facultades precisas según inmueble, banco o gestión\n• Autorización en Uruguay lista para operar sin apostillas adicionales',
@@ -940,7 +1514,7 @@
           },
           pt: {
             subject: 'Procuração Especial diante de Escribano Público',
-            fees: [{ desc: 'Redação e lavratura de procuração específica no Uruguai', amt: 350 }],
+            fees: [{ desc: 'Redação e lavratura de procuração específica no Uruguai', type: 'fixed', amt: '350' }],
             exps: [{ desc: 'Selos notariais e registro se aplicável', amt: 'A confirmar' }],
             showExp: true,
             included: '• Redação com poderes exatos para imóvel, banco ou gestão\n• Assinatura no Uruguai dispensando Apostila de Haia e tradução posterior',
@@ -949,9 +1523,11 @@
           }
         },
         bcu: {
+          currency: 'USD',
+          vatMode: 'none',
           en: {
             subject: 'Corporate Certification & BCU Filing (Punta del Este)',
-            fees: [{ desc: 'Corporate verification, certification & BCU beneficial-ownership filing', amt: 350 }],
+            fees: [{ desc: 'Corporate verification, certification & BCU beneficial-ownership filing', type: 'fixed', amt: '350' }],
             exps: [{ desc: 'Official stamps and registry certificates', amt: 'To be confirmed' }],
             showExp: true,
             included: '• Review of corporate bylaws, books, and representation\n• Electronic BCU transmission or bank good-standing certificate',
@@ -960,7 +1536,7 @@
           },
           es: {
             subject: 'Sociedades, Certificación de Personería y Transmisión al BCU',
-            fees: [{ desc: 'Control societario, certificación y transmisión ante BCU en Punta del Este', amt: 350 }],
+            fees: [{ desc: 'Control societario, certificación y transmisión ante BCU en Punta del Este', type: 'fixed', amt: '350' }],
             exps: [{ desc: 'Timbres y certificados registrales si corresponden', amt: 'A confirmar' }],
             showExp: true,
             included: '• Revisión de estatuto, libros societarios y representación\n• Certificación notarial y transmisión electrónica al BCU según alcance',
@@ -969,7 +1545,7 @@
           },
           pt: {
             subject: 'Sociedades, Certidão Societária e Transmissão ao BCU',
-            fees: [{ desc: 'Conferência societária, certidão e transmissão ao BCU em Punta del Este', amt: 350 }],
+            fees: [{ desc: 'Conferência societária, certidão e transmissão ao BCU em Punta del Este', type: 'fixed', amt: '350' }],
             exps: [{ desc: 'Selos e certidões registrais se aplicável', amt: 'A confirmar' }],
             showExp: true,
             included: '• Análise do contrato social, livros e poderes de representação\n• Certidão notarial de vigência ou transmissão eletrônica ao BCU',
@@ -977,23 +1553,184 @@
             payment: '100% antes do protocolo.'
           }
         },
+        firma: {
+          currency: 'USD',
+          vatMode: 'none',
+          en: {
+            subject: 'Same-Day Signature Certification (Certificación de Firmas)',
+            fees: [{ desc: 'Identity & capacity check plus notarial signature certification in Punta del Este', type: 'fixed', amt: '80' }],
+            exps: [{ desc: 'Official notarial stamps', amt: 'To be confirmed' }],
+            showExp: true,
+            included: '• Prior check of form requirements (including foreign or social-security forms)\n• Signature certification in the day at Punta del Este office',
+            excluded: '• Hague Apostille (if required for use abroad) or sworn translations',
+            payment: '100% at the signing appointment.'
+          },
+          es: {
+            subject: 'Certificación de Firma en el Día · Punta del Este / Maldonado',
+            fees: [{ desc: 'Control formal, verificación de identidad y certificación notarial de firma', type: 'fixed', amt: '80' }],
+            exps: [{ desc: 'Timbres y papel notarial según cantidad de fojas', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Revisión previa del formulario o documento recibido\n• Certificación de firma en el día en Punta del Este',
+            excluded: '• Apostilla posterior en MRREE si el documento va al exterior\n• Traducciones públicas si fueran requeridas',
+            payment: '100% al momento de la firma.'
+          },
+          pt: {
+            subject: 'Reconhecimento / Certificação de Firma no Dia · Punta del Este',
+            fees: [{ desc: 'Conferência documental e certificação notarial de assinatura no Uruguai', type: 'fixed', amt: '80' }],
+            exps: [{ desc: 'Selos e papel notarial conforme documento', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Conferência prévia do formulário ou contrato\n• Certificação de firma no mesmo dia com agendamento',
+            excluded: '• Apostila de Haia para envio ao exterior ou tradução juramentada',
+            payment: '100% no ato da assinatura.'
+          }
+        },
+        automotor: {
+          currency: 'USD',
+          vatMode: 'none',
+          en: {
+            subject: 'Vehicle Purchase Title Deed / Authorization (Automotor)',
+            fees: [{ desc: 'Vehicle registry & municipal audit plus notarial deed or transfer certification', type: 'fixed', amt: '250' }],
+            exps: [
+              { desc: 'Registry certificates (Automotores & Personal Acts), MTOP & municipal clearance', amt: 'At cost / To be confirmed' },
+              { desc: 'Notarial stamps and registry filing fees', amt: 'At cost / To be confirmed' }
+            ],
+            showExp: true,
+            included: '• Full check of vehicle title, liens, municipal patent, fines & SOA status\n• Drafting and registration of transfer deed or travel authorization',
+            excluded: '• Overdue municipal patent taxes, unpaid traffic fines or insurance policy',
+            payment: 'Expense advance upon instruction; fee balance upon signing.'
+          },
+          es: {
+            subject: 'Compraventa / Título de Automotor o Autorización para Circular',
+            fees: [{ desc: 'Auditoría registral/municipal y autorización de título o carta poder automotor', type: 'fixed', amt: '250' }],
+            exps: [
+              { desc: 'Certificados registrales (Automotores y Actos Personales), Sucive y multas', amt: 'Al costo / A confirmar' },
+              { desc: 'Tasas registrales y timbres notariales', amt: 'Al costo / A confirmar' }
+            ],
+            showExp: true,
+            included: '• Control completo de libreta, prendas, embargos, patente, multas y SOA\n• Redacción e inscripción del título o autorización para salir del país',
+            excluded: '• Deudas atrasadas de patente, multas pendientes o seguro',
+            payment: 'Adelanto para certificados al confirmar; saldo al otorgar.'
+          },
+          pt: {
+            subject: 'Compra e Venda de Veículo ou Autorização de Circulação',
+            fees: [{ desc: 'Auditoria registral/municipal e escritura ou procuração automotora', type: 'fixed', amt: '250' }],
+            exps: [
+              { desc: 'Certidões registrais de veículos e controle municipal (Sucive)', amt: 'Ao custo / A confirmar' },
+              { desc: 'Taxas de registro e selos notariais', amt: 'Ao custo / A confirmar' }
+            ],
+            showExp: true,
+            included: '• Conferência de restrições, penhoras, IPVA local (patente), multas e SOA\n• Lavratura e registro do título ou autorização para circular',
+            excluded: '• Débitos atrasados de patente, multas ou seguro',
+            payment: 'Adiantamento para certidões no início; saldo na assinatura.'
+          }
+        },
+        menor: {
+          currency: 'USD',
+          vatMode: 'none',
+          en: {
+            subject: 'Minor Travel Authorization / Certified Copy (Testimonio de Partida)',
+            fees: [{ desc: 'Notarial drafting, ID verification & certification for minor travel or records', type: 'fixed', amt: '90' }],
+            exps: [{ desc: 'Notarial stamps and DNM / registry fees (if applicable)', amt: 'To be confirmed' }],
+            showExp: true,
+            included: '• Exact verification of parental authority and civil registry birth record\n• Ready for Migración border control or official filing in Uruguay',
+            excluded: '• Foreign Hague Apostille or translation if presented abroad',
+            payment: '100% upon confirmation.'
+          },
+          es: {
+            subject: 'Permiso de Menor / Testimonio por Exhibición de Partidas',
+            fees: [{ desc: 'Control documental, redacción y autorización notarial en Punta del Este', type: 'fixed', amt: '90' }],
+            exps: [{ desc: 'Timbres y tasas ante DNM / Registro Civil (si corresponde)', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Verificación previa de partidas y requisitos ante Migración o Registro Civil\n• Autorización notarial lista para presentar',
+            excluded: '• Apostilla o traducción pública si se presenta en otro país',
+            payment: '100% al confirmar documentación y firma.'
+          },
+          pt: {
+            subject: 'Autorização de Viagem de Menor / Certidão por Exibição',
+            fees: [{ desc: 'Conferência documental e lavratura notarial em Punta del Este', type: 'fixed', amt: '90' }],
+            exps: [{ desc: 'Selos notariais e taxas junto à DNM (se aplicável)', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Conferência prévia de certidões e exigências de fronteira/DNM\n• Documento notarial pronto para apresentação',
+            excluded: '• Apostila de Haia ou tradução juramentada para uso fora do Uruguai',
+            payment: '100% na confirmação.'
+          }
+        },
+        alquiler: {
+          currency: 'USD',
+          vatMode: 'none',
+          en: {
+            subject: 'Lease Agreement & Signature Certification (Punta del Este)',
+            fees: [{ desc: 'Drafting/review of lease contract, guarantee terms & notarial signature certification', type: 'fixed', amt: '180' }],
+            exps: [{ desc: 'Official notarial stamps', amt: 'To be confirmed' }],
+            showExp: true,
+            included: '• Verification of property ownership and lease compliance under Uruguayan law\n• Signature certification of parties and guarantors',
+            excluded: '• Security deposit funds, guarantee insurer premiums or broker commissions',
+            payment: '100% upon lease signing.'
+          },
+          es: {
+            subject: 'Contrato de Arrendamiento y Certificación de Firmas',
+            fees: [{ desc: 'Redacción/revisión de contrato de alquiler y certificación notarial de firmas', type: 'fixed', amt: '180' }],
+            exps: [{ desc: 'Timbres notariales del acta de certificación', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Verificación de legitimación y régimen legal del contrato\n• Certificación notarial de firmas de las partes',
+            excluded: '• Costo de garantías privadas de alquiler, depósitos o comisiones inmobiliarias',
+            payment: '100% al otorgar el contrato.'
+          },
+          pt: {
+            subject: 'Contrato de Locação e Certificação de Assinaturas',
+            fees: [{ desc: 'Revisão/redação de contrato de locação e reconhecimento notarial de firmas', type: 'fixed', amt: '180' }],
+            exps: [{ desc: 'Selos notariais da certificação', amt: 'A confirmar' }],
+            showExp: true,
+            included: '• Conferência de legitimidade e regime legal uruguaio da locação\n• Certificação notarial das assinaturas das partes',
+            excluded: '• Prêmios de garantias locatícias, depósitos ou corretagem',
+            payment: '100% na assinatura.'
+          }
+        },
         blank: {
-          en: { subject: '', fees: [{ desc: 'Notarial service concept', amt: 0 }], exps: [], showExp: false, included: '', excluded: '', payment: 'To be agreed.' },
-          es: { subject: '', fees: [{ desc: 'Concepto notarial', amt: 0 }], exps: [], showExp: false, included: '', excluded: '', payment: 'A convenir.' },
-          pt: { subject: '', fees: [{ desc: 'Serviço notarial', amt: 0 }], exps: [], showExp: false, included: '', excluded: '', payment: 'A combinar.' }
+          currency: 'USD',
+          vatMode: 'none',
+          en: { subject: '', fees: [{ desc: 'Notarial service concept', type: 'fixed', amt: '0' }], exps: [], showExp: false, included: '', excluded: '', payment: 'To be agreed.' },
+          es: { subject: '', fees: [{ desc: 'Concepto notarial', type: 'fixed', amt: '0' }], exps: [], showExp: false, included: '', excluded: '', payment: 'A convenir.' },
+          pt: { subject: '', fees: [{ desc: 'Serviço notarial', type: 'fixed', amt: '0' }], exps: [], showExp: false, included: '', excluded: '', payment: 'A combinar.' }
         }
       };
+
+      function getHistory() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]');
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveHistoryArr(arr) {
+        try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 200))); } catch (_) {}
+      }
+
+      function computeNextQuoteNumber(list) {
+        const year = new Date().getFullYear();
+        let maxSeq = 0;
+        const rx = new RegExp('^FR-' + year + '-(\\d+)$', 'i');
+        (list || []).forEach((item) => {
+          const m = rx.exec(String(item.numero || '').trim());
+          if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10) || 0);
+        });
+        return 'FR-' + year + '-' + String(maxSeq + 1).padStart(3, '0');
+      }
 
       const state = {
         lang: 'en',
         preset: 'realestate',
+        number: computeNextQuoteNumber(getHistory()),
         client: '',
+        phone: '',
         date: new Date().toISOString().slice(0, 10),
         validDays: 15,
         subject: '',
         ref: '',
         currency: 'USD',
-        vatOn: true,
+        vatMode: 'none',
         fees: [],
         exps: [],
         showExp: true,
@@ -1007,17 +1744,33 @@
         return state.currency + ' ' + n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
       }
 
+      function getRowDisplayText(row) {
+        const raw = String(row.amt == null ? '' : row.amt).trim();
+        if (row.type === 'pct') {
+          const cleanPct = raw.replace('%', '').trim();
+          return I18N[state.lang].pctPhrase(cleanPct || '0');
+        }
+        return raw;
+      }
+
       function applyPreset(presetKey, keepClient) {
         state.preset = presetKey;
-        const p = (PRESETS[presetKey] || PRESETS.blank)[state.lang];
+        const basePreset = PRESETS[presetKey] || PRESETS.blank;
+        const p = basePreset[state.lang];
+        state.currency = basePreset.currency || state.currency;
+        state.vatMode = basePreset.vatMode || 'none';
         state.subject = p.subject;
-        state.fees = p.fees.map((x) => ({ desc: x.desc, amt: x.amt }));
+        state.fees = p.fees.map((x) => ({ desc: x.desc, type: x.type || 'fixed', amt: x.amt }));
         state.exps = p.exps.map((x) => ({ desc: x.desc, amt: x.amt }));
         state.showExp = p.showExp;
         state.included = p.included;
         state.excluded = p.excluded;
         state.payment = p.payment;
-        if (!keepClient) state.client = '';
+        if (!keepClient) {
+          state.client = '';
+          state.phone = '';
+          state.ref = '';
+        }
         syncInputsFromState();
         renderEditorLists();
         renderSheet();
@@ -1025,32 +1778,53 @@
 
       function syncInputsFromState() {
         document.getElementById('inClient').value = state.client;
+        document.getElementById('inNumber').value = state.number;
         document.getElementById('inDate').value = state.date;
         document.getElementById('inValidDays').value = state.validDays;
         document.getElementById('inSubject').value = state.subject;
+        document.getElementById('inPhone').value = state.phone;
         document.getElementById('inRef').value = state.ref;
         document.getElementById('inCurrency').value = state.currency;
-        document.getElementById('inVatOn').checked = state.vatOn;
+        document.getElementById('inVatMode').value = state.vatMode;
         document.getElementById('inShowExp').checked = state.showExp;
         document.getElementById('inIncluded').value = state.included;
         document.getElementById('inExcluded').value = state.excluded;
         document.getElementById('inPayment').value = state.payment;
+        document.querySelectorAll('#langPills .pill').forEach((b) => b.classList.toggle('active', b.dataset.lang === state.lang));
+        document.querySelectorAll('#presetPills .pill').forEach((b) => b.classList.toggle('active', b.dataset.preset === state.preset));
       }
 
       function renderEditorLists() {
         const fWrap = document.getElementById('feeRows');
         fWrap.innerHTML = '';
         state.fees.forEach((row, idx) => {
-          const div = document.createElement('div');
-          div.className = 'item-row';
-          div.innerHTML = '<input type="text" value="" placeholder="Concepto" /><input type="text" value="" placeholder="3% o 200" /><button type="button" class="del-btn" title="Quitar">×</button>';
-          const [inpD, inpA, btnDel] = div.children;
-          inpD.value = row.desc;
-          inpA.value = row.amt;
+          const card = document.createElement('div');
+          card.className = 'fee-row-card';
+          card.innerHTML =
+            '<div class="fee-row-top">' +
+              '<input type="text" placeholder="Concepto del honorario" />' +
+              '<button type="button" class="del-btn" title="Quitar">×</button>' +
+            '</div>' +
+            '<div class="fee-row-bot">' +
+              '<select>' +
+                '<option value="fixed">Monto fijo</option>' +
+                '<option value="pct">% del precio</option>' +
+                '<option value="text">Texto libre</option>' +
+              '</select>' +
+              '<input type="text" placeholder="Ej: 200 o 2" />' +
+            '</div>';
+          const inpD = card.children[0].children[0];
+          const btnDel = card.children[0].children[1];
+          const selType = card.children[1].children[0];
+          const inpA = card.children[1].children[1];
+          inpD.value = row.desc || '';
+          selType.value = row.type || 'fixed';
+          inpA.value = row.amt == null ? '' : row.amt;
           inpD.addEventListener('input', () => { row.desc = inpD.value; renderSheet(); });
+          selType.addEventListener('change', () => { row.type = selType.value; renderSheet(); });
           inpA.addEventListener('input', () => { row.amt = inpA.value; renderSheet(); });
           btnDel.addEventListener('click', () => { state.fees.splice(idx, 1); renderEditorLists(); renderSheet(); });
-          fWrap.appendChild(div);
+          fWrap.appendChild(card);
         });
 
         const eWrap = document.getElementById('expRows');
@@ -1069,10 +1843,19 @@
         });
       }
 
+      function makeWaSendUrl(text) {
+        const digits = String(state.phone || '').replace(/[^0-9]/g, '');
+        if (digits.length >= 6) {
+          return 'https://api.whatsapp.com/send?phone=' + digits + '&text=' + encodeURIComponent(text);
+        }
+        return 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+      }
+
       function renderSheet() {
         const L = I18N[state.lang];
         document.getElementById('outDocType').textContent = L.docType;
         document.getElementById('outCred').textContent = L.cred;
+        document.getElementById('outQuoteNum').textContent = L.quoteNumPrefix + (state.number || 'FR-2026-001');
         document.getElementById('outDate').textContent = L.datePrefix + (state.date || '');
         document.getElementById('outValid').textContent = L.validFmt(state.validDays || 15);
         document.getElementById('lblFor').textContent = L.lblFor;
@@ -1089,20 +1872,33 @@
         const textParts = [];
 
         state.fees.forEach((r) => {
-          const rawStr = String(r.amt == null ? '' : r.amt).trim();
           const tr = document.createElement('tr');
           const td1 = document.createElement('td');
           td1.textContent = r.desc || '-';
           const td2 = document.createElement('td');
           td2.className = 'amt';
-          if (rawStr && pureNumRx.test(rawStr)) {
+          const mode = r.type || 'fixed';
+          const rawStr = String(r.amt == null ? '' : r.amt).trim();
+
+          if (mode === 'fixed' && rawStr && pureNumRx.test(rawStr)) {
             const val = parseFloat(rawStr.replace(',', '.')) || 0;
             numericSum += val;
             td2.textContent = fmtMoney(val);
-          } else if (rawStr) {
+          } else if (mode === 'pct') {
             hasTextFee = true;
-            textParts.push(rawStr);
-            td2.textContent = rawStr;
+            const phrase = getRowDisplayText(r);
+            textParts.push(phrase);
+            td2.textContent = phrase;
+          } else if (rawStr) {
+            if (pureNumRx.test(rawStr) && mode !== 'text') {
+              const val = parseFloat(rawStr.replace(',', '.')) || 0;
+              numericSum += val;
+              td2.textContent = fmtMoney(val);
+            } else {
+              hasTextFee = true;
+              textParts.push(rawStr);
+              td2.textContent = rawStr;
+            }
           } else {
             td2.textContent = fmtMoney(0);
           }
@@ -1115,28 +1911,37 @@
         let totalDisplayStr = '';
 
         if (!hasTextFee) {
-          const vat = state.vatOn ? numericSum * 0.22 : 0;
-          const total = numericSum + vat;
-          if (state.vatOn) {
+          if (state.vatMode === 'add22') {
+            const vat = numericSum * 0.22;
+            const total = numericSum + vat;
             totWrap.innerHTML += '<div class="tot-line"><span>' + L.subtotal + '</span><span>' + fmtMoney(numericSum) + '</span></div>';
             totWrap.innerHTML += '<div class="tot-line"><span>' + L.vat + '</span><span>' + fmtMoney(vat) + '</span></div>';
+            totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + fmtMoney(total) + '</span></div>';
+            totalDisplayStr = fmtMoney(total);
+          } else if (state.vatMode === 'included') {
+            totalDisplayStr = fmtMoney(numericSum) + ' (' + L.vatIncludedTag + ')';
+            totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span style="text-align:right;">' + totalDisplayStr + '</span></div>';
+          } else {
+            totalDisplayStr = fmtMoney(numericSum);
+            totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + totalDisplayStr + '</span></div>';
           }
-          totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + fmtMoney(total) + '</span></div>';
-          totalDisplayStr = fmtMoney(total);
         } else {
           const baseText = textParts.join(' + ');
           const textHasVat = /\b(vat|iva)\b/i.test(baseText);
           if (numericSum > 0) {
-            textParts.push(state.vatOn && textHasVat ? fmtMoney(numericSum * 1.22) : fmtMoney(numericSum));
+            textParts.push(state.vatMode === 'add22' && textHasVat ? fmtMoney(numericSum * 1.22) : fmtMoney(numericSum));
           }
           const combined = textParts.join(' + ');
-          const needsVatSuffix = state.vatOn && !textHasVat;
-          totalDisplayStr = combined + (needsVatSuffix ? ' (' + L.vatSuffix + ')' : '');
+          let suffix = '';
+          if (state.vatMode === 'add22' && !textHasVat) suffix = ' (' + L.vatSuffix + ')';
+          if (state.vatMode === 'included' && !textHasVat) suffix = ' (' + L.vatIncludedTag + ')';
+          totalDisplayStr = combined + suffix;
           totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span style="text-align:right;">' + totalDisplayStr + '</span></div>';
         }
 
         const expWrap = document.getElementById('outExpWrap');
-        expWrap.style.display = state.showExp && state.exps.length ? '' : 'none';
+        const hasExp = Boolean(state.showExp && state.exps.length);
+        expWrap.style.display = hasExp ? '' : 'none';
         document.getElementById('lblExpSec').textContent = L.lblExpSec;
         const eTbl = document.getElementById('outExpTbl');
         eTbl.innerHTML = '';
@@ -1170,20 +1975,80 @@
           const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = getBankText('santanderUsd'); banksEl.appendChild(d);
         }
 
-        const hasExp = Boolean(state.showExp && state.exps.length);
-        const slug = (state.ref || state.client || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+        const slugBase = [state.number, state.ref || state.client].filter(Boolean).join('_');
+        const slug = slugBase.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 48);
         const waHref = 'https://escribanofabriciorivas.com/wa-presupuesto/?lang=' + state.lang + (slug ? '&ref=' + encodeURIComponent(slug) : '');
         const waBtn = document.getElementById('outWaBtn');
         waBtn.href = waHref;
         waBtn.textContent = L.waBtn;
+
         state._lastTotalStr = totalDisplayStr;
         state._lastTrackUrl = waHref;
         state._lastHasExp = hasExp;
 
         const cleanCli = (state.client || (state.lang === 'en' ? 'Client' : 'Cliente')).replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || (state.lang === 'en' ? 'Client' : 'Cliente');
-        document.title = L.filePrefix + cleanCli + '_' + (state.date || '');
+        document.title = L.filePrefix + cleanCli + '_' + (state.number || state.date || '');
+
+        const emailSubj = L.emailSubj(state.subject, state.number);
+        const emailBody = L.emailBody(state.client, state.subject, totalDisplayStr, state.validDays, hasExp, waHref);
+        const waAdj = L.waCompanion(state.client, state.subject, totalDisplayStr, state.validDays, hasExp);
+        const waExpress = L.waExpress(state.client);
+        const waFollow = L.waFollow(state.client, state.subject);
+
+        document.getElementById('outEmailSubj').value = emailSubj;
+        document.getElementById('outEmailBody').value = emailBody;
+        document.getElementById('outWaAdj').value = waAdj;
+        document.getElementById('outWaExpress').value = waExpress;
+        document.getElementById('outWaFollow').value = waFollow;
+
+        document.getElementById('openWaAdj').href = makeWaSendUrl(waAdj);
+        document.getElementById('openWaExpress').href = makeWaSendUrl(waExpress);
+        document.getElementById('openWaFollow').href = makeWaSendUrl(waFollow);
       }
 
+      // Tabs logic (Mobile & Desktop)
+      function switchTab(tabName) {
+        document.body.setAttribute('data-mobtab', tabName);
+        document.querySelectorAll('#mobileTabs .tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tabName));
+        const rightTab = (tabName === 'edit') ? 'sheet' : tabName;
+        document.querySelectorAll('#desktopTabs .tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === rightTab));
+        document.getElementById('paneSheet').classList.toggle('active', rightTab === 'sheet');
+        document.getElementById('paneTexts').classList.toggle('active', rightTab === 'texts');
+        document.getElementById('paneHistory').classList.toggle('active', rightTab === 'history');
+      }
+
+      document.querySelectorAll('#mobileTabs .tab-btn, #desktopTabs .tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('goTextsBtn').addEventListener('click', () => switchTab('texts'));
+
+      // Copy buttons in Texts tab
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetEl = document.getElementById(btn.dataset.target);
+          if (!targetEl) return;
+          const val = targetEl.value || '';
+          const markCopied = () => {
+            const prev = btn.textContent;
+            btn.textContent = 'Copiado';
+            btn.classList.add('copied');
+            setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(markCopied).catch(() => {
+              targetEl.select();
+              document.execCommand('copy');
+              markCopied();
+            });
+          } else {
+            targetEl.select();
+            document.execCommand('copy');
+            markCopied();
+          }
+        });
+      });
+
+      // Banks editor
       document.getElementById('editItauUyu').value = customBanks.itauUyu || '';
       document.getElementById('editItauUsd').value = customBanks.itauUsd || '';
       document.getElementById('editSantanderUsd').value = customBanks.santanderUsd || '';
@@ -1199,10 +2064,9 @@
         renderSheet();
       });
 
+      // Language & Presets
       document.querySelectorAll('#langPills .pill').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#langPills .pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
           state.lang = btn.dataset.lang;
           document.getElementById('chkItauUyu').checked = (state.lang === 'es');
           document.getElementById('chkItauUsd').checked = true;
@@ -1213,29 +2077,39 @@
 
       document.querySelectorAll('#presetPills .pill').forEach((btn) => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('#presetPills .pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
           applyPreset(btn.dataset.preset, true);
         });
       });
 
-      ['inClient', 'inDate', 'inValidDays', 'inSubject', 'inRef', 'inIncluded', 'inExcluded', 'inPayment'].forEach((id) => {
+      // Expense chips
+      document.querySelectorAll('#expChips .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = (EXPENSE_CHIPS[btn.dataset.chip] || EXPENSE_CHIPS.tbd)[state.lang];
+          state.exps.push({ desc: item.desc, amt: item.amt });
+          state.showExp = true;
+          document.getElementById('inShowExp').checked = true;
+          renderEditorLists();
+          renderSheet();
+        });
+      });
+
+      ['inClient', 'inNumber', 'inDate', 'inValidDays', 'inSubject', 'inPhone', 'inRef', 'inIncluded', 'inExcluded', 'inPayment'].forEach((id) => {
         document.getElementById(id).addEventListener('input', (ev) => {
-          const map = { inClient: 'client', inDate: 'date', inValidDays: 'validDays', inSubject: 'subject', inRef: 'ref', inIncluded: 'included', inExcluded: 'excluded', inPayment: 'payment' };
+          const map = { inClient: 'client', inNumber: 'number', inDate: 'date', inValidDays: 'validDays', inSubject: 'subject', inPhone: 'phone', inRef: 'ref', inIncluded: 'included', inExcluded: 'excluded', inPayment: 'payment' };
           state[map[id]] = ev.target.value;
           renderSheet();
         });
       });
 
       document.getElementById('inCurrency').addEventListener('change', (ev) => { state.currency = ev.target.value; renderSheet(); });
-      document.getElementById('inVatOn').addEventListener('change', (ev) => { state.vatOn = ev.target.checked; renderSheet(); });
+      document.getElementById('inVatMode').addEventListener('change', (ev) => { state.vatMode = ev.target.value; renderSheet(); });
       document.getElementById('inShowExp').addEventListener('change', (ev) => { state.showExp = ev.target.checked; renderSheet(); });
       ['chkItauUyu', 'chkItauUsd', 'chkSantanderUsd'].forEach((id) => {
         document.getElementById(id).addEventListener('change', renderSheet);
       });
 
       document.getElementById('addFeeBtn').addEventListener('click', () => {
-        state.fees.push({ desc: '', amt: 0 });
+        state.fees.push({ desc: '', type: 'fixed', amt: '0' });
         renderEditorLists();
         renderSheet();
       });
@@ -1248,39 +2122,277 @@
         renderSheet();
       });
 
+      // Cloud Sync & History
+      function getSyncUrl() {
+        try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (_) { return ''; }
+      }
+      function getPinVal() {
+        try { return localStorage.getItem(PIN_VAL_KEY) || ''; } catch (_) { return ''; }
+      }
+      function setSyncStatus(msg) {
+        document.getElementById('syncStatus').textContent = msg;
+      }
+
+      function buildCurrentRecord(statusOverride) {
+        const snapshot = {
+          lang: state.lang,
+          preset: state.preset,
+          number: state.number || computeNextQuoteNumber(getHistory()),
+          client: state.client || 'Sin nombre',
+          phone: state.phone || '',
+          date: state.date || new Date().toISOString().slice(0, 10),
+          validDays: state.validDays || 15,
+          subject: state.subject || '',
+          ref: state.ref || '',
+          currency: state.currency,
+          vatMode: state.vatMode,
+          fees: state.fees,
+          exps: state.exps,
+          showExp: state.showExp,
+          included: state.included,
+          excluded: state.excluded,
+          payment: state.payment,
+          banks: {
+            itauUyu: document.getElementById('chkItauUyu').checked,
+            itauUsd: document.getElementById('chkItauUsd').checked,
+            santanderUsd: document.getElementById('chkSantanderUsd').checked
+          }
+        };
+        const gastosTxt = state.showExp && state.exps.length ? state.exps.map((e) => e.desc + ' (' + e.amt + ')').join(' | ') : 'No aplica';
+        return {
+          numero: snapshot.number,
+          fecha: snapshot.date,
+          cliente: snapshot.client,
+          idioma: snapshot.lang.toUpperCase(),
+          plantilla: snapshot.preset,
+          servicio: snapshot.subject,
+          honorarios: state._lastTotalStr || '',
+          iva: snapshot.vatMode,
+          gastos: gastosTxt,
+          estado: statusOverride || 'Enviado',
+          telefono: snapshot.phone,
+          refTrack: state._lastTrackUrl || '',
+          actualizado: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          payload: snapshot
+        };
+      }
+
+      async function pushRecordToCloud(rec, action) {
+        const url = getSyncUrl();
+        const pin = getPinVal();
+        if (!url || !pin) return false;
+        try {
+          setSyncStatus('Sincronizando...');
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(Object.assign({ pin: pin, action: action || 'save' }, rec))
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            setSyncStatus('Nube sincronizada');
+            return true;
+          }
+          setSyncStatus('Error nube: ' + (data && data.error ? data.error : 'PIN/URL'));
+        } catch (_) {
+          setSyncStatus('Sin conexión nube (guardado local)');
+        }
+        return false;
+      }
+
+      async function pullHistoryFromCloud() {
+        const url = getSyncUrl();
+        const pin = getPinVal();
+        if (!url || !pin) {
+          setSyncStatus(url ? 'Falta PIN' : 'Solo local');
+          return;
+        }
+        try {
+          setSyncStatus('Cargando nube...');
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(url + sep + 'pin=' + encodeURIComponent(pin));
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.items)) {
+            const local = getHistory();
+            const map = new Map();
+            local.forEach((it) => map.set(it.numero, it));
+            data.items.forEach((it) => map.set(it.numero, it));
+            const merged = Array.from(map.values()).sort((a, b) => String(b.numero).localeCompare(String(a.numero)));
+            saveHistoryArr(merged);
+            renderHistoryList();
+            setSyncStatus('Nube al día (' + merged.length + ')');
+          }
+        } catch (_) {
+          setSyncStatus('Sin conexión nube');
+        }
+      }
+
+      function saveCurrentToHistory() {
+        const list = getHistory();
+        const existing = list.find((x) => x.numero === state.number);
+        const rec = buildCurrentRecord(existing ? existing.estado : 'Enviado');
+        const idx = list.findIndex((x) => x.numero === rec.numero);
+        if (idx >= 0) list[idx] = rec;
+        else list.unshift(rec);
+        saveHistoryArr(list);
+        renderHistoryList();
+        pushRecordToCloud(rec, 'save');
+      }
+
+      function loadRecordIntoEditor(rec, asDuplicate) {
+        const p = rec.payload;
+        if (!p) return;
+        state.lang = p.lang || 'en';
+        state.preset = p.preset || 'realestate';
+        state.number = asDuplicate ? computeNextQuoteNumber(getHistory()) : (p.number || rec.numero);
+        state.client = asDuplicate ? '' : (p.client || '');
+        state.phone = asDuplicate ? '' : (p.phone || '');
+        state.date = asDuplicate ? new Date().toISOString().slice(0, 10) : (p.date || rec.fecha);
+        state.validDays = p.validDays || 15;
+        state.subject = p.subject || '';
+        state.ref = asDuplicate ? '' : (p.ref || '');
+        state.currency = p.currency || 'USD';
+        state.vatMode = p.vatMode || 'none';
+        state.fees = (p.fees || []).map((x) => ({ desc: x.desc, type: x.type || 'fixed', amt: x.amt }));
+        state.exps = (p.exps || []).map((x) => ({ desc: x.desc, amt: x.amt }));
+        state.showExp = Boolean(p.showExp);
+        state.included = p.included || '';
+        state.excluded = p.excluded || '';
+        state.payment = p.payment || '';
+        if (p.banks) {
+          document.getElementById('chkItauUyu').checked = Boolean(p.banks.itauUyu);
+          document.getElementById('chkItauUsd').checked = Boolean(p.banks.itauUsd);
+          document.getElementById('chkSantanderUsd').checked = Boolean(p.banks.santanderUsd);
+        }
+        syncInputsFromState();
+        renderEditorLists();
+        renderSheet();
+        switchTab('edit');
+      }
+
+      function renderHistoryList() {
+        const wrap = document.getElementById('histList');
+        const list = getHistory();
+        wrap.innerHTML = '';
+        if (!list.length) {
+          wrap.innerHTML = '<div class="hint-box">Todavía no registraste presupuestos. Cuando toques <strong>Registrar en Historial</strong> o <strong>Guardar / Imprimir A4</strong>, cada presupuesto quedará guardado aquí y en tu planilla conectada.</div>';
+          return;
+        }
+        list.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'hist-item';
+          const left = document.createElement('div');
+          const strongTitle = document.createElement('strong');
+          strongTitle.textContent = item.numero + ' · ' + item.cliente;
+          const meta1 = document.createElement('div');
+          meta1.className = 'hist-meta';
+          meta1.textContent = item.fecha + ' · ' + item.idioma + ' · ' + item.honorarios;
+          const meta2 = document.createElement('div');
+          meta2.className = 'hist-meta';
+          meta2.textContent = item.servicio || '';
+          left.append(strongTitle, meta1, meta2);
+
+          const ctrl = document.createElement('div');
+          ctrl.className = 'hist-ctrl';
+
+          const sel = document.createElement('select');
+          ['Enviado', 'Seguimiento', 'Aceptado', 'No avanzó'].forEach((st) => {
+            const opt = document.createElement('option');
+            opt.value = st;
+            opt.textContent = st;
+            if (item.estado === st) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener('change', () => {
+            item.estado = sel.value;
+            item.actualizado = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            list[idx] = item;
+            saveHistoryArr(list);
+            pushRecordToCloud(item, 'status');
+          });
+
+          const btnLoad = document.createElement('button');
+          btnLoad.type = 'button';
+          btnLoad.className = 'btn sm';
+          btnLoad.textContent = 'Abrir';
+          btnLoad.addEventListener('click', () => loadRecordIntoEditor(item, false));
+
+          const btnDup = document.createElement('button');
+          btnDup.type = 'button';
+          btnDup.className = 'btn sm';
+          btnDup.textContent = 'Duplicar';
+          btnDup.addEventListener('click', () => loadRecordIntoEditor(item, true));
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'del-btn';
+          btnDel.title = 'Quitar de este equipo';
+          btnDel.textContent = '×';
+          btnDel.addEventListener('click', () => {
+            list.splice(idx, 1);
+            saveHistoryArr(list);
+            renderHistoryList();
+          });
+
+          ctrl.append(sel, btnLoad, btnDup, btnDel);
+          card.append(left, ctrl);
+          wrap.appendChild(card);
+        });
+      }
+
+      document.getElementById('inSyncUrl').value = getSyncUrl();
+      document.getElementById('saveSyncUrlBtn').addEventListener('click', () => {
+        const val = document.getElementById('inSyncUrl').value.trim();
+        try { localStorage.setItem(SYNC_URL_KEY, val); } catch (_) {}
+        pullHistoryFromCloud();
+      });
+      document.getElementById('clearSyncUrlBtn').addEventListener('click', () => {
+        document.getElementById('inSyncUrl').value = '';
+        try { localStorage.removeItem(SYNC_URL_KEY); } catch (_) {}
+        setSyncStatus('Solo local');
+      });
+      document.getElementById('syncNowBtn').addEventListener('click', pullHistoryFromCloud);
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const list = getHistory();
+        const cols = ['Numero', 'Fecha', 'Cliente', 'Idioma', 'Servicio', 'Honorarios', 'IVA', 'Gastos', 'Estado', 'Telefono', 'Ref_Track'];
+        const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const rows = [cols.join(',')].concat(list.map((r) => [r.numero, r.fecha, r.cliente, r.idioma, r.servicio, r.honorarios, r.iva, r.gastos, r.estado, r.telefono, r.refTrack].map(esc).join(',')));
+        const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Presupuestos_Fabricio_Rivas_' + new Date().toISOString().slice(0, 10) + '.csv';
+        a.click();
+      });
+
       document.getElementById('printBtn').addEventListener('click', () => {
+        saveCurrentToHistory();
         window.print();
       });
-      document.getElementById('resetClientBtn').addEventListener('click', () => {
+
+      document.getElementById('saveHistoryBtn').addEventListener('click', () => {
+        saveCurrentToHistory();
+        const btn = document.getElementById('saveHistoryBtn');
+        const prev = btn.textContent;
+        btn.textContent = 'Registrado';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+      });
+
+      document.getElementById('newQuoteBtn').addEventListener('click', () => {
+        state.number = computeNextQuoteNumber(getHistory());
         state.client = '';
+        state.phone = '';
         state.ref = '';
+        state.date = new Date().toISOString().slice(0, 10);
         syncInputsFromState();
         renderSheet();
-      });
-
-      document.getElementById('copyWaMsgBtn').addEventListener('click', (ev) => {
-        const btn = ev.currentTarget;
-        const msg = I18N[state.lang].waCompanion(state.client, state.subject, state._lastTotalStr, state.validDays, state._lastHasExp);
-        navigator.clipboard.writeText(msg).then(() => {
-          const prev = btn.textContent;
-          btn.textContent = 'Mensaje copiado';
-          btn.classList.add('copied');
-          setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
-        });
-      });
-
-      document.getElementById('copyEmailMsgBtn').addEventListener('click', (ev) => {
-        const btn = ev.currentTarget;
-        const msg = I18N[state.lang].emailCompanion(state.client, state.subject, state._lastTotalStr, state.validDays, state._lastHasExp, state._lastTrackUrl);
-        navigator.clipboard.writeText(msg).then(() => {
-          const prev = btn.textContent;
-          btn.textContent = 'Email copiado';
-          btn.classList.add('copied');
-          setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
-        });
+        switchTab('edit');
       });
 
       applyPreset('realestate', false);
+      renderHistoryList();
+      if (getSyncUrl() && getPinVal()) pullHistoryFromCloud();
     })();
   </script>
 </body>

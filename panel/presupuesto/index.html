@@ -47,6 +47,10 @@
       display: none !important;
     }
 
+    body.locked .app {
+      display: none !important;
+    }
+
     .pin-card {
       width: 100%;
       max-width: 390px;
@@ -842,7 +846,7 @@
     }
   </style>
 </head>
-<body data-mobtab="edit">
+<body class="locked" data-mobtab="edit">
   <div class="pin-gate" id="pinGate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
     <form class="pin-card" id="pinForm">
       <div class="monogram" aria-hidden="true">FR</div>
@@ -1204,22 +1208,33 @@
       const BANK_KEY = 'fr_quote_banks_v2';
       const HIST_KEY = 'fr_quote_history_v2';
       const SYNC_URL_KEY = 'fr_quote_sync_url_v2';
+      const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycby32xnXzttGPfOz84VZj26XVXB6vuGjiUp5W15RwhaatiaT1IrnGndKzSYZ0sSwwSQH3w/exec';
 
       async function hashPin(str) {
         if (window.crypto && window.crypto.subtle && window.TextEncoder) {
           const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
           return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
         }
-        return str === '4926' ? PIN_HASH : '';
+        return '';
       }
 
       const pinGate = document.getElementById('pinGate');
       const pinInput = document.getElementById('pinInput');
       const pinErr = document.getElementById('pinErr');
 
+      function unlockUi() {
+        pinGate.classList.add('hidden');
+        document.body.classList.remove('locked');
+      }
+
+      function lockUi() {
+        pinGate.classList.remove('hidden');
+        document.body.classList.add('locked');
+      }
+
       try {
         if (localStorage.getItem(PIN_OK_KEY) === '1' && localStorage.getItem(PIN_VAL_KEY)) {
-          pinGate.classList.add('hidden');
+          unlockUi();
         }
       } catch (_) {}
 
@@ -1234,7 +1249,7 @@
           } catch (_) {}
           pinErr.textContent = '';
           pinInput.value = '';
-          pinGate.classList.add('hidden');
+          unlockUi();
           pullHistoryFromCloud();
         } else {
           pinErr.textContent = 'PIN incorrecto. Verifica los 4 dígitos.';
@@ -1246,7 +1261,7 @@
           localStorage.removeItem(PIN_OK_KEY);
           localStorage.removeItem(PIN_VAL_KEY);
         } catch (_) {}
-        pinGate.classList.remove('hidden');
+        lockUi();
         pinInput.focus();
       });
 
@@ -2124,7 +2139,13 @@
 
       // Cloud Sync & History
       function getSyncUrl() {
-        try { return localStorage.getItem(SYNC_URL_KEY) || ''; } catch (_) { return ''; }
+        try {
+          const stored = localStorage.getItem(SYNC_URL_KEY);
+          if (stored === 'OFF') return '';
+          return stored || DEFAULT_SYNC_URL;
+        } catch (_) {
+          return DEFAULT_SYNC_URL;
+        }
       }
       function getPinVal() {
         try { return localStorage.getItem(PIN_VAL_KEY) || ''; } catch (_) { return ''; }
@@ -2220,6 +2241,11 @@
             const merged = Array.from(map.values()).sort((a, b) => String(b.numero).localeCompare(String(a.numero)));
             saveHistoryArr(merged);
             renderHistoryList();
+            if (!state.client) {
+              state.number = computeNextQuoteNumber(merged);
+              document.getElementById('inNumber').value = state.number;
+              renderSheet();
+            }
             setSyncStatus('Nube al día (' + merged.length + ')');
           }
         } catch (_) {
@@ -2343,12 +2369,12 @@
       document.getElementById('inSyncUrl').value = getSyncUrl();
       document.getElementById('saveSyncUrlBtn').addEventListener('click', () => {
         const val = document.getElementById('inSyncUrl').value.trim();
-        try { localStorage.setItem(SYNC_URL_KEY, val); } catch (_) {}
+        try { localStorage.setItem(SYNC_URL_KEY, val || DEFAULT_SYNC_URL); } catch (_) {}
         pullHistoryFromCloud();
       });
       document.getElementById('clearSyncUrlBtn').addEventListener('click', () => {
         document.getElementById('inSyncUrl').value = '';
-        try { localStorage.removeItem(SYNC_URL_KEY); } catch (_) {}
+        try { localStorage.setItem(SYNC_URL_KEY, 'OFF'); } catch (_) {}
         setSyncStatus('Solo local');
       });
       document.getElementById('syncNowBtn').addEventListener('click', pullHistoryFromCloud);

@@ -531,12 +531,13 @@
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
           <h1>Generador de Presupuestos · Fabricio Rivas</h1>
-          <p>Paso 1: guarda el documento A4 · Paso 2: adjúntalo en WhatsApp y pega el texto de acompañamiento</p>
+          <p>Paso 1: guarda el documento A4 · Paso 2: adjúntalo en WhatsApp o Email y pega el texto de acompañamiento</p>
         </div>
       </div>
       <div class="top-actions">
         <button type="button" class="btn primary" id="printBtn">Paso 1 · Guardar / Imprimir A4</button>
-        <button type="button" class="btn" id="copyWaMsgBtn">Paso 2 · Copiar texto para acompañar el adjunto</button>
+        <button type="button" class="btn" id="copyWaMsgBtn">Paso 2A · Copiar texto WhatsApp</button>
+        <button type="button" class="btn" id="copyEmailMsgBtn">Paso 2B · Copiar texto Email</button>
         <button type="button" class="btn" id="resetClientBtn">Limpiar cliente</button>
       </div>
     </header>
@@ -756,6 +757,7 @@
 
       const I18N = {
         en: {
+          filePrefix: 'Fee_Quotation_Fabricio_Rivas_',
           docType: 'FEE QUOTATION',
           cred: 'SCJ Reg. 17058/5 · Universidad CLAEH · Member AEU',
           datePrefix: 'Date: ',
@@ -772,10 +774,20 @@
           vatSuffix: '+ 22% VAT',
           total: 'Total Professional Fees',
           waBtn: 'Confirm on WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays) =>
-            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fee: ' + totStr + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.'
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Hello ' + (cli || 'there') + ', attached is your formal quotation from Escribano Público Fabricio Rivas for: ' + subj + '.\n\n• Professional fees: ' + totStr + (hasExp ? ' + third-party registry costs & taxes (detailed in section 2)' : '') + '\n• Validity: ' + valDays + ' days\n\nPlease review the attached document and reply right here if you would like to confirm next steps.',
+          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
+            'Subject: Fee Quotation · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+            'Dear ' + (cli || 'Client') + ',\n\n' +
+            'It was a pleasure meeting with you. Please find attached our formal quotation for: ' + subj + '.\n\n' +
+            'Summary:\n' +
+            '• Professional fees: ' + totStr + (hasExp ? ' + third-party registry costs & taxes (detailed in section 2 of the attached document)' : '') + '\n' +
+            '• Validity: ' + valDays + ' days\n\n' +
+            'If you have any questions or would like to proceed once you make an offer, you can reply to this email or message me on WhatsApp:\n' + trackUrl + '\n\n' +
+            'Warm regards,\nFabricio Rivas · Escribano Público\nSCJ Reg. 17058/5 · Punta del Este, Uruguay'
         },
         es: {
+          filePrefix: 'Presupuesto_Fabricio_Rivas_',
           docType: 'PRESUPUESTO NOTARIAL',
           cred: 'Matrícula SCJ 17058/5 · Universidad CLAEH · Miembro AEU',
           datePrefix: 'Fecha: ',
@@ -792,10 +804,20 @@
           vatSuffix: '+ IVA 22%',
           total: 'Total Honorarios',
           waBtn: 'Confirmar por WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays) =>
-            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios: ' + totStr + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.'
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Hola ' + (cli || '') + ', te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorarios: ' + totStr + (hasExp ? ' + gastos registrales y tributos de terceros (detallados en el punto 2)' : '') + '\n• Validez: ' + valDays + ' días\n\nQuedo a disposición por aquí cuando revises el documento adjunto para confirmar los próximos pasos.',
+          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
+            'Asunto: Presupuesto Notarial · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+            'Hola ' + (cli || '') + ',\n\n' +
+            'Te adjunto el presupuesto formal de Escribano Público Fabricio Rivas para: ' + subj + '.\n\n' +
+            'Resumen:\n' +
+            '• Honorarios: ' + totStr + (hasExp ? ' + gastos registrales y tributos de terceros (detallados en el punto 2 del documento adjunto)' : '') + '\n' +
+            '• Validez: ' + valDays + ' días\n\n' +
+            'Ante cualquier duda o para coordinar los próximos pasos, puedes responder por este medio o escribir por WhatsApp:\n' + trackUrl + '\n\n' +
+            'Saludos cordiales,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguay'
         },
         pt: {
+          filePrefix: 'Orcamento_Fabricio_Rivas_',
           docType: 'ORÇAMENTO NOTARIAL',
           cred: 'Matrícula SCJ 17058/5 · Universidade CLAEH · Membro AEU',
           datePrefix: 'Data: ',
@@ -812,8 +834,17 @@
           vatSuffix: '+ IVA 22%',
           total: 'Total Honorários',
           waBtn: 'Confirmar no WhatsApp · +598 99 431 185',
-          waCompanion: (cli, subj, totStr, valDays) =>
-            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários: ' + totStr + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.'
+          waCompanion: (cli, subj, totStr, valDays, hasExp) =>
+            'Olá ' + (cli || '') + ', segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n• Honorários: ' + totStr + (hasExp ? ' + despesas registrais e tributos de terceiros (detalhados no item 2)' : '') + '\n• Validade: ' + valDays + ' dias\n\nFico à disposição por aqui assim que revisar o documento anexo para confirmar os próximos passos.',
+          emailCompanion: (cli, subj, totStr, valDays, hasExp, trackUrl) =>
+            'Assunto: Orçamento Notarial · ' + subj + ' · Fabricio Rivas, Escribano Público\n\n' +
+            'Olá ' + (cli || '') + ',\n\n' +
+            'Segue em anexo o orçamento formal do Escribano Público Fabricio Rivas para: ' + subj + '.\n\n' +
+            'Resumo:\n' +
+            '• Honorários: ' + totStr + (hasExp ? ' + despesas registrais e tributos de terceiros (detalhados no item 2 do documento anexo)' : '') + '\n' +
+            '• Validade: ' + valDays + ' dias\n\n' +
+            'Em caso de dúvidas ou para avançar nos próximos passos, pode responder a esta mensagem ou falar no WhatsApp:\n' + trackUrl + '\n\n' +
+            'Com os melhores cumprimentos,\nFabricio Rivas · Escribano Público\nMatrícula SCJ 17058/5 · Punta del Este, Uruguai'
         }
       };
 
@@ -1139,6 +1170,7 @@
           const d = document.createElement('div'); d.className = 'bank-line'; d.textContent = getBankText('santanderUsd'); banksEl.appendChild(d);
         }
 
+        const hasExp = Boolean(state.showExp && state.exps.length);
         const slug = (state.ref || state.client || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
         const waHref = 'https://escribanofabriciorivas.com/wa-presupuesto/?lang=' + state.lang + (slug ? '&ref=' + encodeURIComponent(slug) : '');
         const waBtn = document.getElementById('outWaBtn');
@@ -1146,6 +1178,10 @@
         waBtn.textContent = L.waBtn;
         state._lastTotalStr = totalDisplayStr;
         state._lastTrackUrl = waHref;
+        state._lastHasExp = hasExp;
+
+        const cleanCli = (state.client || (state.lang === 'en' ? 'Client' : 'Cliente')).replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || (state.lang === 'en' ? 'Client' : 'Cliente');
+        document.title = L.filePrefix + cleanCli + '_' + (state.date || '');
       }
 
       document.getElementById('editItauUyu').value = customBanks.itauUyu || '';
@@ -1213,11 +1249,7 @@
       });
 
       document.getElementById('printBtn').addEventListener('click', () => {
-        const origTitle = document.title;
-        const cleanCli = (state.client || 'Cliente').replace(/[^a-zA-Z0-9_-]+/g, '_').replace(/^_|_$/g, '').slice(0, 32) || 'Cliente';
-        document.title = 'Presupuesto_Fabricio_Rivas_' + cleanCli + '_' + (state.date || '');
         window.print();
-        setTimeout(() => { document.title = origTitle; }, 600);
       });
       document.getElementById('resetClientBtn').addEventListener('click', () => {
         state.client = '';
@@ -1228,10 +1260,21 @@
 
       document.getElementById('copyWaMsgBtn').addEventListener('click', (ev) => {
         const btn = ev.currentTarget;
-        const msg = I18N[state.lang].waCompanion(state.client, state.subject, state._lastTotalStr, state.validDays);
+        const msg = I18N[state.lang].waCompanion(state.client, state.subject, state._lastTotalStr, state.validDays, state._lastHasExp);
         navigator.clipboard.writeText(msg).then(() => {
           const prev = btn.textContent;
           btn.textContent = 'Mensaje copiado';
+          btn.classList.add('copied');
+          setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
+        });
+      });
+
+      document.getElementById('copyEmailMsgBtn').addEventListener('click', (ev) => {
+        const btn = ev.currentTarget;
+        const msg = I18N[state.lang].emailCompanion(state.client, state.subject, state._lastTotalStr, state.validDays, state._lastHasExp, state._lastTrackUrl);
+        navigator.clipboard.writeText(msg).then(() => {
+          const prev = btn.textContent;
+          btn.textContent = 'Email copiado';
           btn.classList.add('copied');
           setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1500);
         });

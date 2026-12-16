@@ -1093,11 +1093,13 @@
           totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span>' + fmtMoney(total) + '</span></div>';
           totalDisplayStr = fmtMoney(total);
         } else {
+          const baseText = textParts.join(' + ');
+          const textHasVat = /\b(vat|iva)\b/i.test(baseText);
           if (numericSum > 0) {
-            textParts.push(state.vatOn ? fmtMoney(numericSum * 1.22) : fmtMoney(numericSum));
+            textParts.push(state.vatOn && textHasVat ? fmtMoney(numericSum * 1.22) : fmtMoney(numericSum));
           }
           const combined = textParts.join(' + ');
-          const needsVatSuffix = state.vatOn && !/\b(vat|iva)\b/i.test(combined);
+          const needsVatSuffix = state.vatOn && !textHasVat;
           totalDisplayStr = combined + (needsVatSuffix ? ' (' + L.vatSuffix + ')' : '');
           totWrap.innerHTML += '<div class="tot-line grand"><span>' + L.total + '</span><span style="text-align:right;">' + totalDisplayStr + '</span></div>';
         }

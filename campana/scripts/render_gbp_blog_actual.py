@@ -288,12 +288,12 @@ ENTRIES = [
         "slug": "/buying-property-punta-del-este-foreigners-1/",
         "url": "https://escribanofabriciorivas.com/buying-property-punta-del-este-foreigners-1/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_18",
         "plate_kicker": "REAL ESTATE · FOREIGN BUYERS",
-        "plate_title": "Do not wire a deposit\nbefore checking the title",
-        "plate_body": "Your independent Escribano audits ownership, holds notarial custody of the deposit, and prepares local POA overnight.",
+        "plate_title": "Your deposit deserves\na clear title first",
+        "plate_body": "Your independent Escribano audits title, sets notarial custody of the deposit, and prepares local POA next day.",
         "box_kicker": "SOLUTION · +598 99 431 185",
         "box_text": "Read buyer guide in English",
         "gbp_title": "Buying property in Punta del Este safely with an independent Escribano",
-        "gbp_text": "Problem: wiring a 10% reservation deposit on a standard contract in Punta del Este leaves your capital exposed if hidden liens, unpaid municipal taxes, or unrecorded building work appear later.\n\nSolution: in Uruguay, the buyer selects an independent Escribano Público. Fabricio Rivas reviews the reservation draft, arranges notarial custody of the deposit, runs full registry due diligence, and drafts a local POA overnight before your flight home (SCJ 17058/5).\n\nMessage WhatsApp +598 99 431 185.",
+        "gbp_text": "Problem: wiring a 10% reservation deposit on a standard contract in Punta del Este leaves your capital exposed if hidden liens, unpaid municipal taxes, or unrecorded building work appear later.\n\nSolution: in Uruguay, the buyer selects an independent Escribano Público. Fabricio Rivas reviews the reservation draft, arranges notarial custody of the deposit, runs full registry due diligence, and drafts a local POA overnight before your flight home (SCJ 17058/5).\n\nWritten English via WhatsApp +598 99 431 185.",
     },
     {
         "num": 19,
@@ -309,10 +309,101 @@ ENTRIES = [
         "gbp_title": "Comprar imóvel em Punta del Este e assinar procuração em 24 h antes de voltar",
         "gbp_text": "Problema: você escolhe o imóvel em Punta del Este durante uma viagem curta e volta ao Brasil sem deixar a procuração pronta, ficando preso a cartório, Apostila de Haia e prazos curtos de fechamento.\n\nSolução: durante sua estadia em Punta del Este, o Escribano Público Fabricio Rivas revisa o contrato de reserva com custódia notarial do sinal, realiza o estudo completo de títulos e prepara sua procuração local de um dia para o outro (SCJ 17058/5).\n\nAtendimento em português por escrito no WhatsApp +598 99 431 185.",
     },
+    # --- BLOQUE 3: NUEVAS OLA 1 (20 a 25) ---
+    {
+        "num": 20,
+        "ola": 1,
+        "lang": "ES",
+        "cta_label": "Más información",
+        "slug": "/vigencia-sociedad-bcu-punta-del-este/",
+        "url": "https://escribanofabriciorivas.com/vigencia-sociedad-bcu-punta-del-este/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_20",
+        "plate_kicker": "SOCIEDADES Y BCU · PDE",
+        "plate_title": "Tu sociedad pierde fecha\nsi falta vigencia o BCU",
+        "plate_body": "Vigencia societaria y transmisión electrónica al BCU resueltas en Punta del Este con revisión por WhatsApp.",
+        "box_kicker": "SOLUCIÓN · +598 99 431 185",
+        "box_text": "Ver guía BCU y vigencia",
+        "gbp_title": "Transmisión al BCU y vigencia societaria en Punta del Este",
+        "gbp_text": "Problema: tu sociedad tiene una firma bancaria, licitación o compraventa en fecha y aparece pendiente la vigencia societaria, la personería o la transmisión al Banco Central del Uruguay (BCU).\n\nSolución: envías por WhatsApp los datos de tu sociedad y el requisito recibido; el Escribano Público Fabricio Rivas revisa el estado registral, emite el certificado de vigencia y personería y realiza la transmisión electrónica al BCU desde Punta del Este (Matrícula SCJ 17058/5). Antes de firmar, asegura tu operación.\n\nCoordina por WhatsApp al +598 99 431 185.",
+    },
+    {
+        "num": 21,
+        "ola": 1,
+        "lang": "PT",
+        "cta_label": "Saiba mais",
+        "slug": "/certidao-renda-residencia-uruguai/",
+        "url": "https://escribanofabriciorivas.com/certidao-renda-residencia-uruguai/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_21",
+        "plate_kicker": "RESIDÊNCIA E BANCOS · PT",
+        "plate_title": "Seu turno na DNM em risco\npor renda ou domicílio?",
+        "plate_body": "Certidão de renda em Suporte Notarial Eletrônico e certidão de domicílio para DNM e bancos via WhatsApp.",
+        "box_kicker": "SOLUÇÃO · +598 99 431 185",
+        "box_text": "Ver guia de renda e domicílio",
+        "gbp_title": "Certidão notarial de renda e domicílio no Uruguai (DNM e bancos)",
+        "gbp_text": "Problema: você tem data marcada na Migração (DNM) ou em um banco no Uruguai, recebe renda do Brasil e as contas de luz ou água do aluguel seguem no nome do proprietário.\n\nSolução: você envia seus comprovantes de renda, contrato de aluguel e eventual fatura pelo WhatsApp; o Escribano Público Fabricio Rivas revisa o respaldo e emite sua certidão notarial de renda em Suporte Notarial Eletrônico e sua certidão de domicílio em Punta del Este (Matrícula SCJ 17058/5).\n\nAtendimento em português por escrito no WhatsApp +598 99 431 185.",
+    },
+    {
+        "num": 22,
+        "ola": 1,
+        "lang": "EN",
+        "cta_label": "Learn more",
+        "slug": "/power-of-attorney-uruguay/",
+        "url": "https://escribanofabriciorivas.com/power-of-attorney-uruguay/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_22",
+        "plate_kicker": "POWER OF ATTORNEY · URUGUAY",
+        "plate_title": "Your closing is at risk\nwith a generic foreign POA",
+        "plate_body": "Sign a local POA overnight in Punta del Este, or get our Uruguayan draft to sign and apostille in your country.",
+        "box_kicker": "SOLUTION · +598 99 431 185",
+        "box_text": "Read full POA guide",
+        "gbp_title": "Power of Attorney in Uruguay: next-day in PDE or draft from abroad",
+        "gbp_text": "Problem: your property closing, sale, or bank signing in Uruguay approaches while you are flying out or abroad, and a standard foreign Power of Attorney risks rejection at Uruguayan registries or banks.\n\nSolution: in Punta del Este, independent Escribano Público Fabricio Rivas prepares your specific Power of Attorney from one day to the next for scheduled signing. For signings abroad, we send a compliant Uruguayan draft via WhatsApp so you sign locally and obtain the Hague Apostille with clarity (SCJ Reg. 17058/5). Before signing, protect your transaction.\n\nWritten English via WhatsApp +598 99 431 185.",
+    },
+    {
+        "num": 23,
+        "ola": 1,
+        "lang": "PT",
+        "cta_label": "Saiba mais",
+        "slug": "/procuracao-uruguai-punta-del-este/",
+        "url": "https://escribanofabriciorivas.com/procuracao-uruguai-punta-del-este/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_23",
+        "plate_kicker": "PROCURAÇÃO NO URUGUAI · PT",
+        "plate_title": "Seu fechamento atrasa com\nprocuração fora do padrão",
+        "plate_body": "Assine em Punta del Este de um dia para o outro, ou receba minuta uruguaia para cartório e Apostila no Brasil.",
+        "box_kicker": "SOLUÇÃO · +598 99 431 185",
+        "box_text": "Ver guia de procuração",
+        "gbp_title": "Procuração no Uruguai: em 24 h em Punta del Este ou minuta no Brasil",
+        "gbp_text": "Problema: a escritura do seu imóvel, venda ou assinatura bancária no Uruguai tem data definida e uma procuração genérica lavrada fora dos requisitos uruguaios corre risco de recusa em bancos ou registros.\n\nSolução: em Punta del Este, o Escribano Público Fabricio Rivas prepara sua procuração especial de um dia para o outro com horário marcado. Se você assina no Brasil, enviamos a minuta prévia com os requisitos uruguaios pelo WhatsApp para assinar em cartório local e fazer a Apostila de Haia com segurança (Matrícula SCJ 17058/5).\n\nAtendimento em português por escrito no WhatsApp +598 99 431 185.",
+    },
+    {
+        "num": 24,
+        "ola": 1,
+        "lang": "EN",
+        "cta_label": "Learn more",
+        "slug": "/buying-property-uruguay-mortgage/",
+        "url": "https://escribanofabriciorivas.com/buying-property-uruguay-mortgage/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_24",
+        "plate_kicker": "MORTGAGE CLOSING · URUGUAY",
+        "plate_title": "Your mortgage closing\nneeds your own Escribano",
+        "plate_body": "The bank handles its mortgage; your independent Escribano runs title checks and signs your standard purchase deed.",
+        "box_kicker": "SOLUTION · +598 99 431 185",
+        "box_text": "Read mortgage buyer guide",
+        "gbp_title": "Buying property in Uruguay with a mortgage and independent Escribano",
+        "gbp_text": "Problem: when financing a home or apartment in Punta del Este with a Uruguayan bank loan, reservation deadlines and bank appraisal timelines often collide, leaving your reservation deposit exposed.\n\nSolution: in Uruguay, purchase and mortgage are two separate acts signed together at closing. The bank manages its mortgage, while independent Escribano Público Fabricio Rivas reviews your reservation terms, arranges notarial custody of the deposit, audits title, and prepares a standard purchase deed referencing the mortgage without adding a separate loan service (SCJ Reg. 17058/5). Your independent Escribano: your interests protected.\n\nWritten English via WhatsApp +598 99 431 185.",
+    },
+    {
+        "num": 25,
+        "ola": 1,
+        "lang": "EN",
+        "cta_label": "Learn more",
+        "slug": "/proof-of-address-domicile-certificate-uruguay/",
+        "url": "https://escribanofabriciorivas.com/proof-of-address-domicile-certificate-uruguay/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_25",
+        "plate_kicker": "PROOF OF ADDRESS · URUGUAY",
+        "plate_title": "Your bank file stalls on\nlocal proof of address?",
+        "plate_body": "Utility bills still in your landlord's name? We review your lease and issue a notarial domicile certificate.",
+        "box_kicker": "SOLUTION · +598 99 431 185",
+        "box_text": "Read proof of address guide",
+        "gbp_title": "Notarial proof of address and domicile certificate in Uruguay",
+        "gbp_text": "Problem: you are renting in Punta del Este or Maldonado and a Uruguayan bank or public agency requests formal proof of address, while utility bills remain under your landlord's name.\n\nSolution: send your lease agreement, passport, and any available service bill by WhatsApp. Independent Escribano Público Fabricio Rivas reviews the backing records and sworn declaration to issue your official certificado notarial de domicilio in Punta del Este (SCJ Reg. 17058/5).\n\nWritten English via WhatsApp +598 99 431 185.",
+    },
 ]
 
 EXTRA_FORBIDDEN = re.compile(
-    r"\b(escrow|bilingual|english[- ]speaking|public accountant|cpa|before traveling|before the trip|30-year|30 years|30 anos|traba|trabas|trabar|arancel|mailto:|porto seguro|sura|mapfre|sbi|abogado|urgente|urgencias|qué llevar|qué traer|solo ante ti)\b",
+    r"\b(escrow|bilingual|english[- ]speaking|public accountant|cpa|before traveling|before the trip|30-year|30 years|30 anos|traba|trabas|trabar|arancel|mailto:|porto seguro|sura|mapfre|sbi|abogado|urgente|urgencias|qué llevar|qué traer|solo ante ti|do not|don't|stop|extravío|extravio)\b",
     re.IGNORECASE,
 )
 
@@ -329,10 +420,10 @@ def validate_entries():
                 assert not re.search(r"\b[a-záéíóúüñ]+mente\b", val, re.I), f"-mente in #{e['num']} {field}: {val}"
             m = EXTRA_FORBIDDEN.findall(val)
             assert not m, f"Forbidden term {m} in #{e['num']} {field}"
-    print("ALL 19 ENTRIES PASSED LINT & BRAND LOCKS (0 ERRORS)")
+    print(f"ALL {len(ENTRIES)} ENTRIES PASSED LINT & BRAND LOCKS (0 ERRORS)")
 
 
-def render_one(entry: dict, logo_s: Image.Image, wm_s: Image.Image):
+def render_one(entry: dict, total_entries: int, logo_s: Image.Image, wm_s: Image.Image):
     bg = C_CARBON if entry["num"] % 2 == 1 else C_BRONZE
     g_w, g_h = 700, 700
     g = Image.new("RGBA", (g_w, g_h), bg + (255,))
@@ -341,7 +432,7 @@ def render_one(entry: dict, logo_s: Image.Image, wm_s: Image.Image):
     dg.rectangle([(24, 24), (g_w - 24, g_h - 24)], outline=C_GOLD_BORDER, width=1)
     g.paste(logo_s, (52, 46), logo_s)
 
-    badge_txt = f"{entry['num']:02d} / 19 · {entry['lang']}"
+    badge_txt = f"{entry['num']:02d} / {total_entries} · {entry['lang']}"
     f_pill = get_font(15, "demibold")
     bw = int(dg.textlength(badge_txt, font=f_pill)) + 28
     bx1 = g_w - 52 - bw
@@ -367,7 +458,10 @@ def render_one(entry: dict, logo_s: Image.Image, wm_s: Image.Image):
 
     dg.rounded_rectangle([(52, 464), (648, 566)], radius=14, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
     draw_tracked(dg, (74, 482), entry["box_kicker"], get_font(14, "demibold"), C_GOLD_LIGHT, tracking=1.8)
-    dg.text((74, 514), entry["box_text"], font=get_font(23, "medium"), fill=C_WHITE)
+    f_box = get_font(23, "medium")
+    box_w = dg.textlength(entry["box_text"], font=f_box)
+    assert box_w <= 520, f"Box text collides with chevron on gbp_blog_{entry['num']:02d}: width={box_w:.1f}"
+    dg.text((74, 514), entry["box_text"], font=f_box, fill=C_WHITE)
     dg.line([(610, 517), (620, 526), (610, 535)], fill=C_GOLD_LIGHT, width=3)
 
     dg.line([(52, 592), (648, 592)], fill=C_GOLD_BORDER, width=1)
@@ -388,7 +482,8 @@ if __name__ == "__main__":
     validate_entries()
     logo_s = load_logo(target_height=36)
     wm_s = make_watermark(size=280)
+    total = len(ENTRIES)
     for e in ENTRIES:
-        render_one(e, logo_s, wm_s)
+        render_one(e, total, logo_s, wm_s)
     json.dump(ENTRIES, open(os.path.join(OUT_DIR, "entries.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-    print("ALL 19 GBP BLOG PLATES + ENTRIES.JSON READY")
+    print(f"ALL {total} GBP BLOG PLATES + ENTRIES.JSON READY")

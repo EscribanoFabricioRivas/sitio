@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Placas GBP Problema → Solución (19 Notas del Blog) | Fabricio Rivas</title>
+  <title>Placas GBP Problema → Solución (25 Notas Vivas) | Fabricio Rivas</title>
   <style>
     :root {
       --bg: #10100f;
@@ -165,6 +165,198 @@
       border-color: var(--gold);
     }
 
+    .filter-btn[data-filter="OLA1"] {
+      border-color: var(--border-strong);
+      color: var(--gold-light);
+    }
+
+    .filter-btn[data-filter="OLA1"].active {
+      background: var(--gold);
+      color: #10100f;
+      border-color: var(--gold);
+    }
+
+    .gbp-profile-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .gbp-profile-panel summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(155deg, var(--surface), var(--surface-alt));
+    }
+
+    .gbp-profile-panel summary::-webkit-details-marker { display: none; }
+
+    .gbp-panel-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gbp-panel-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gbp-chevron {
+      color: var(--gold-light);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .gbp-profile-panel[open] .gbp-chevron {
+      transform: rotate(90deg);
+    }
+
+    .gbp-panel-body {
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 18px;
+    }
+
+    .profile-box {
+      background: #12110f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-box h3 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--gold-light);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .profile-desc {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .anti-dup-note {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--muted);
+    }
+
+    .services-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .service-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-text {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--muted);
+    }
+
+    .service-text strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .service-tier {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 3px;
+    }
+
+    .btn-mini {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-mini.copied {
+      background: var(--ok);
+      color: #0e1912;
+      border-color: var(--ok);
+    }
+
+    .card.ola1 {
+      border-color: var(--border-strong);
+      border-top: 2px solid var(--gold);
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge-ola1 {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: #10100f;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
     .status-pill {
       font-size: 13px;
       font-weight: 600;
@@ -314,6 +506,7 @@
 
     @media (max-width: 960px) {
       .guide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gbp-panel-body { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -329,8 +522,8 @@
       <div class="brand">
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
-          <h1>Placas Cuadradas GBP · Problema → Solución (19 Notas Vivas)</h1>
-          <p class="sub">Formato 700×700 px · Ordenadas con Certificaciones Rápidas arriba (01 a 11) primero · Botón “Más información / Learn more / Saiba mais”</p>
+          <h1>Placas Cuadradas GBP · Problema → Solución (25 Notas Vivas)</h1>
+          <p class="sub">Formato 700×700 px · Fuente única oficial para Google Maps (01–19 previas + 20–25 Nuevas Ola 1) · Botón “Más información / Learn more / Saiba mais”</p>
         </div>
       </div>
       <a class="btn" href="/panel/mapa-intro/">Ver presentación iPad</a>
@@ -356,18 +549,44 @@
       </article>
     </section>
 
+    <details class="gbp-profile-panel">
+      <summary>
+        <div class="gbp-panel-head">
+          <span class="guide-kicker">FICHA GOOGLE MAPS · 1 CLIC</span>
+          <span class="gbp-panel-title">Ficha Google Maps: Servicios y Descripción</span>
+        </div>
+        <span class="gbp-chevron" aria-hidden="true">›</span>
+      </summary>
+      <div class="gbp-panel-body">
+        <div class="profile-box">
+          <h3>Descripción Oficial del Estudio (728 / 750 caracteres)</h3>
+          <p class="profile-desc" id="gbpDescText">Escribano Público independiente en Punta del Este y Maldonado (Matrícula SCJ 17058/5). Certificación de firma en el día, carta poder vehicular (UY, AR, BR), DDJJ de posesión de auto o moto y compraventa automotor con título anterior. Certificados de ingresos (Soporte Notarial Electrónico), domicilio, vigencia societaria, transmisiones al BCU, BPS, DGI, INAC, testimonios de partidas apostilladas y permisos de menor uruguayo. Poderes de un día para otro en Punta del Este o borrador para firmar y apostillar en el exterior. Compraventa inmobiliaria, estudio de títulos y custodia notarial de la seña. Coordinación por WhatsApp (+598 99 431 185) y firma con cita previa. Atención en inglés y portugués por escrito vía WhatsApp.</p>
+          <button type="button" class="btn primary" id="copyGbpDescBtn">Copiar Descripción (728 caracteres)</button>
+          <p class="anti-dup-note"><strong>Dirección física real (cargar solo en el campo Dirección de Maps, fuera del texto promocional):</strong> ARTOWER, Francisco Salazar y Chiverta, Punta del Este.<br /><strong>Credenciales factuales:</strong> egresado de Universidad CLAEH · miembro de la AEU · Matrícula SCJ 17058/5 · cero correo público en la ficha.<br /><strong>Control anti-duplicación:</strong> este panel es la fuente única oficial para Google Business Profile. Las 15 placas previas de la carpeta gbp_15_temporada quedan obsoletas y no se suben.</p>
+        </div>
+        <div class="profile-box">
+          <div class="services-head">
+            <h3>13 Servicios Oficiales Ordenados por Caja</h3>
+            <button type="button" class="btn-mini" id="copyAllServicesBtn">Copiar lista completa (13)</button>
+          </div>
+          <div class="services-list" id="gbpServicesList"></div>
+        </div>
+      </div>
+    </details>
+
     <div class="toolbar">
       <div class="filters">
-        <button type="button" class="filter-btn active" data-lang="ALL">Todas (19)</button>
-        <button type="button" class="filter-btn" data-lang="ES">Español (14)</button>
-        <button type="button" class="filter-btn" data-lang="EN">English (3)</button>
-        <button type="button" class="filter-btn" data-lang="PT">Português (2)</button>
+        <button type="button" class="filter-btn active" data-filter="ALL">Todas (25)</button>
+        <button type="button" class="filter-btn" data-filter="OLA1">Nuevas Ola 1 (6)</button>
+        <button type="button" class="filter-btn" data-filter="ES">Español (15)</button>
+        <button type="button" class="filter-btn" data-filter="EN">English (6)</button>
+        <button type="button" class="filter-btn" data-filter="PT">Português (4)</button>
       </div>
-      <div class="status-pill" id="doneCounter">Publicadas en GBP: 0 / 19</div>
+      <div class="status-pill" id="doneCounter">Publicadas en GBP: 0 / 25</div>
     </div>
 
     <main class="grid" id="cardsGrid">
-      <p style="color:#a59f93;">Cargando las 19 placas cuadradas…</p>
+      <p style="color:#a59f93;">Cargando las 25 placas cuadradas…</p>
     </main>
   </div>
 
@@ -378,7 +597,75 @@
       try { doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
 
       let allEntries = [];
-      let currentLang = 'ALL';
+      let currentFilter = 'ALL';
+
+      const GBP_SERVICES = [
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Certificado notarial de ingresos (Migración y bancos)',
+          desc: 'Acreditación de medios de vida para Migración, bancos o alquileres con revisión previa por WhatsApp y opción en Soporte Notarial Electrónico.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Certificación de firma en el día',
+          desc: 'Firma presencial a coordinar en Punta del Este y Maldonado para formularios bancarios, contratos, autorizaciones y declaraciones.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Carta poder vehicular en el día (UY, AR, BR)',
+          desc: 'Autorización notarial para conducir o cruzar frontera con vehículo a otro nombre enviando foto de libreta y documento por WhatsApp.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Certificado notarial de domicilio',
+          desc: 'Acreditación de domicilio en Punta del Este y Maldonado para bancos, Migración o garantías con alquiler, factura si tiene y DDJJ.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Transmisiones al BCU y vigencia societaria',
+          desc: 'Certificados de vigencia, personería jurídica y transmisiones electrónicas al Banco Central del Uruguay desde Punta del Este.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'DDJJ de posesión de auto o moto',
+          desc: 'Declaración jurada con firma certificada para retirar vehículo retenido por circular sin chapa o sin libreta a tu nombre, o pérdida de matrícula.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Certificados notariales BPS, DGI, VUCE e INAC',
+          desc: 'Certificaciones empresariales, vigencia y habilitaciones comerciales sin demoras ni rechazos en ventanilla.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Testimonio por exhibición de partidas apostilladas',
+          desc: 'Emisión en 24 a 48 horas exhibiendo el original físico apostillado en Punta del Este.'
+        },
+        {
+          tier: 'Bloque 1 · Certificaciones rápidas',
+          name: 'Permiso de viaje para menor uruguayo',
+          desc: 'Autorización para menor uruguayo con revisión previa de partida de nacimiento y documentos de ambos padres y del acompañante.'
+        },
+        {
+          tier: 'Bloque 2 · Real Estate, Poderes y Automotor',
+          name: 'Compraventa de inmuebles y estudio de títulos',
+          desc: 'Revisión de boleto de reserva, custodia notarial de la seña, estudio completo de títulos y escritura en Punta del Este y Maldonado.'
+        },
+        {
+          tier: 'Bloque 2 · Real Estate, Poderes y Automotor',
+          name: 'Compraventa inmobiliaria con hipoteca bancaria',
+          desc: 'Compraventa notarial normal y coordinación de firma en simultáneo con la hipoteca otorgada por el banco.'
+        },
+        {
+          tier: 'Bloque 2 · Real Estate, Poderes y Automotor',
+          name: 'Poder notarial en Punta del Este o desde el exterior',
+          desc: 'Firma local de un día para otro en Punta del Este, o envío de borrador previo con requisitos uruguayos para firmar en origen y apostillar.'
+        },
+        {
+          tier: 'Bloque 2 · Real Estate, Poderes y Automotor',
+          name: 'Compraventa y título de automotor',
+          desc: 'Transferencia notarial de vehículos que ya cuentan con título de propiedad anterior en Maldonado y Punta del Este.'
+        }
+      ];
 
       function saveDone() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(doneMap)); } catch (e) {}
@@ -401,24 +688,69 @@
         });
       }
 
+      function renderProfilePanel() {
+        const descBtn = document.getElementById('copyGbpDescBtn');
+        const descEl = document.getElementById('gbpDescText');
+        descBtn.addEventListener('click', () => copyText(descEl.textContent.trim(), descBtn));
+
+        const listEl = document.getElementById('gbpServicesList');
+        listEl.innerHTML = '';
+        GBP_SERVICES.forEach((svc) => {
+          const row = document.createElement('div');
+          row.className = 'service-item';
+          row.innerHTML = `
+            <div class="service-text">
+              <span class="service-tier">${svc.tier}</span>
+              <strong>${svc.name}</strong>
+              <span>${svc.desc}</span>
+            </div>
+            <button type="button" class="btn-mini">Copiar</button>
+          `;
+          row.querySelector('button').addEventListener('click', (ev) => {
+            copyText(svc.name + '\n' + svc.desc, ev.currentTarget);
+          });
+          listEl.appendChild(row);
+        });
+
+        const copyAllBtn = document.getElementById('copyAllServicesBtn');
+        copyAllBtn.addEventListener('click', () => {
+          const allText = GBP_SERVICES.map((s, idx) => `${idx + 1}. ${s.name}: ${s.desc}`).join('\n');
+          copyText(allText, copyAllBtn);
+        });
+      }
+
+      function isOla1(e) {
+        return e.ola === 1 || Number(e.num) >= 20;
+      }
+
       function render() {
         const grid = document.getElementById('cardsGrid');
-        const list = currentLang === 'ALL' ? allEntries : allEntries.filter((e) => e.lang === currentLang);
+        const list = currentFilter === 'ALL'
+          ? allEntries
+          : currentFilter === 'OLA1'
+            ? allEntries.filter(isOla1)
+            : allEntries.filter((e) => e.lang === currentFilter);
         grid.innerHTML = '';
 
+        const total = allEntries.length;
         list.forEach((e) => {
           const isDone = Boolean(doneMap[e.num]);
+          const ola1 = isOla1(e);
           const card = document.createElement('article');
-          card.className = 'card' + (isDone ? ' done' : '');
+          card.className = 'card' + (ola1 ? ' ola1' : '') + (isDone ? ' done' : '');
 
           const fname = 'gbp_blog_' + String(e.num).padStart(2, '0') + '.jpg';
+          const olaPill = ola1 ? '<span class="badge-ola1">NUEVA · OLA 1</span>' : '';
           card.innerHTML = `
             <div class="img-wrap">
-              <img src="${e.image}?v=20261216b" alt="${e.gbp_title}" loading="lazy" />
+              <img src="${e.image}?v=20261217a" alt="${e.gbp_title}" loading="lazy" />
             </div>
             <div class="card-body">
               <div class="meta-row">
-                <span class="badge">${String(e.num).padStart(2, '0')} / 19 · ${e.lang}</span>
+                <div class="badge-group">
+                  <span class="badge">${String(e.num).padStart(2, '0')} / ${total} · ${e.lang}</span>
+                  ${olaPill}
+                </div>
                 <label class="done-check">
                   <input type="checkbox" ${isDone ? 'checked' : ''} data-num="${e.num}" />
                   Ya subida a GBP
@@ -430,7 +762,7 @@
               <div class="actions">
                 <button type="button" class="btn primary" data-copy-text="${e.num}">Copiar Copy GBP</button>
                 <button type="button" class="btn" data-copy-url="${e.num}">Copiar URL</button>
-                <a class="btn" href="${e.image}?v=20261216b" download="${fname}">Descargar JPG 700×700</a>
+                <a class="btn" href="${e.image}?v=20261217a" download="${fname}">Descargar JPG 700×700</a>
                 <a class="btn" href="${e.url}" target="_blank" rel="noopener">Ver nota viva ↗</a>
               </div>
             </div>
@@ -459,12 +791,14 @@
         btn.addEventListener('click', () => {
           document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
           btn.classList.add('active');
-          currentLang = btn.dataset.lang;
+          currentFilter = btn.dataset.filter;
           render();
         });
       });
 
-      fetch('/campana/gbp_blog_actual/entries.json?v=20261216b')
+      renderProfilePanel();
+
+      fetch('/campana/gbp_blog_actual/entries.json?v=20261217a')
         .then((r) => r.json())
         .then((data) => {
           allEntries = data;

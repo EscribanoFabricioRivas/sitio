@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Placas GBP Problema → Solución (25 Notas Vivas) | Fabricio Rivas</title>
+  <title>Placas GBP Problema → Solución (26 Notas Vivas) | Fabricio Rivas</title>
   <style>
     :root {
       --bg: #10100f;
@@ -522,8 +522,8 @@
       <div class="brand">
         <div class="monogram" aria-hidden="true">FR</div>
         <div>
-          <h1>Placas Cuadradas GBP · Problema → Solución (25 Notas Vivas)</h1>
-          <p class="sub">Formato 700×700 px · Fuente única oficial para Google Maps (01–19 previas + 20–25 Nuevas Ola 1) · Botón “Más información / Learn more / Saiba mais”</p>
+          <h1>Placas Cuadradas GBP · Problema → Solución (26 Notas Vivas)</h1>
+          <p class="sub">Formato 700×700 px · Fuente única oficial para Google Maps (01–19 previas + 20–26 Nuevas Ola 1) · Botón “Más información / Learn more / Saiba mais”</p>
         </div>
       </div>
       <a class="btn" href="/panel/mapa-intro/">Ver presentación iPad</a>
@@ -576,17 +576,17 @@
 
     <div class="toolbar">
       <div class="filters">
-        <button type="button" class="filter-btn active" data-filter="ALL">Todas (25)</button>
-        <button type="button" class="filter-btn" data-filter="OLA1">Nuevas Ola 1 (6)</button>
-        <button type="button" class="filter-btn" data-filter="ES">Español (15)</button>
+        <button type="button" class="filter-btn active" data-filter="ALL">Todas (26)</button>
+        <button type="button" class="filter-btn" data-filter="OLA1">Nuevas Ola 1 (7)</button>
+        <button type="button" class="filter-btn" data-filter="ES">Español (16)</button>
         <button type="button" class="filter-btn" data-filter="EN">English (6)</button>
         <button type="button" class="filter-btn" data-filter="PT">Português (4)</button>
       </div>
-      <div class="status-pill" id="doneCounter">Publicadas en GBP: 0 / 25</div>
+      <div class="status-pill" id="doneCounter">Publicadas en GBP: 0 / 26</div>
     </div>
 
     <main class="grid" id="cardsGrid">
-      <p style="color:#a59f93;">Cargando las 25 placas cuadradas…</p>
+      <p style="color:#a59f93;">Cargando las 26 placas cuadradas…</p>
     </main>
   </div>
 
@@ -743,7 +743,7 @@
           const olaPill = ola1 ? '<span class="badge-ola1">NUEVA · OLA 1</span>' : '';
           card.innerHTML = `
             <div class="img-wrap">
-              <img src="${e.image}?v=20261217a" alt="${e.gbp_title}" loading="lazy" />
+              <img src="${e.image}?v=20261220a" alt="${e.gbp_title}" loading="lazy" />
             </div>
             <div class="card-body">
               <div class="meta-row">
@@ -762,7 +762,7 @@
               <div class="actions">
                 <button type="button" class="btn primary" data-copy-text="${e.num}">Copiar Copy GBP</button>
                 <button type="button" class="btn" data-copy-url="${e.num}">Copiar URL</button>
-                <a class="btn" href="${e.image}?v=20261217a" download="${fname}">Descargar JPG 700×700</a>
+                <a class="btn" href="${e.image}?v=20261220a" download="${fname}">Descargar JPG 700×700</a>
                 <a class="btn" href="${e.url}" target="_blank" rel="noopener">Ver nota viva ↗</a>
               </div>
             </div>
@@ -798,7 +798,7 @@
 
       renderProfilePanel();
 
-      fetch('/campana/gbp_blog_actual/entries.json?v=20261217a')
+      fetch('/campana/gbp_blog_actual/entries.json?v=20261220a')
         .then((r) => r.json())
         .then((data) => {
           allEntries = data;

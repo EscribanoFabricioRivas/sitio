@@ -76,6 +76,13 @@ PLATES = [
         "subtitle": "Formal proof of address for Uruguayan banks and agencies without utility bills.",
         "footer": "Independent Escribano Público Fabricio Rivas · SCJ 17058/5 · Uruguay",
     },
+    {
+        "file": "turistico-ley20352-es-1200x630.jpg",
+        "kicker": "CERTIFICACIÓN NOTARIAL · LEY 20.352",
+        "title": "Certificación notarial para alquiler turístico",
+        "subtitle": "Formularios del Registro de Turismo en Punta del Este y Maldonado.",
+        "footer": "Escribano Público Fabricio Rivas · SCJ 17058/5 · Punta del Este, Uruguay",
+    },
 ]
 
 

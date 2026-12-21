@@ -400,6 +400,21 @@ ENTRIES = [
         "gbp_title": "Notarial proof of address and domicile certificate in Uruguay",
         "gbp_text": "Problem: you are renting in Punta del Este or Maldonado and a Uruguayan bank or public agency requests formal proof of address, while utility bills remain under your landlord's name.\n\nSolution: send your lease agreement, passport, and any available service bill by WhatsApp. Independent Escribano Público Fabricio Rivas reviews the backing records and sworn declaration to issue your official certificado notarial de domicilio in Punta del Este (SCJ Reg. 17058/5).\n\nWritten English via WhatsApp +598 99 431 185.",
     },
+    {
+        "num": 26,
+        "ola": 1,
+        "lang": "ES",
+        "cta_label": "Más información",
+        "slug": "/certificacion-notarial-inmuebles-uso-turistico/",
+        "url": "https://escribanofabriciorivas.com/certificacion-notarial-inmuebles-uso-turistico/?utm_source=gbp&utm_medium=organic&utm_campaign=gbp_blog_26",
+        "plate_kicker": "LEY 20.352 · PUNTA DEL ESTE",
+        "plate_title": "Certificación notarial\npara alquiler turístico",
+        "plate_body": "180 días para regularizar inmuebles de uso turístico. Certificación notarial de formularios en Maldonado.",
+        "box_kicker": "SOLUCIÓN · +598 99 431 185",
+        "box_text": "Coordina tu certificación",
+        "gbp_title": "Certificación notarial alquiler turístico (Ley 20.352) · Maldonado",
+        "gbp_text": "Problema: Si administras o alquilas un inmueble de uso turístico en Punta del Este o Maldonado, el decreto de la Ley 20.352 (firmado el 16 de diciembre de 2026, vigente desde su publicación en el Diario Oficial) exige inscripción en el Registro de Prestadores de Servicios Turísticos (180 días corridos para regularizar quienes ya operan y registro previo para nuevas unidades), exhibir el número de registro en plataformas y presentar formularios con certificación notarial obligatoria.\n\nSolución: En el estudio realizamos la certificación notarial de cada formulario para inmobiliarias, administradores y propietarios en Punta del Este y Maldonado. Atención directa en Punta del Este, también con coordinación previa a distancia.\n\nEnvía por WhatsApp al +598 99 431 185 la localidad del inmueble y si figura a nombre de persona física o sociedad para coordinar tu certificación.\n\nFabricio Rivas · Escribano Público · Matrícula SCJ 17058/5",
+    },
 ]
 
 EXTRA_FORBIDDEN = re.compile(

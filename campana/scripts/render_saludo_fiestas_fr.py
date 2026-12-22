@@ -4,7 +4,7 @@
 Generador oficial del Pack Saludo de Fiestas y Fin de Año (2026 -> 2027) · Fabricio Rivas
 Destino: sitio/campana/tanda_9_saludo_fiestas_es/
 - Carrusel 4:5 (0.jpg .. 3.jpg): matrices 3A -> 3B -> 3A -> 2 (Retrato)
-- Reel 9:16 (reel.mp4, 11.0s, 3 escenas Carbón <-> Bronce <-> Retrato + Audio V4 instrumental)
+- Reel 9:16 (reel.mp4, 28.0s, 4 escenas con crossfade, tipeo vivo + cursor dorado, rostro centrado + Audio V4 + locución oficial)
 - Story 9:16 (story_sticker_1080x1920.jpg)
 - Estado de WhatsApp 9:16 (whatsapp_status_1080x1920.jpg)
 - Placa única 4:5 para reenvío 1 a 1 por WhatsApp (whatsapp_saludo_1080x1350.jpg)
@@ -25,9 +25,10 @@ OUT_DIR = os.path.join(SITIO_DIR, "campana", "tanda_9_saludo_fiestas_es")
 LOGO_PATH = os.path.join(SITIO_DIR, "images", "fr logo transparente fondo dorado FR escribano fabricio rivas.png")
 PORTRAIT_PATH = os.path.join(SITIO_DIR, "images", "fabricio-real-estate.webp")
 AUDIO_INS = os.path.join(SITIO_DIR, "campana", "musica_fabricio", "v4_cafe_del_mar_rhodes_sax_instrumental.mp3")
+AUDIO_VO = os.path.join(SITIO_DIR, "campana", "musica_fabricio", "locucion_tomas_ar.mp3")
 FONT_PATH = "/System/Library/Fonts/Avenir Next.ttc"
 
-for req in (LOGO_PATH, PORTRAIT_PATH, AUDIO_INS, FONT_PATH):
+for req in (LOGO_PATH, PORTRAIT_PATH, AUDIO_INS, AUDIO_VO, FONT_PATH):
     assert os.path.exists(req), f"Falta activo requerido: {req}"
 
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -242,7 +243,64 @@ def render_4x5_portrait_card(out_path, bg_color, badge_num, kicker, headline, bo
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
-def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, box_kicker, box_text, logo, wm, portrait=None):
+def draw_typed_lines(
+    draw: ImageDraw.ImageDraw,
+    wrapped_lines: list[str],
+    chars_to_show: int,
+    start_x: int,
+    start_y: int,
+    font: ImageFont.FreeTypeFont,
+    fill,
+    line_h: int,
+    show_cursor: bool = False,
+    align: str = "left",
+    center_x: int = 500,
+):
+    """Dibuja texto pre-envuelto caracter por caracter sin saltos de línea + cursor vertical dorado."""
+    if chars_to_show <= 0 and not show_cursor:
+        return
+    remaining = max(0, chars_to_show)
+    cursor_x, cursor_y = start_x, start_y
+    if align == "center":
+        cursor_x = center_x
+
+    last_drawn_y = start_y
+    for idx, ln in enumerate(wrapped_lines):
+        y = start_y + idx * line_h
+        full_w = draw.textlength(ln, font=font) if align == "center" else 0
+        line_x = int(round(center_x - full_w / 2)) if align == "center" else start_x
+        if remaining <= 0:
+            break
+        if remaining >= len(ln):
+            shown = ln
+            remaining -= len(ln)
+            # Consume logical space/newline separator between wrapped lines
+            if remaining > 0:
+                remaining -= 1
+        else:
+            shown = ln[:remaining]
+            remaining = 0
+        if shown:
+            draw.text((line_x, y), shown, font=font, fill=fill)
+            shown_w = draw.textlength(shown, font=font)
+            cursor_x = int(round(line_x + shown_w + 4))
+            cursor_y = y
+            last_drawn_y = y
+        else:
+            cursor_x = line_x
+            cursor_y = y
+            last_drawn_y = y
+
+    if show_cursor:
+        cur_h = int(font.size * 0.92)
+        cur_y1 = cursor_y + int(font.size * 0.14)
+        cur_y2 = cur_y1 + cur_h
+        draw.rectangle([(cursor_x, cur_y1), (cursor_x + 3, cur_y2)], fill=C_GOLD_LIGHT)
+    return last_drawn_y
+
+
+def draw_9x16_scene_base(bg_color, kicker, headline, box_kicker, box_text, logo, wm):
+    """Base estática de escenas 1..3 (Carbón/Bronce) dentro de zona segura x=64..936, y=304..1436."""
     W, H = 1080, 1920
     canvas = Image.new("RGBA", (W, H), bg_color + (255,))
     canvas.paste(wm, ((W - wm.size[0]) // 2, 660), wm)
@@ -251,61 +309,25 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
     canvas.paste(logo, (92, 330), logo)
     draw_tracked(draw, (92, 420), kicker, get_font(24, "demibold"), C_GOLD, tracking=2.0)
 
-    if portrait is not None:
-        pw, ph = portrait.size
-        canvas.paste(portrait, (912 - pw, 1280 - ph), portrait)
-        draw = ImageDraw.Draw(canvas, "RGBA")
-        f_h = get_font(58, "demibold")
-        y = 466
-        for ln in wrap_lines(draw, "\n".join(headline), f_h, 480):
-            draw.text((92, y), ln, font=f_h, fill=C_WHITE)
-            y += 68
-        y += 14
-        draw.line([(92, y), (192, y)], fill=C_GOLD, width=3)
-        f_b = get_font(38, "regular")
-        wrapped_full = wrap_lines(draw, full_body, f_b, 450)
-        ty = y + 28
-        remaining = max(0, words_to_show)
-        for ln in wrapped_full:
-            if remaining <= 0:
-                break
-            ln_words = ln.split(" ")
-            take = ln_words[:remaining]
-            draw.text((92, ty), " ".join(take), font=f_b, fill=C_PEARL)
-            remaining -= len(take)
-            ty += 50
-        assert ty <= 1250, f"Reel portrait overflow: ty={ty}"
-    else:
-        f_h = get_font(68, "demibold")
-        y = 460
-        for ln in wrap_lines(draw, "\n".join(headline), f_h, 812):
-            draw.text((92, y), ln, font=f_h, fill=C_WHITE)
-            y += 78
-        y += 14
-        draw.line([(92, y), (208, y)], fill=C_GOLD, width=3)
-        f_b = get_font(42, "regular")
-        wrapped_full = wrap_lines(draw, full_body, f_b, 808)
-        ty = y + 28
-        full_end_y = ty + len(wrapped_full) * 54
-        assert full_end_y <= 1020, f"Reel body overflow: full_end_y={full_end_y}"
-        remaining = max(0, words_to_show)
-        for ln in wrapped_full:
-            if remaining <= 0:
-                break
-            ln_words = ln.split(" ")
-            take = ln_words[:remaining]
-            draw.text((92, ty), " ".join(take), font=f_b, fill=C_PEARL)
-            remaining -= len(take)
-            ty += 54
-        box_y1, box_y2 = 1036, 1252
-        draw.rounded_rectangle([(92, box_y1), (904, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
-        draw_tracked(draw, (124, box_y1 + 24), box_kicker, get_font(22, "demibold"), C_GOLD_LIGHT, tracking=2.0)
-        f_bt = get_font(34, "medium")
-        by = box_y1 + 66
-        for ln in wrap_lines(draw, box_text, f_bt, 752):
-            draw.text((124, by), ln, font=f_bt, fill=C_WHITE)
-            by += 44
-        assert by <= 1236, f"Reel box overflow: by={by}"
+    f_h = get_font(64, "demibold") if len(headline) <= 2 else get_font(58, "demibold")
+    h_lh = 76 if len(headline) <= 2 else 68
+    y = 462
+    for ln in wrap_lines(draw, "\n".join(headline), f_h, 812):
+        draw.text((92, y), ln, font=f_h, fill=C_WHITE)
+        y += h_lh
+    y += 14
+    draw.line([(92, y), (208, y)], fill=C_GOLD, width=3)
+    body_start_y = y + 32
+
+    box_y1, box_y2 = 1036, 1252
+    draw.rounded_rectangle([(92, box_y1), (904, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
+    draw_tracked(draw, (124, box_y1 + 24), box_kicker, get_font(22, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+    f_bt = get_font(34, "medium")
+    by = box_y1 + 66
+    for ln in wrap_lines(draw, box_text, f_bt, 752):
+        draw.text((124, by), ln, font=f_bt, fill=C_WHITE)
+        by += 44
+    assert by <= 1236, f"Reel box overflow: by={by}"
 
     draw.line([(92, 1288), (904, 1288)], fill=C_GOLD_BORDER, width=1)
     draw.text((92, 1306), "Fabricio Rivas · Escribano Público", font=get_font(31, "medium"), fill=C_WHITE)
@@ -313,48 +335,214 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
     sub_txt = "SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185"
     assert 92 + draw.textlength(sub_txt, font=f_sub) <= 912, "Reel footer sub overflow"
     draw.text((92, 1350), sub_txt, font=f_sub, fill=C_MUTED)
+    return canvas.convert("RGB"), body_start_y
+
+
+def draw_9x16_closing_base(bg_color, kicker, portrait, logo_small, wm):
+    """Base simétrica de Escena 4: rostro protagonista de Fabricio centrado en el eje seguro cx=500."""
+    W, H = 1080, 1920
+    cx = 500
+    canvas = Image.new("RGBA", (W, H), bg_color + (255,))
+    canvas.paste(wm, (cx - wm.size[0] // 2, 620), wm)
+    draw = ImageDraw.Draw(canvas, "RGBA")
+    draw.rectangle([(64, 304), (936, 1436)], outline=C_GOLD_BORDER, width=1)
+
+    # Logo centrado
+    lw, lh = logo_small.size
+    canvas.paste(logo_small, (cx - lw // 2, 324), logo_small)
+
+    # Kicker centrado con tracking
+    f_k = get_font(22, "demibold")
+    tracking = 2.0
+    k_w = sum((draw.textbbox((0, 0), ch, font=f_k)[2] - draw.textbbox((0, 0), ch, font=f_k)[0]) + tracking for ch in kicker) - tracking
+    draw_tracked(draw, (int(round(cx - k_w / 2)), 386), kicker, f_k, C_GOLD, tracking=tracking)
+
+    # Retrato protagonista grande y centrado (y=426..966)
+    pw, ph = portrait.size
+    canvas.paste(portrait, (cx - pw // 2, 966 - ph), portrait)
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    # Filete dorado centrado
+    draw.line([(430, 984), (570, 984)], fill=C_GOLD, width=3)
+
+    # Footer institucional centrado
+    draw.line([(92, 1244), (904, 1244)], fill=C_GOLD_BORDER, width=1)
+    f_n = get_font(31, "medium")
+    t_n = "Fabricio Rivas · Escribano Público"
+    draw.text((int(round(cx - draw.textlength(t_n, font=f_n) / 2)), 1266), t_n, font=f_n, fill=C_WHITE)
+
+    f_m = get_font(23, "regular")
+    t_m = "Matrícula SCJ 17058/5 · Punta del Este y Maldonado"
+    draw.text((int(round(cx - draw.textlength(t_m, font=f_m) / 2)), 1312), t_m, font=f_m, fill=C_PEARL)
+
+    f_w = get_font(23, "medium")
+    t_w = "WhatsApp +598 99 431 185"
+    draw.text((int(round(cx - draw.textlength(t_w, font=f_w) / 2)), 1350), t_w, font=f_w, fill=C_GOLD)
     return canvas.convert("RGB")
 
 
-def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
+def _total_typed_len(wrapped_lines: list[str]) -> int:
+    if not wrapped_lines:
+        return 0
+    return sum(len(ln) for ln in wrapped_lines) + (len(wrapped_lines) - 1)
+
+
+def _render_scene_frame(base_img, wrapped_lines, chars, start_x, start_y, font, fill, line_h, show_cursor, align="left", center_x=500):
+    img = base_img.copy()
+    d = ImageDraw.Draw(img, "RGBA")
+    draw_typed_lines(d, wrapped_lines, chars, start_x, start_y, font, fill, line_h, show_cursor=show_cursor, align=align, center_x=center_x)
+    return img
+
+
+def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, logo, wm):
     fps = 24
-    total_dur = 19.5
-    n_frames = int(round(total_dur * fps))
+    total_dur = 28.0
+    n_frames = int(round(total_dur * fps))  # 672 cuadros
     out_mp4 = os.path.join(out_dir, "reel.mp4")
+
+    # Pre-render 4 bases estáticas y pre-envolver textos para tipeo estable sin saltos de línea
+    probe_draw = ImageDraw.Draw(Image.new("RGB", (1080, 1920), C_CARBON))
+    f_body = get_font(42, "regular")
+    f_close = get_font(48, "demibold")
+
+    scene_data = []
+    for sc in scenes:
+        base_img, body_y = draw_9x16_scene_base(
+            sc["bg"], sc["kicker"], sc["headline"],
+            sc["box_kicker"], sc["box_text"], logo, wm
+        )
+        wrapped = wrap_lines(probe_draw, sc["body"], f_body, 808)
+        end_y = body_y + len(wrapped) * 54
+        assert end_y <= 1020, f"Reel body overflow: end_y={end_y}"
+        scene_data.append({
+            "base": base_img,
+            "wrapped": wrapped,
+            "total_chars": _total_typed_len(wrapped),
+            "body_y": body_y,
+            "start": sc["start"],
+            "end": sc["end"],
+            "type_start": sc["type_start"],
+            "type_end": sc["type_end"],
+            "font": f_body,
+            "fill": C_PEARL,
+            "line_h": 54,
+            "align": "left",
+            "start_x": 92,
+            "center_x": 500,
+        })
+
+    logo_small = load_logo(48)
+    close_base = draw_9x16_closing_base(
+        closing_scene["bg"], closing_scene["kicker"],
+        closing_scene["portrait"], logo_small, wm
+    )
+    close_wrapped = wrap_lines(probe_draw, closing_scene["body"], f_close, 780)
+    close_end_y = 1006 + len(close_wrapped) * 58
+    assert close_end_y <= 1228, f"Reel closing text overflow: close_end_y={close_end_y}"
+    close_data = {
+        "base": close_base,
+        "wrapped": close_wrapped,
+        "total_chars": _total_typed_len(close_wrapped),
+        "body_y": 1006,
+        "start": closing_scene["start"],
+        "end": closing_scene["end"],
+        "type_start": closing_scene["type_start"],
+        "type_end": closing_scene["type_end"],
+        "font": f_close,
+        "fill": C_WHITE,
+        "line_h": 58,
+        "align": "center",
+        "start_x": 92,
+        "center_x": 500,
+    }
+    all_scenes = scene_data + [close_data]
+    carbon_end_img = Image.new("RGB", (1080, 1920), C_CARBON)
+
+    # Ventanas de crossfade suave entre escenas
+    transitions = [
+        (0, 1, 6.15, 6.60),
+        (1, 2, 12.55, 13.00),
+        (2, 3, 18.85, 19.45),
+    ]
+
+    def frame_for_scene(s_idx: int, t: float, frame_i: int):
+        sd = all_scenes[s_idx]
+        if t < sd["type_start"]:
+            chars = 0
+            show_cur = False
+        elif t <= sd["type_end"]:
+            p = (t - sd["type_start"]) / max(0.01, sd["type_end"] - sd["type_start"])
+            chars = max(1, int(round(p * sd["total_chars"])))
+            show_cur = True
+        else:
+            chars = sd["total_chars"]
+            # En pausa final de la última escena, ocultar cursor antes del fade-out
+            if s_idx == 3 and t >= 25.4:
+                show_cur = False
+            else:
+                show_cur = ((frame_i // 10) % 2) == 0
+        key = (s_idx, chars, show_cur)
+        if key not in cache:
+            cache[key] = _render_scene_frame(
+                sd["base"], sd["wrapped"], chars, sd["start_x"], sd["body_y"],
+                sd["font"], sd["fill"], sd["line_h"], show_cur,
+                align=sd["align"], center_x=sd["center_x"],
+            )
+        return cache[key]
 
     with tempfile.TemporaryDirectory() as tmpdir:
         cache = {}
         for i in range(n_frames):
             t = i / fps
-            if t < 6.5:
-                sc_idx, local_t, sc_dur, typing_span = 0, t, 6.5, 0.0  # D1: portada cerrada desde frame 0
-            elif t < 13.3:
-                sc_idx, local_t, sc_dur, typing_span = 1, t - 6.5, 6.8, 2.0
-            else:
-                sc_idx, local_t, sc_dur, typing_span = 2, t - 13.3, 6.2, 1.5
-            sc = scenes[sc_idx]
-            total_words = len(sc["body"].split(" "))
-            if typing_span <= 0 or local_t >= typing_span:
-                wc = total_words
-            else:
-                wc = max(1, int(((local_t + 0.04) / typing_span) * total_words))
-            key = (sc_idx, wc)
-            if key not in cache:
-                cache[key] = draw_9x16_reel_frame(
-                    sc["bg"], sc["kicker"], sc["headline"], sc["body"], wc,
-                    sc.get("box_kicker", ""), sc.get("box_text", ""),
-                    logo, wm, sc.get("portrait")
-                )
-            cache[key].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
+            img = None
+            for idx_a, idx_b, xf_s, xf_e in transitions:
+                if xf_s <= t < xf_e:
+                    alpha = (t - xf_s) / (xf_e - xf_s)
+                    alpha_smooth = alpha * alpha * (3.0 - 2.0 * alpha)
+                    img_a = frame_for_scene(idx_a, t, i)
+                    img_b = frame_for_scene(idx_b, t, i)
+                    img = Image.blend(img_a, img_b, alpha_smooth)
+                    break
 
-        fade_out_start = round(total_dur - 2.0, 2)
+            if img is None:
+                if t < 6.60:
+                    s_idx = 0
+                elif t < 13.00:
+                    s_idx = 1
+                elif t < 19.45:
+                    s_idx = 2
+                else:
+                    s_idx = 3
+                img = frame_for_scene(s_idx, t, i)
+
+            # Cierre visual suave hacia carbón sólido (26.10s -> 27.70s), hold 27.70..28.00s
+            if t >= 26.10:
+                if t >= 27.70:
+                    img = carbon_end_img
+                else:
+                    p = (t - 26.10) / (27.70 - 26.10)
+                    p_smooth = p * p * (3.0 - 2.0 * p)
+                    img = Image.blend(img, carbon_end_img, p_smooth)
+
+            img.save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
+
         cmd = [
             FFMPEG_BIN, "-y",
             "-framerate", str(fps),
             "-i", os.path.join(tmpdir, "f_%04d.jpg"),
-            "-i", audio_mp3,
+            "-i", audio_ins_mp3,
+            "-i", audio_vo_mp3,
             "-filter_complex",
-            f"[1:a]atrim=0:{total_dur},equalizer=f=350:t=q:w=1:g=2,afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start}:d=2.0[aout]",
+            (
+                "[1:a]atrim=0:28.0,asetpts=PTS-STARTPTS,equalizer=f=350:t=q:w=1:g=1.8,"
+                "volume='if(between(t,19.0,19.55), 0.92-(t-19.0)*0.91, "
+                "if(between(t,19.55,25.05), 0.42, "
+                "if(between(t,25.05,25.8), 0.42+(t-25.05)*0.56, 0.92)))':eval=frame,"
+                "afade=t=in:st=0:d=0.6,afade=t=out:st=25.2:d=2.8[music];"
+                "[2:a]adelay=19600|19600,volume=1.35[vo];"
+                "[music][vo]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+                "alimiter=limit=0.93:level=disabled[aout]"
+            ),
             "-map", "0:v", "-map", "[aout]",
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(fps), "-preset", "medium", "-crf", "22",
             "-c:a", "aac", "-b:a", "160k",
@@ -362,13 +550,21 @@ def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
             out_mp4,
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        p0 = os.path.join(out_dir, "preview_reel_0s.jpg")
-        p2 = os.path.join(out_dir, "preview_reel_2s.jpg")
-        p9 = os.path.join(out_dir, "preview_reel_9s.jpg")
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "0.2", "-i", out_mp4, "-vframes", "1", p0], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "10.0", "-i", out_mp4, "-vframes", "1", p2], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "16.5", "-i", out_mp4, "-vframes", "1", p9], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return [out_mp4, p0, p2, p9]
+
+        preview_specs = [
+            ("preview_reel_0s.jpg", "0.15"),
+            ("preview_reel_2s.jpg", "2.1"),
+            ("preview_reel_9s.jpg", "8.3"),
+            ("preview_reel_16s.jpg", "14.8"),
+            ("preview_reel_22s.jpg", "22.8"),
+            ("preview_reel_27s.jpg", "27.1"),
+        ]
+        previews = []
+        for fname, ts in preview_specs:
+            p_path = os.path.join(out_dir, fname)
+            subprocess.run([FFMPEG_BIN, "-y", "-ss", ts, "-i", out_mp4, "-vframes", "1", p_path], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            previews.append(p_path)
+    return [out_mp4] + previews
 
 
 def render_9x16_card(out_path, bg_color, kicker, headline_lines, body_text, box_kicker, box_text, logo, wm):
@@ -448,7 +644,7 @@ def main():
     wm = make_watermark(420)
     portrait_4x5 = extract_clean_portrait(585)
     portrait_wa = extract_clean_portrait(520)
-    portrait_reel = extract_clean_portrait(500)
+    portrait_reel = extract_clean_portrait(540)
 
     images = []
 
@@ -515,8 +711,8 @@ def main():
     )
     images.append(p_wa_card)
 
-    # Reel 9:16 (3 escenas + portada cerrada 0:00 + Audio V4 instrumental · 19.5s)
-    mp4, pr0, pr2, pr9 = build_reel_mp4(
+    # Reel 9:16 (4 escenas con crossfade, tipeo vivo + cursor dorado, rostro centrado + Audio V4 + locución Tomás · 28.0s)
+    reel_outputs = build_reel_mp4(
         OUT_DIR,
         [
             {
@@ -525,27 +721,51 @@ def main():
                 "headline": ["Gracias por la confianza", "y felices fiestas"],
                 "body": "Detrás de cada firma y cada consulta de este año hubo una inversión, un cambio de etapa o un proyecto que requería claridad.",
                 "box_kicker": "CIERRE DE 2026",
-                "box_text": "Con quienes he trabajado durante este año: ¡gracias!",
+                "box_text": "Punta del Este y Maldonado · Atención directa del Escribano Público",
+                "start": 0.00,
+                "end": 6.60,
+                "type_start": 0.50,
+                "type_end": 3.70,
             },
             {
                 "bg": C_BRONZE,
-                "kicker": "LO QUE VIENE EN EL FUTURO",
-                "headline": ["Nuevos proyectos", "y buenas decisiones"],
-                "body": "Que tengamos nuevos proyectos y buenas decisiones en el futuro. Del respaldo notarial en Punta del Este, me seguiré encargando de manera personal.",
-                "box_kicker": "ATENCIÓN DIRECTA",
-                "box_text": "Criterio notarial y trato cercano en Punta del Este y Maldonado.",
+                "kicker": "CLIENTES Y CORREDORES INMOBILIARIOS",
+                "headline": ["Con quienes he trabajado", "este año: ¡gracias!"],
+                "body": "Que tengamos nuevos proyectos y buenas decisiones en el futuro.",
+                "box_kicker": "COMPROMISO COMPARTIDO",
+                "box_text": "Cada operación merece rigor jurídico y trato cercano en cada etapa.",
+                "start": 6.60,
+                "end": 13.00,
+                "type_start": 6.80,
+                "type_end": 9.60,
             },
             {
                 "bg": C_CARBON,
-                "kicker": "FABRICIO RIVAS · ESCRIBANO PÚBLICO",
-                "headline": ["Muy felices fiestas", "y buen comienzo"],
-                "body": "Muy felices fiestas y excelente comienzo de año para ti y los tuyos.",
-                "portrait": portrait_reel,
+                "kicker": "RESPALDO NOTARIAL EN URUGUAY",
+                "headline": ["Respaldo notarial", "en Punta del Este"],
+                "body": "Del respaldo notarial en Punta del Este, me seguiré encargando de manera personal.",
+                "box_kicker": "ATENCIÓN DIRECTA",
+                "box_text": "Criterio notarial y trato cercano durante todo el próximo año.",
+                "start": 13.00,
+                "end": 19.40,
+                "type_start": 13.20,
+                "type_end": 16.00,
             },
         ],
-        AUDIO_INS, logo, wm,
+        {
+            "bg": C_CARBON,
+            "kicker": "FABRICIO RIVAS · ESCRIBANO PÚBLICO",
+            "body": "Muy felices fiestas y excelente comienzo de año.",
+            "portrait": portrait_reel,
+            "start": 19.45,
+            "end": 28.00,
+            "type_start": 19.75,
+            "type_end": 22.75,
+        },
+        AUDIO_INS, AUDIO_VO, logo, wm,
     )
-    images.extend([pr0, pr2, pr9])
+    mp4 = reel_outputs[0]
+    images.extend(reel_outputs[1:])
 
     # Story 9:16 + Estado de WhatsApp 9:16 + GBP 700x700
     full_greeting = (

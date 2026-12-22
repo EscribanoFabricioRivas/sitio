@@ -33,7 +33,7 @@ for req in (LOGO_PATH, PORTRAIT_PATH, AUDIO_INS, FONT_PATH):
 os.makedirs(OUT_DIR, exist_ok=True)
 
 C_CARBON = (16, 16, 15)        # #10100f (Matriz 3A)
-C_BRONZE = (34, 30, 22)        # #221e16 (Matriz 3B)
+C_BRONZE = (31, 27, 20)        # Bronce oscuro (Matriz 3B, headroom luma <= 39 con letra grande)
 C_BOX_BG = (20, 19, 16)
 C_GOLD = (196, 173, 122)       # #c4ad7a
 C_GOLD_BORDER = (118, 105, 76)
@@ -173,62 +173,71 @@ def draw_base_4x5(bg_color, badge_num: str | None, logo: Image.Image, watermark:
 
 def draw_footer_4x5(draw, subline: str):
     W = 1080
-    draw.line([(96, 1054), (W - 96, 1054)], fill=C_GOLD_BORDER, width=1)
-    draw.text((96, 1072), "Fabricio Rivas · Escribano Público", font=get_font(27, "medium"), fill=C_WHITE)
-    draw.text((96, 1110), subline, font=get_font(21, "regular"), fill=C_MUTED)
+    draw.line([(96, 1052), (W - 96, 1052)], fill=C_GOLD_BORDER, width=1)
+    draw.text((96, 1066), "Fabricio Rivas · Escribano Público", font=get_font(31, "medium"), fill=C_WHITE)
+    draw.text((96, 1108), subline, font=get_font(23, "regular"), fill=C_MUTED)
 
 
 def render_4x5_text_card(out_path, bg_color, badge_num, kicker, headline, body, box_kicker, box_text, footer_sub, logo, wm):
     c = draw_base_4x5(bg_color, badge_num, logo, wm)
     d = ImageDraw.Draw(c, "RGBA")
-    draw_tracked(d, (96, 294), kicker, get_font(20, "demibold"), C_GOLD, tracking=2.3)
-    f_h = get_font(58, "demibold")
-    y = 338
-    for ln in wrap_lines(d, headline, f_h, 888):
+    draw_tracked(d, (96, 272), kicker, get_font(24, "demibold"), C_GOLD, tracking=2.1)
+    h_size, h_lh = 68, 80
+    f_h = get_font(h_size, "demibold")
+    h_lines = wrap_lines(d, headline, f_h, 888)
+    if len(h_lines) >= 3:
+        h_size, h_lh = 56, 66
+        f_h = get_font(h_size, "demibold")
+        h_lines = wrap_lines(d, headline, f_h, 888)
+    y = 316
+    for ln in h_lines:
         d.text((96, y), ln, font=f_h, fill=C_WHITE)
-        y += 70
-    y += 16
-    d.line([(96, y), (220, y)], fill=C_GOLD, width=3)
-    ty = y + 30
-    f_b = get_font(35, "regular")
+        y += h_lh
+    y += 14
+    d.line([(96, y), (224, y)], fill=C_GOLD, width=3)
+    ty = y + 26
+    f_b = get_font(42, "regular")
     for ln in wrap_lines(d, body, f_b, 888):
         d.text((96, ty), ln, font=f_b, fill=C_PEARL)
-        ty += 48
+        ty += 54
+    assert ty <= 796, f"Body overflow in {os.path.basename(out_path)}: ty={ty}"
     if box_kicker and box_text:
-        box_y1 = max(790, ty + 24)
-        box_y2 = 1018
+        box_y1 = max(810, ty + 20)
+        box_y2 = 1024
         d.rounded_rectangle([(96, box_y1), (984, box_y2)], radius=18, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
-        draw_tracked(d, (132, box_y1 + 26), box_kicker, get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.2)
-        f_box = get_font(28, "medium")
-        by = box_y1 + 66
+        draw_tracked(d, (132, box_y1 + 24), box_kicker, get_font(22, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+        f_box = get_font(35, "medium")
+        by = box_y1 + 64
         for ln in wrap_lines(d, box_text, f_box, 816):
             d.text((132, by), ln, font=f_box, fill=C_WHITE)
-            by += 38
+            by += 45
+        assert by <= 1012, f"Box overflow in {os.path.basename(out_path)}: by={by}"
     draw_footer_4x5(d, footer_sub)
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
-def render_4x5_portrait_card(out_path, bg_color, badge_num, kicker, headline, body, footer_sub, logo, wm, portrait, body_size=27, line_h=38, head_size=46, head_lh=56):
+def render_4x5_portrait_card(out_path, bg_color, badge_num, kicker, headline, body, footer_sub, logo, wm, portrait, body_size=35, line_h=46, head_size=58, head_lh=68, max_col_w=505, right_pad=48):
     c = draw_base_4x5(bg_color, badge_num, logo, wm)
     pw, ph = portrait.size
-    c.paste(portrait, (1080 - pw - 48, 1054 - ph), portrait)
+    c.paste(portrait, (1080 - pw - right_pad, 1052 - ph), portrait)
     d = ImageDraw.Draw(c, "RGBA")
-    draw_tracked(d, (96, 286), kicker, get_font(20, "demibold"), C_GOLD, tracking=2.3)
+    draw_tracked(d, (96, 268), kicker, get_font(24, "demibold"), C_GOLD, tracking=2.0)
     f_h = get_font(head_size, "demibold")
-    y = 330
-    for ln in wrap_lines(d, headline, f_h, 495):
+    y = 312
+    for ln in wrap_lines(d, headline, f_h, max_col_w):
         d.text((96, y), ln, font=f_h, fill=C_WHITE)
         y += head_lh
-    y += 14
-    d.line([(96, y), (196, y)], fill=C_GOLD, width=3)
-    y += 24
+    y += 12
+    d.line([(96, y), (200, y)], fill=C_GOLD, width=3)
+    y += 22
     f_b = get_font(body_size, "regular")
-    for ln in wrap_lines(d, body, f_b, 495):
+    for ln in wrap_lines(d, body, f_b, max_col_w):
         if ln == "":
-            y += int(line_h * 0.45)
+            y += int(line_h * 0.42)
         else:
             d.text((96, y), ln, font=f_b, fill=C_PEARL)
             y += line_h
+    assert y <= 1040, f"Portrait card overflow in {os.path.basename(out_path)}: y={y}"
     draw_footer_4x5(d, footer_sub)
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
@@ -238,23 +247,23 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
     canvas = Image.new("RGBA", (W, H), bg_color + (255,))
     canvas.paste(wm, ((W - wm.size[0]) // 2, 660), wm)
     draw = ImageDraw.Draw(canvas, "RGBA")
-    draw.rectangle([(72, 304), (968, 1436)], outline=C_GOLD_BORDER, width=1)
-    canvas.paste(logo, (104, 340), logo)
-    draw_tracked(draw, (104, 456), kicker, get_font(19, "demibold"), C_GOLD, tracking=2.2)
+    draw.rectangle([(64, 304), (936, 1436)], outline=C_GOLD_BORDER, width=1)
+    canvas.paste(logo, (92, 330), logo)
+    draw_tracked(draw, (92, 420), kicker, get_font(24, "demibold"), C_GOLD, tracking=2.0)
 
     if portrait is not None:
         pw, ph = portrait.size
-        canvas.paste(portrait, (936 - pw, 1294 - ph), portrait)
+        canvas.paste(portrait, (912 - pw, 1280 - ph), portrait)
         draw = ImageDraw.Draw(canvas, "RGBA")
-        f_h = get_font(44, "demibold")
-        y = 502
-        for ln in headline:
-            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
-            y += 54
+        f_h = get_font(58, "demibold")
+        y = 466
+        for ln in wrap_lines(draw, "\n".join(headline), f_h, 480):
+            draw.text((92, y), ln, font=f_h, fill=C_WHITE)
+            y += 68
         y += 14
-        draw.line([(104, y), (194, y)], fill=C_GOLD, width=3)
-        f_b = get_font(29, "regular")
-        wrapped_full = wrap_lines(draw, full_body, f_b, 430)
+        draw.line([(92, y), (192, y)], fill=C_GOLD, width=3)
+        f_b = get_font(38, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 450)
         ty = y + 28
         remaining = max(0, words_to_show)
         for ln in wrapped_full:
@@ -262,47 +271,54 @@ def draw_9x16_reel_frame(bg_color, kicker, headline, full_body, words_to_show, b
                 break
             ln_words = ln.split(" ")
             take = ln_words[:remaining]
-            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            draw.text((92, ty), " ".join(take), font=f_b, fill=C_PEARL)
             remaining -= len(take)
-            ty += 40
+            ty += 50
+        assert ty <= 1250, f"Reel portrait overflow: ty={ty}"
     else:
-        f_h = get_font(52, "demibold")
-        y = 502
-        for ln in headline:
-            draw.text((104, y), ln, font=f_h, fill=C_WHITE)
-            y += 64
-        y += 16
-        draw.line([(104, y), (204, y)], fill=C_GOLD, width=3)
-        f_b = get_font(33, "regular")
-        wrapped_full = wrap_lines(draw, full_body, f_b, 824)
-        ty = y + 32
+        f_h = get_font(68, "demibold")
+        y = 460
+        for ln in wrap_lines(draw, "\n".join(headline), f_h, 812):
+            draw.text((92, y), ln, font=f_h, fill=C_WHITE)
+            y += 78
+        y += 14
+        draw.line([(92, y), (208, y)], fill=C_GOLD, width=3)
+        f_b = get_font(42, "regular")
+        wrapped_full = wrap_lines(draw, full_body, f_b, 808)
+        ty = y + 28
+        full_end_y = ty + len(wrapped_full) * 54
+        assert full_end_y <= 1020, f"Reel body overflow: full_end_y={full_end_y}"
         remaining = max(0, words_to_show)
         for ln in wrapped_full:
             if remaining <= 0:
                 break
             ln_words = ln.split(" ")
             take = ln_words[:remaining]
-            draw.text((104, ty), " ".join(take), font=f_b, fill=C_PEARL)
+            draw.text((92, ty), " ".join(take), font=f_b, fill=C_PEARL)
             remaining -= len(take)
-            ty += 46
-        box_y1, box_y2 = 1066, 1236
-        draw.rounded_rectangle([(104, box_y1), (936, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
-        draw_tracked(draw, (136, box_y1 + 26), box_kicker, get_font(18, "demibold"), C_GOLD_LIGHT, tracking=2.2)
-        f_bt = get_font(27, "medium")
+            ty += 54
+        box_y1, box_y2 = 1036, 1252
+        draw.rounded_rectangle([(92, box_y1), (904, box_y2)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
+        draw_tracked(draw, (124, box_y1 + 24), box_kicker, get_font(22, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+        f_bt = get_font(34, "medium")
         by = box_y1 + 66
-        for ln in wrap_lines(draw, box_text, f_bt, 764):
-            draw.text((136, by), ln, font=f_bt, fill=C_WHITE)
-            by += 36
+        for ln in wrap_lines(draw, box_text, f_bt, 752):
+            draw.text((124, by), ln, font=f_bt, fill=C_WHITE)
+            by += 44
+        assert by <= 1236, f"Reel box overflow: by={by}"
 
-    draw.line([(104, 1296), (936, 1296)], fill=C_GOLD_BORDER, width=1)
-    draw.text((104, 1316), "Fabricio Rivas · Escribano Público", font=get_font(26, "medium"), fill=C_WHITE)
-    draw.text((104, 1354), "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185", font=get_font(20, "regular"), fill=C_MUTED)
+    draw.line([(92, 1288), (904, 1288)], fill=C_GOLD_BORDER, width=1)
+    draw.text((92, 1306), "Fabricio Rivas · Escribano Público", font=get_font(31, "medium"), fill=C_WHITE)
+    f_sub = get_font(22, "regular")
+    sub_txt = "SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185"
+    assert 92 + draw.textlength(sub_txt, font=f_sub) <= 912, "Reel footer sub overflow"
+    draw.text((92, 1350), sub_txt, font=f_sub, fill=C_MUTED)
     return canvas.convert("RGB")
 
 
 def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
     fps = 24
-    total_dur = 11.0
+    total_dur = 19.5
     n_frames = int(round(total_dur * fps))
     out_mp4 = os.path.join(out_dir, "reel.mp4")
 
@@ -310,16 +326,18 @@ def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
         cache = {}
         for i in range(n_frames):
             t = i / fps
-            if t < 3.6:
-                sc_idx, local_t, sc_dur = 0, t, 3.6
-            elif t < 7.4:
-                sc_idx, local_t, sc_dur = 1, t - 3.6, 3.8
+            if t < 6.5:
+                sc_idx, local_t, sc_dur, typing_span = 0, t, 6.5, 0.0  # D1: portada cerrada desde frame 0
+            elif t < 13.3:
+                sc_idx, local_t, sc_dur, typing_span = 1, t - 6.5, 6.8, 2.0
             else:
-                sc_idx, local_t, sc_dur = 2, t - 7.4, 3.6
+                sc_idx, local_t, sc_dur, typing_span = 2, t - 13.3, 6.2, 1.5
             sc = scenes[sc_idx]
             total_words = len(sc["body"].split(" "))
-            typing_span = sc_dur * 0.72
-            wc = total_words if local_t >= typing_span else max(1, int(((local_t + 0.04) / typing_span) * total_words))
+            if typing_span <= 0 or local_t >= typing_span:
+                wc = total_words
+            else:
+                wc = max(1, int(((local_t + 0.04) / typing_span) * total_words))
             key = (sc_idx, wc)
             if key not in cache:
                 cache[key] = draw_9x16_reel_frame(
@@ -329,14 +347,14 @@ def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
                 )
             cache[key].save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
 
-        fade_out_start = round(total_dur - 1.8, 2)
+        fade_out_start = round(total_dur - 2.0, 2)
         cmd = [
             FFMPEG_BIN, "-y",
             "-framerate", str(fps),
             "-i", os.path.join(tmpdir, "f_%04d.jpg"),
             "-i", audio_mp3,
             "-filter_complex",
-            f"[1:a]atrim=0:{total_dur},equalizer=f=350:t=q:w=1:g=2,afade=t=in:st=0:d=0.45,afade=t=out:st={fade_out_start}:d=1.8[aout]",
+            f"[1:a]atrim=0:{total_dur},equalizer=f=350:t=q:w=1:g=2,afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start}:d=2.0[aout]",
             "-map", "0:v", "-map", "[aout]",
             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", str(fps), "-preset", "medium", "-crf", "22",
             "-c:a", "aac", "-b:a", "160k",
@@ -344,11 +362,13 @@ def build_reel_mp4(out_dir, scenes, audio_mp3, logo, wm):
             out_mp4,
         ]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        p0 = os.path.join(out_dir, "preview_reel_0s.jpg")
         p2 = os.path.join(out_dir, "preview_reel_2s.jpg")
         p9 = os.path.join(out_dir, "preview_reel_9s.jpg")
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "2.5", "-i", out_mp4, "-vframes", "1", p2], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.run([FFMPEG_BIN, "-y", "-ss", "9.5", "-i", out_mp4, "-vframes", "1", p9], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    return [out_mp4, p2, p9]
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "0.2", "-i", out_mp4, "-vframes", "1", p0], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "10.0", "-i", out_mp4, "-vframes", "1", p2], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run([FFMPEG_BIN, "-y", "-ss", "16.5", "-i", out_mp4, "-vframes", "1", p9], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return [out_mp4, p0, p2, p9]
 
 
 def render_9x16_card(out_path, bg_color, kicker, headline_lines, body_text, box_kicker, box_text, logo, wm):
@@ -357,32 +377,35 @@ def render_9x16_card(out_path, bg_color, kicker, headline_lines, body_text, box_
     s.paste(wm, ((W - wm.size[0]) // 2, 660), wm)
     ds = ImageDraw.Draw(s, "RGBA")
     ds.rectangle([(64, 304), (W - 64, 1436)], outline=C_GOLD_BORDER, width=1)
-    s.paste(logo, (104, 344), logo)
-    draw_tracked(ds, (104, 464), kicker, get_font(20, "demibold"), C_GOLD, tracking=2.2)
-    f_sh = get_font(54, "demibold")
-    sy = 516
+    s.paste(logo, (104, 336), logo)
+    draw_tracked(ds, (104, 434), kicker, get_font(25, "demibold"), C_GOLD, tracking=2.0)
+    f_sh = get_font(66, "demibold")
+    sy = 480
     for ln in headline_lines:
         ds.text((104, sy), ln, font=f_sh, fill=C_WHITE)
-        sy += 66
-    sy += 16
-    ds.line([(104, sy), (214, sy)], fill=C_GOLD, width=3)
-    sy += 32
-    f_sb = get_font(31, "regular")
+        sy += 76
+    sy += 12
+    ds.line([(104, sy), (218, sy)], fill=C_GOLD, width=3)
+    sy += 24
+    f_sb = get_font(38, "regular")
     for ln in wrap_lines(ds, body_text, f_sb, 856):
         if ln == "":
             sy += 16
         else:
             ds.text((104, sy), ln, font=f_sb, fill=C_PEARL)
-            sy += 44
-    ds.rounded_rectangle([(104, 1068), (W - 104, 1236)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(ds, (140, 1094), box_kicker, get_font(19, "demibold"), C_GOLD_LIGHT, tracking=2.2)
-    by = 1134
-    for ln in wrap_lines(ds, box_text, get_font(27, "medium"), 792):
-        ds.text((140, by), ln, font=get_font(27, "medium"), fill=C_WHITE)
-        by += 36
-    ds.line([(104, 1300), (W - 104, 1300)], fill=C_GOLD_BORDER, width=1)
-    ds.text((104, 1320), "Fabricio Rivas · Escribano Público", font=get_font(27, "medium"), fill=C_WHITE)
-    ds.text((104, 1358), "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185", font=get_font(21, "regular"), fill=C_MUTED)
+            sy += 50
+    assert sy <= 1010, f"9x16 card body overflow in {os.path.basename(out_path)}: sy={sy}"
+    ds.rounded_rectangle([(104, 1024), (W - 104, 1250)], radius=18, fill=C_BOX_BG + (238,), outline=C_GOLD_BORDER, width=1)
+    draw_tracked(ds, (140, 1048), box_kicker, get_font(22, "demibold"), C_GOLD_LIGHT, tracking=2.0)
+    by = 1090
+    f_bt = get_font(33, "medium")
+    for ln in wrap_lines(ds, box_text, f_bt, 792):
+        ds.text((140, by), ln, font=f_bt, fill=C_WHITE)
+        by += 43
+    assert by <= 1236, f"9x16 card box overflow in {os.path.basename(out_path)}: by={by}"
+    ds.line([(104, 1288), (W - 104, 1288)], fill=C_GOLD_BORDER, width=1)
+    ds.text((104, 1306), "Fabricio Rivas · Escribano Público", font=get_font(31, "medium"), fill=C_WHITE)
+    ds.text((104, 1350), "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · +598 99 431 185", font=get_font(23, "regular"), fill=C_MUTED)
     s.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
     return out_path
 
@@ -394,36 +417,38 @@ def render_gbp_700(out_path, bg_color, wm):
     g.paste(wm_s, ((g_w - wm_s.size[0]) // 2, (g_h - wm_s.size[1]) // 2), wm_s)
     dg = ImageDraw.Draw(g, "RGBA")
     dg.rectangle([(24, 24), (g_w - 24, g_h - 24)], outline=C_GOLD_BORDER, width=1)
-    logo_s = load_logo(target_height=36)
-    g.paste(logo_s, (52, 48), logo_s)
-    draw_tracked(dg, (52, 114), "CIERRE 2026 · PUNTA DEL ESTE", get_font(15, "demibold"), C_GOLD, tracking=1.8)
-    f_gh = get_font(39, "demibold")
-    gy = 148
+    logo_s = load_logo(target_height=38)
+    g.paste(logo_s, (52, 46), logo_s)
+    draw_tracked(dg, (52, 108), "CIERRE 2026 · PUNTA DEL ESTE", get_font(17, "demibold"), C_GOLD, tracking=1.8)
+    f_gh = get_font(44, "demibold")
+    gy = 140
     for ln in ["Gracias por la confianza", "y felices fiestas"]:
         dg.text((52, gy), ln, font=f_gh, fill=C_WHITE)
-        gy += 47
-    gy += 12
-    dg.line([(52, gy), (142, gy)], fill=C_GOLD, width=2)
-    gy += 20
-    f_gb = get_font(23, "regular")
+        gy += 52
+    gy += 10
+    dg.line([(52, gy), (148, gy)], fill=C_GOLD, width=2)
+    gy += 18
+    f_gb = get_font(26, "regular")
     for ln in wrap_lines(dg, "Que tengamos nuevos proyectos y buenas decisiones en el futuro. Del respaldo notarial en Punta del Este, me seguiré encargando de manera personal.", f_gb, 596):
         dg.text((52, gy), ln, font=f_gb, fill=C_PEARL)
-        gy += 31
-    dg.rounded_rectangle([(52, 468), (648, 566)], radius=14, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
-    draw_tracked(dg, (74, 484), "EXCELENTE COMIENZO DE AÑO", get_font(14, "demibold"), C_GOLD_LIGHT, tracking=1.8)
-    dg.text((74, 514), "Atención directa en Punta del Este y Maldonado", font=get_font(21, "medium"), fill=C_WHITE)
-    dg.line([(52, 592), (648, 592)], fill=C_GOLD_BORDER, width=1)
-    dg.text((52, 608), "Fabricio Rivas · Escribano Público (SCJ 17058/5)", font=get_font(18, "medium"), fill=C_WHITE)
-    dg.text((52, 636), "Punta del Este y Maldonado · WhatsApp +598 99 431 185", font=get_font(16, "regular"), fill=C_MUTED)
+        gy += 35
+    assert gy <= 454, f"GBP overflow: gy={gy}"
+    dg.rounded_rectangle([(52, 464), (648, 570)], radius=14, fill=C_BOX_BG + (242,), outline=C_GOLD_BORDER, width=1)
+    draw_tracked(dg, (74, 482), "EXCELENTE COMIENZO DE AÑO", get_font(16, "demibold"), C_GOLD_LIGHT, tracking=1.8)
+    dg.text((74, 514), "Atención directa en Punta del Este y Maldonado", font=get_font(23, "medium"), fill=C_WHITE)
+    dg.line([(52, 590), (648, 590)], fill=C_GOLD_BORDER, width=1)
+    dg.text((52, 606), "Fabricio Rivas · Escribano Público (SCJ 17058/5)", font=get_font(20, "medium"), fill=C_WHITE)
+    dg.text((52, 636), "Punta del Este y Maldonado · WhatsApp +598 99 431 185", font=get_font(17, "regular"), fill=C_MUTED)
     g.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
     return out_path
 
 
 def main():
-    logo = load_logo(56)
+    logo = load_logo(60)
     wm = make_watermark(420)
     portrait_4x5 = extract_clean_portrait(585)
-    portrait_reel = extract_clean_portrait(520)
+    portrait_wa = extract_clean_portrait(520)
+    portrait_reel = extract_clean_portrait(500)
 
     images = []
 
@@ -483,15 +508,15 @@ def main():
     render_4x5_portrait_card(
         p_wa_card, C_CARBON, None,
         "SALUDO DE FIESTAS · PUNTA DEL ESTE",
-        "Gracias por la confianza · Felices fiestas",
+        "Gracias por la confianza\nFelices fiestas",
         "Detrás de cada firma y cada consulta de este año hubo una inversión, un cambio de etapa o un proyecto que requería claridad.\n\nCon quienes he trabajado durante este año: ¡gracias! Que tengamos nuevos proyectos y buenas decisiones en el futuro. Del respaldo notarial en Punta del Este, me seguiré encargando de manera personal.\n\nMuy felices fiestas y excelente comienzo de año.",
         "Matrícula SCJ 17058/5 · Punta del Este y Maldonado · WhatsApp +598 99 431 185",
-        logo, wm, portrait_4x5, body_size=22, line_h=30, head_size=39, head_lh=48,
+        logo, wm, portrait_wa, body_size=27, line_h=36, head_size=46, head_lh=54, max_col_w=490, right_pad=36,
     )
     images.append(p_wa_card)
 
-    # Reel 9:16 (3 escenas + typewriter + Audio V4 instrumental)
-    mp4, pr2, pr9 = build_reel_mp4(
+    # Reel 9:16 (3 escenas + portada cerrada 0:00 + Audio V4 instrumental · 19.5s)
+    mp4, pr0, pr2, pr9 = build_reel_mp4(
         OUT_DIR,
         [
             {
@@ -520,7 +545,7 @@ def main():
         ],
         AUDIO_INS, logo, wm,
     )
-    images.extend([pr2, pr9])
+    images.extend([pr0, pr2, pr9])
 
     # Story 9:16 + Estado de WhatsApp 9:16 + GBP 700x700
     full_greeting = (

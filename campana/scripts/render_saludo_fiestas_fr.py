@@ -11,6 +11,7 @@ Destino: sitio/campana/tanda_9_saludo_fiestas_es/
 - Placa Google Business Profile 700x700 (gbp_700x700.jpg)
 """
 
+import math
 import os
 import subprocess
 import tempfile
@@ -209,7 +210,144 @@ def render_4x5_clean_card(out_path, bg_color, headline, body, footer_sub, logo, 
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
 
-def render_4x5_centered_portrait_card(out_path, bg_color, statement, footer_sub, logo, wm, portrait, stmt_size=56, stmt_lh=68):
+def render_luxury_bauble_rgba(radius: int = 24, glint_strength: float = 0.8) -> Image.Image:
+    """Borla dorada minimalista con sombreado metálico 3D, halo cálido y destello sutil (supersampling 4x)."""
+    ss = 4
+    r = radius * ss
+    pad_x = int(radius * 2.7) * ss
+    pad_top = int(radius * 1.45) * ss
+    pad_bot = int(radius * 1.35) * ss
+    cw = r * 2 + pad_x * 2
+    ch = r * 2 + pad_top + pad_bot
+    cx = cw // 2
+    cy = pad_top + r
+
+    canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+
+    # 1) Halo ambiental cálido difuminado en oro champán
+    halo = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo, "RGBA")
+    halo_r = int(r * 1.75)
+    halo_a = int(round(42 + 46 * glint_strength))
+    hd.ellipse([(cx - halo_r, cy - halo_r), (cx + halo_r, cy + halo_r)], fill=(196, 173, 122, halo_a))
+    halo = halo.filter(ImageFilter.GaussianBlur(radius=int(r * 0.72)))
+    canvas = Image.alpha_composite(canvas, halo)
+
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    # 2) Hilo superior fino con desvanecimiento hacia arriba + argolla + casquillo
+    cord_len = int(r * 0.82)
+    cord_top = cy - r - int(r * 0.28) - cord_len
+    for step in range(cord_len):
+        frac = step / max(1, cord_len - 1)  # 0 arriba -> 1 junto a la argolla
+        ca = int(round(190 * (frac ** 1.35)))
+        yy = cord_top + step
+        draw.line([(cx, yy), (cx, yy + 1)], fill=(214, 192, 138, ca), width=max(1, ss // 2 + 1))
+
+    ring_r = int(r * 0.16)
+    ring_cy = cy - r - int(r * 0.28)
+    draw.ellipse(
+        [(cx - ring_r, ring_cy - ring_r), (cx + ring_r, ring_cy + ring_r)],
+        outline=(226, 206, 156, 235), width=max(2, ss),
+    )
+
+    cap_w = int(r * 0.42)
+    cap_h = int(r * 0.22)
+    cap_y1 = cy - r - int(r * 0.16)
+    draw.rounded_rectangle(
+        [(cx - cap_w // 2, cap_y1), (cx + cap_w // 2, cap_y1 + cap_h)],
+        radius=max(2, ss), fill=(184, 158, 106, 255), outline=(238, 220, 172, 230), width=max(1, ss // 2),
+    )
+
+    # 3) Esfera con sombreado 3D metálico champán-oro
+    diam = r * 2
+    sphere = Image.new("RGBA", (diam + 4, diam + 4), (0, 0, 0, 0))
+    spx = sphere.load()
+    scx = diam // 2 + 2
+    scy = diam // 2 + 2
+    lx, ly, lz = -0.44, -0.46, 0.77
+    l_norm = math.sqrt(lx * lx + ly * ly + lz * lz)
+    lx, ly, lz = lx / l_norm, ly / l_norm, lz / l_norm
+    hx, hy, hz = lx, ly, lz + 1.0
+    h_norm = math.sqrt(hx * hx + hy * hy + hz * hz)
+    hx, hy, hz = hx / h_norm, hy / h_norm, hz / h_norm
+
+    r_sq = float(r * r)
+    for py in range(diam + 4):
+        dy = (py - scy) / r
+        for px in range(diam + 4):
+            dx = (px - scx) / r
+            dist_sq = dx * dx + dy * dy
+            if dist_sq <= 1.0:
+                dz = math.sqrt(max(0.0, 1.0 - dist_sq))
+                ndotl = max(0.0, dx * lx + dy * ly + dz * lz)
+                ndoth = max(0.0, dx * hx + dy * hy + dz * hz)
+                spec = (ndoth ** 20) * (0.65 + 0.55 * glint_strength)
+                rim = ((1.0 - dz) ** 2.4) * 0.24
+                # Filete ecuatorial champán sutil
+                band = math.exp(-((dy - 0.04) / 0.055) ** 2) * 0.18
+                # Mezcla bronce oscuro (48,40,26) -> oro notarial (196,173,122) -> champán (248,236,198)
+                t_col = min(1.0, 0.18 + ndotl * 0.88 + rim + band)
+                rr = 46 + (214 - 46) * t_col + spec * 135
+                gg = 38 + (188 - 38) * t_col + spec * 124
+                bb = 24 + (132 - 24) * t_col + spec * 96
+                # Anti-aliasing suave en el borde
+                edge_dist = math.sqrt(dist_sq)
+                alpha = 255 if edge_dist < 0.96 else int(round(255 * max(0.0, (1.0 - edge_dist) / 0.04)))
+                spx[px, py] = (
+                    int(min(255, max(0, rr))),
+                    int(min(255, max(0, gg))),
+                    int(min(255, max(0, bb))),
+                    alpha,
+                )
+
+    canvas.paste(sphere, (cx - scx, cy - scy), sphere)
+    draw = ImageDraw.Draw(canvas, "RGBA")
+
+    # 4) Destello sutil de 4 puntas sobre el reflejo especular y 2 micro-estrellas laterales
+    def draw_star(sx: float, sy: float, arm: float, alpha_peak: int):
+        if arm < 2 or alpha_peak <= 4:
+            return
+        # Núcleo brillante
+        core = max(2, int(arm * 0.17))
+        draw.ellipse([(sx - core, sy - core), (sx + core, sy + core)], fill=(252, 244, 214, alpha_peak))
+        # Puntas verticales y horizontales finas
+        thick_v = max(1.5, arm * 0.11)
+        pts_v = [(sx, sy - arm), (sx + thick_v, sy), (sx, sy + arm), (sx - thick_v, sy)]
+        pts_h = [(sx - arm * 0.92, sy), (sx, sy + thick_v), (sx + arm * 0.92, sy), (sx, sy - thick_v)]
+        draw.polygon(pts_v, fill=(248, 236, 196, int(alpha_peak * 0.88)))
+        draw.polygon(pts_h, fill=(248, 236, 196, int(alpha_peak * 0.82)))
+        # Diagonales tenues
+        d_arm = arm * 0.42
+        d_th = max(1.0, arm * 0.06)
+        for ang in (math.pi / 4, -math.pi / 4):
+            ux, uy = math.cos(ang), math.sin(ang)
+            px, py = -uy * d_th, ux * d_th
+            pts_d = [
+                (sx - ux * d_arm, sy - uy * d_arm),
+                (sx + px, sy + py),
+                (sx + ux * d_arm, sy + uy * d_arm),
+                (sx - px, sy - py),
+            ]
+            draw.polygon(pts_d, fill=(244, 228, 178, int(alpha_peak * 0.55)))
+
+    star_layer = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(star_layer, "RGBA")
+    draw = sd
+    sx_main = cx - r * 0.36
+    sy_main = cy - r * 0.38
+    draw_star(sx_main, sy_main, r * (0.42 + 0.36 * glint_strength), int(round(135 + 115 * glint_strength)))
+    # Micro-destellos laterales muy sutiles
+    side_a = int(round(45 + 115 * (glint_strength ** 1.3)))
+    draw_star(cx + r * 1.48, cy - r * 0.20, r * (0.18 + 0.16 * glint_strength), side_a)
+    draw_star(cx - r * 1.56, cy + r * 0.32, r * (0.13 + 0.12 * glint_strength), int(round(side_a * 0.78)))
+
+    canvas = Image.alpha_composite(canvas, star_layer)
+    out_w, out_h = max(1, cw // ss), max(1, ch // ss)
+    return canvas.resize((out_w, out_h), Image.Resampling.LANCZOS)
+
+
+def render_4x5_centered_portrait_card(out_path, bg_color, statement, footer_sub, logo, wm, portrait, stmt_size=56, stmt_lh=66):
     W = 1080
     cx = W // 2
     c = Image.new("RGBA", (W, 1350), bg_color + (255,))
@@ -220,17 +358,24 @@ def render_4x5_centered_portrait_card(out_path, bg_color, statement, footer_sub,
     c.paste(logo_c, (cx - logo_c.size[0] // 2, 188), logo_c)
 
     pw, ph = portrait.size
-    c.paste(portrait, (cx - pw // 2, 772 - ph), portrait)
+    c.paste(portrait, (cx - pw // 2, 760 - ph), portrait)
     d = ImageDraw.Draw(c, "RGBA")
-    d.line([(cx - 72, 796), (cx + 72, 796)], fill=C_GOLD, width=3)
+    d.line([(cx - 72, 782), (cx + 72, 782)], fill=C_GOLD, width=3)
 
     f_s = get_font(stmt_size, "demibold")
-    y = 824
+    y = 808
     for ln in wrap_lines(d, statement, f_s, 860):
         lw = d.textlength(ln, font=f_s)
         d.text((int(round(cx - lw / 2)), y), ln, font=f_s, fill=C_WHITE)
         y += stmt_lh
-    assert y <= 1024, f"Centered portrait overflow in {os.path.basename(out_path)}: y={y}"
+    assert y <= 958, f"Centered portrait overflow in {os.path.basename(out_path)}: y={y}"
+
+    # Borla dorada sutil entre "comienzo de año." y la línea de Fabricio Rivas (y=1044)
+    bauble = render_luxury_bauble_rgba(radius=20, glint_strength=0.95)
+    bw, bh = bauble.size
+    c.paste(bauble, (cx - bw // 2, 996 - bh // 2), bauble)
+    d = ImageDraw.Draw(c, "RGBA")
+
     draw_footer_4x5(d, footer_sub, centered=True)
     c.convert("RGB").save(out_path, "JPEG", quality=92, optimize=True)
 
@@ -468,7 +613,13 @@ def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, 
         "is_closing": True,
     }
     all_scenes = scene_data + [close_data]
-    carbon_end_img = Image.new("RGB", (1080, 1920), C_CARBON)
+
+    # Pre-cachear 16 fases discretas de brillo sutil para la borla dorada del cierre
+    n_glint_phases = 16
+    bauble_phases = [
+        render_luxury_bauble_rgba(radius=23, glint_strength=i / (n_glint_phases - 1))
+        for i in range(n_glint_phases)
+    ]
 
     transitions = [
         (0, 1, 7.75, 8.25),
@@ -503,7 +654,7 @@ def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, 
             else:
                 chars = p["total_chars"]
                 if p_idx == active_p_idx:
-                    if sd["is_closing"] and t >= 25.4:
+                    if sd["is_closing"] and t >= 23.6:
                         show_cur = False
                     else:
                         show_cur = blink_on
@@ -523,7 +674,24 @@ def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, 
                 sd["font"], sd["fill"], sd["line_h"],
                 align=sd["align"], center_x=sd["center_x"],
             )
-        return cache[key]
+        img = cache[key]
+
+        # Borla dorada sutil con destello suave en la Escena 3 (entre "comienzo de año." y la línea de Fabricio Rivas)
+        if sd["is_closing"] and t >= 22.10:
+            fade_in = min(1.0, (t - 22.10) / 0.85)
+            fade_smooth = fade_in * fade_in * (3.0 - 2.0 * fade_in)
+            glint_val = 0.50 + 0.50 * math.sin((t - 22.10) * (2.0 * math.pi / 2.4))
+            phase_idx = min(n_glint_phases - 1, max(0, int(round(glint_val * (n_glint_phases - 1)))))
+            b_img = bauble_phases[phase_idx]
+            if fade_smooth < 0.999:
+                r_ch, g_ch, b_ch, a_ch = b_img.split()
+                b_img = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_ch.point(lambda p: int(p * fade_smooth))))
+            out_rgba = img.convert("RGBA")
+            bw, bh = b_img.size
+            out_rgba.paste(b_img, (500 - bw // 2, 1188 - bh // 2), b_img)
+            img = out_rgba.convert("RGB")
+
+        return img
 
     with tempfile.TemporaryDirectory() as tmpdir:
         cache = {}
@@ -548,14 +716,7 @@ def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, 
                     s_idx = 2
                 img = frame_for_scene(s_idx, t, i)
 
-            if t >= 26.10:
-                if t >= 27.70:
-                    img = carbon_end_img
-                else:
-                    p = (t - 26.10) / (27.70 - 26.10)
-                    p_smooth = p * p * (3.0 - 2.0 * p)
-                    img = Image.blend(img, carbon_end_img, p_smooth)
-
+            # Sin fundido a negro: la imagen de cierre queda congelada y nítida hasta 28.00s
             img.save(os.path.join(tmpdir, f"f_{i:04d}.jpg"), "JPEG", quality=92)
 
         cmd = [
@@ -589,7 +750,7 @@ def build_reel_mp4(out_dir, scenes, closing_scene, audio_ins_mp3, audio_vo_mp3, 
             ("preview_reel_9s.jpg", "10.2"),
             ("preview_reel_16s.jpg", "15.2"),
             ("preview_reel_22s.jpg", "23.0"),
-            ("preview_reel_27s.jpg", "27.1"),
+            ("preview_reel_27s.jpg", "27.6"),
         ]
         previews = []
         for fname, ts in preview_specs:

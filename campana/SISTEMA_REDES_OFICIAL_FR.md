@@ -119,3 +119,44 @@ El chasis de marca es inmutable en calidad lumínica y tipografía, pero se adap
      - **18 a 25s (Llamada al WhatsApp directo):** Cierre institucional.
    - **Zona Segura Vertical:** Rostro y subtítulos confinados estrictamente en `y = 300..1440` (formato 9:16) con subtítulos en sans geométrica de la web, garantizando 0 interferencias con la interfaz de Instagram / Shorts.
 
+---
+
+## 7. Estándar Obligatorio Mobile-First (30/12/2026 · Fijo para todas las tandas futuras)
+
+Aprobado visualmente por dirección (30/12/2026) sobre la muestra `b6dd896e`. Todo carrusel, placa y Reel futuro debe generarse respetando estas medidas exactas sobre lienzo base `1080 px` (script oficial: `sitio/campana/scripts/render_mobile_first_fr.py`).
+
+### A) Márgenes seguros obligatorios
+- **`9:16` Reels / Shorts / TikTok / Stories (`1080×1920`):** `top >= 225 px` · `bottom <= 1500 px` (`420 px` libres abajo) · `left >= 92 px` · `right <= 940 px` (`140 px` libres a la derecha).
+- **`4:5` Carrusel Feed (`1080×1350`):** `top >= 90 px` · `bottom <= 1240 px` (`110 px` libres abajo) · `left >= 82 px` · `right <= 998 px`.
+- **`1:1` Google Business / Cuadrado (`1080×1080`):** `80 px` libres en los 4 lados (`x = 80..1000`, `y = 80..1000`).
+
+### B) Presupuesto de texto y equilibrio vertical
+- Recorte ~50% del texto en placa: **1 sola idea por lámina**. El detalle va en el copy al pie o en la lámina siguiente.
+- Prohibido colocar párrafos introductorios redundantes arriba de bloques de 2 tarjetas.
+- **Eyebrow / volanta:** 2 a 4 palabras máximo.
+- **Título de tarjeta:** máximo 4 palabras. **Cuerpo de tarjeta:** 1 o 2 líneas cortas (máximo 10 palabras, sin palabras huérfanas).
+- **Encabezado interior liviano:** solo monograma `FR` chico en placas interiores; firma completa y matrícula `SCJ 17058/5` únicamente en portada y cierre.
+- **Cero numeración interna visible:** prohibido `01/04`, `1/4`, `01`, `02`, etc.
+- **Altura de tarjetas:** `230–280 px` en `9:16`, `210–245 px` en `4:5`, `195–220 px` en `1:1`, con filete lateral dorado alineado al bloque de texto y relleno equilibrado hasta el separador del pie.
+
+### C) Tipografías mínimas obligatorias (`Avenir Next`, lienzo `1080 px`)
+| Elemento | `9:16` (`1080×1920`) | `4:5` (`1080×1350`) | `1:1` (`1080×1080`) |
+|---|---:|---:|---:|
+| Eyebrow / pill | `30 px` | `27 px` | `24–28 px` |
+| Hero dato | `104–108 px` | `94–96 px` | `82 px` |
+| Título principal | `68–74 px` | `62–66 px` | `58–60 px` |
+| Subtítulo | `36–42 px` | `33–38 px` | `34 px` |
+| Título de tarjeta | `44 px` | `40 px` | `38 px` |
+| Cuerpo de tarjeta | `34 px` | `32 px` | `30–32 px` |
+| CTA principal | `46 px` | `42 px` | `30–38 px` |
+| URL / firma | `26–30 px` | `26–28 px` | `23–26 px` |
+
+### D) Estándar de video MP4 nítido + control visual obligatorio
+- Exportar siempre desde **PNG sin pérdida** (nunca JPG directo a `-loop 1`).
+- `1080×1920` (o `1080×1080`), `30 fps`, `libx264`, `-crf 18`, `-maxrate 6M`, `-bufsize 12M`, `-pix_fmt yuv420p` (prohibido `yuvj420p`), `bt709`, rango `tv`, `-movflags +faststart`.
+- Cuadro `0:00` siempre completo, cerrado y legible.
+- Garantía lumínica `mean_luma <= 39.0` en cada placa y cuadro.
+- Fotos reales `>= 1080 px` en el lado menor; sin foto HD nítida, usar placa editorial tipográfica limpia.
+- Inspección visual obligatoria con `read_file` de las láminas finales y al menos 2 cuadros reales del MP4 (`t = 0.0` y mitad) antes de subir a Aprobalo Cloud con versión `?v=` actualizada.
+
+
